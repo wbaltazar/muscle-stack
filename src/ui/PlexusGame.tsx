@@ -6,6 +6,7 @@ import {
 import { PLEXUSES } from "../core/plexusData";
 import { curveOwners, PLEXUS_3D } from "../core/plexus3d";
 import { dataset } from "./dataset";
+import { useReview } from "./review";
 import { FactsCard } from "./FactsCard";
 import type { Settings } from "./settings";
 import type { Mark } from "./MuscleMap";
@@ -39,8 +40,7 @@ export function PlexusGame({
   const p = getPlexus(plexusId);
   const [run, setRun] = useState(0);
   const [round, setRound] = useState<PlexusRound | null>(() => (mode === "study" ? null : createPlexusRound(dataset, p, mode, limit, Math.random)));
-  const q = round && !plexusDone(round) ? round.questions[round.current]! : null;
-  const answered = round ? plexusAnswered(round) : false;
+  const liveQ = round && !plexusDone(round) ? round.questions[round.current]! : null;
   const [marks, setMarks] = useState<Record<string, Mark>>({});
   const [message, setMessage] = useState<{ text: React.ReactNode; tone: Tone } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -77,6 +77,21 @@ export function PlexusGame({
   const inputRef = useRef<HTMLInputElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  // Back: show an earlier question as it looked once answered (Auto-next may have moved on)
+  const review = useReview(
+    round?.current ?? 0, round ? plexusAnswered(round) : false,
+    () => ({ marks, message, selected, text, chose, muscle }),
+    (s) => {
+      clearTimeout(timer.current);
+      setMarks(s.marks); setMessage(s.message); setSelected(s.selected); setText(s.text); setChose(s.chose); setMuscle(s.muscle);
+      setIn3d(false); setHover(null);
+    },
+    run,
+  );
+  const q = review.index !== null ? round!.questions[review.index]! : liveQ;
+  const answered = review.index !== null || (round ? plexusAnswered(round) : false);
+  const next = () => (review.index !== null ? review.forward() : advance());
   const name = (id: string) => p.byId.get(id)?.name ?? id;
 
   // new question
@@ -134,7 +149,7 @@ export function PlexusGame({
 
   const submit = () => {
     if (!q) return;
-    if (answered) return advance();
+    if (answered) return next();
     if (!text.trim()) return;
     const target = p.byId.get(q.id)!;
     if (nameMatches(target, text)) {
@@ -159,7 +174,7 @@ export function PlexusGame({
     const onKey = (e: KeyboardEvent) => {
       const n = Number(e.key);
       if (n >= 1 && n <= 4) pick(n - 1);
-      else if (e.key === "Enter" && answered) advance();
+      else if (e.key === "Enter" && answered) next();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -179,7 +194,7 @@ export function PlexusGame({
   const labels = useMemo(() => (explore ? "all" as const : "none" as const), [explore]);
 
   // ── end of round ──
-  if (round && plexusDone(round)) {
+  if (round && plexusDone(round) && review.index === null) {
     const correct = round.answers.filter((a) => a.correct).length;
     const missed = [...new Set(round.answers.filter((a) => !a.correct).map((a) => a.id))];
     return (
@@ -202,12 +217,15 @@ export function PlexusGame({
             <button type="button" className="primary" onClick={() => { setRound(createPlexusRound(dataset, p, round.mode, limit, Math.random)); setRun(run + 1); }}>Play again</button>
             <button type="button" className="ghost" onClick={onExit}>Menu</button>
           </div>
+          {review.canBack && <button type="button" className="linkish" onClick={review.back}>← Review your answers</button>}
         </main>
       </div>
     );
   }
 
   const total = round?.questions.length ?? 0;
+  const nextLabel = review.index === null ? "Next →" : review.index + 1 >= round!.current
+    ? (plexusDone(round!) ? "Results →" : "Back to current →") : "Next →";
   const pct = total ? (100 * (round!.current)) / total : 0;
   const info = showFacts && selected ? p.byId.get(selected) : null;
   const target3d = selected ?? (answered && q ? q.id : null);
@@ -231,15 +249,20 @@ export function PlexusGame({
       <header className="game-bar">
         <div className="bar-row">
           <button type="button" className="ghost" onClick={onExit} aria-label="Back to menu">☰</button>
+          {round && (
+            <button type="button" className="ghost review-back" onClick={review.back} disabled={!review.canBack}
+              aria-label="Previous question" title="Look back at the previous question">←</button>
+          )}
           <div className="game-title"><b>{p.name}</b><span className="muted"> · {MODE_LABEL[mode]}</span></div>
           {round && <div className="tally" aria-label="Score">✓ {round.answers.filter((a) => a.correct).length}</div>}
         </div>
         {round && (
           <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={round.current}>
             <div className="progress-fill" style={{ width: `${pct}%` }} />
-            <span className="progress-label">{round.current + 1} / {total}</span>
+            <span className="progress-label">{Math.min(round.current + 1, total)} / {total}</span>
           </div>
         )}
+        {review.index !== null && <p className="review-banner">Reviewing question {review.index + 1}</p>}
         {mode === "study" ? (
           <p className="prompt study-prompt">Tap any structure for its roots, branches and what it supplies; tap a muscle there for its facts.</p>
         ) : mode === "identify" ? (
@@ -247,7 +270,7 @@ export function PlexusGame({
             <input ref={inputRef} className="answer" value={text} onChange={(e) => setText(e.target.value)} readOnly={answered}
               placeholder={answered ? "" : "Name the highlighted structure"} aria-label="Name the highlighted structure"
               autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} />
-            {answered ? <button ref={nextRef} type="submit" className="primary">Next →</button> : (
+            {answered ? <button ref={nextRef} type="submit" className="primary">{nextLabel}</button> : (
               <>
                 <button type="submit" className="primary">Check</button>
                 <button type="button" className="ghost" onClick={dontKnow}>?</button>
@@ -257,7 +280,7 @@ export function PlexusGame({
         ) : (
           <div className="prompt-row">
             <p className="prompt">{mode === "locate" ? <>Tap: <b>{q ? name(q.id) : ""}</b></> : quizPrompt}</p>
-            {answered ? <button ref={nextRef} type="button" className="primary" onClick={advance}>Next →</button>
+            {answered ? <button ref={nextRef} type="button" className="primary" onClick={next}>{nextLabel}</button>
               : <button type="button" className="ghost" onClick={dontKnow}>Show me</button>}
           </div>
         )}

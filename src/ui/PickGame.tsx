@@ -9,6 +9,7 @@ import { dataset } from "./dataset";
 import { mapIndex } from "./maps";
 import { MuscleMap, useView, type Mark } from "./MuscleMap";
 import { FACT_LABELS } from "../core/facts";
+import { useReview } from "./review";
 import { FactsCard } from "./FactsCard";
 import type { Settings } from "./settings";
 
@@ -43,9 +44,8 @@ export function PickGame({
   const [round, setRound] = useState<RoundState>(() =>
     createRound(dataset, mapIndex, { ...settings, mode, limit: only ? null : settings.questions, only }, Math.random, Date.now()),
   );
-  const q = currentQuestion(round);
-  const answered = isAnswered(round);
-  const [viewKey, setViewKey] = useState<string>(q?.viewKey ?? mapIndex.views[0]!.key);
+  const liveQ = currentQuestion(round);
+  const [viewKey, setViewKey] = useState<string>(liveQ?.viewKey ?? mapIndex.views[0]!.key);
   const [marks, setMarks] = useState<Record<string, Mark>>({});
   const [message, setMessage] = useState<{ text: React.ReactNode; tone: Tone } | null>(null);
   const [text, setText] = useState("");
@@ -66,6 +66,21 @@ export function PickGame({
   const inputRef = useRef<HTMLInputElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  // Back: show an earlier question as it looked once answered (Auto-next may have moved on)
+  const review = useReview(
+    round.current, isAnswered(round),
+    () => ({ viewKey, marks, message, text, chose, zoomTo, factsId }),
+    (s) => {
+      clearTimeout(timer.current);
+      setViewKey(s.viewKey); setMarks(s.marks); setMessage(s.message); setText(s.text); setChose(s.chose);
+      setZoomTo(s.zoomTo); setFactsId(s.factsId); setIs3d(false); setHover(null);
+    },
+  );
+  const q = review.index !== null ? round.questions[review.index] : liveQ;
+  const answered = review.index !== null || isAnswered(round);
+  /** Next: in review, step forward (back to the live question at the end) */
+  const next = () => (review.index !== null ? review.forward() : advance());
 
   const meta = mapIndex.views.find((v) => v.key === viewKey)!;
   const { view, error } = useView(meta.file);
@@ -173,7 +188,7 @@ export function PickGame({
   };
 
   const submit = () => {
-    if (answered) return advance();
+    if (answered) return next();
     const { state, result } = answerIdentify(dataset, round, text);
     setRound(state);
     showIdentify(result);
@@ -243,7 +258,7 @@ export function PickGame({
 
   // ── end of round ──
   const { correct, answered: total } = score(round);
-  if (round.endedAt !== null) {
+  if (round.endedAt !== null && review.index === null) {
     const missed = round.answers.filter((a) => !a.correct).map((a) => a.id);
     return (
       <div className="pick ended">
@@ -275,6 +290,7 @@ export function PickGame({
             <button type="button" className={missed.length ? "ghost" : "primary"} onClick={() => onReplay(null)}>Play again</button>
             <button type="button" className="ghost" onClick={onExit}>Menu</button>
           </div>
+          {review.canBack && <button type="button" className="linkish" onClick={review.back}>← Review your answers</button>}
           {round.undrawn.length > 0 && (
             <p className="muted small">
               Not drawn yet (no openly licensed model), so not asked: {round.undrawn.map(name).join(", ")}. They're still in Name 'em all.
@@ -299,12 +315,16 @@ export function PickGame({
   const groupOf = (id: string) => slotForPath(dataset, id, slots) ?? id;
   const can3d = answered && !!meta.model && !!meta.cam;
   const pct = round.questions.length ? (100 * round.current) / round.questions.length : 0;
+  const nextLabel = review.index === null ? "Next →" : review.index + 1 >= round.current
+    ? (round.endedAt !== null ? "Results →" : "Back to current →") : "Next →";
 
   return (
     <div className="pick">
       <header className="game-bar">
         <div className="bar-row">
           <button type="button" className="ghost" onClick={onExit} aria-label="Back to menu">☰</button>
+          <button type="button" className="ghost review-back" onClick={review.back} disabled={!review.canBack}
+            aria-label="Previous question" title="Look back at the previous question">←</button>
           <div className="game-title">
             <b>{scopeLabel(dataset, settings.scope)}</b>
             <span className="muted"> · {MODE_NAME}</span>
@@ -317,13 +337,14 @@ export function PickGame({
         </div>
         <div className="progress" role="progressbar" aria-valuemin={0} aria-valuemax={round.questions.length} aria-valuenow={round.current}>
           <div className="progress-fill" style={{ width: `${pct}%` }} />
-          <span className="progress-label">{round.current + 1} / {round.questions.length}</span>
+          <span className="progress-label">{Math.min(round.current + 1, round.questions.length)} / {round.questions.length}</span>
         </div>
+        {review.index !== null && <p className="review-banner">Reviewing question {review.index + 1}</p>}
         {mode === "facts" ? (
           <div className="prompt-row">
             <p className="prompt">{q?.field ? FACT_LABELS[q.field] : ""} of <b>{q ? name(q.id) : ""}</b>?</p>
             {answered ? (
-              <button ref={nextRef} type="button" className="primary" onClick={advance}>Next →</button>
+              <button ref={nextRef} type="button" className="primary" onClick={next}>{nextLabel}</button>
             ) : (
               <button type="button" className="ghost" onClick={dontKnow}>Show me</button>
             )}
@@ -332,7 +353,7 @@ export function PickGame({
           <div className="prompt-row">
             <p className="prompt">Tap: <b>{q ? name(q.id) : ""}</b></p>
             {answered ? (
-              <button ref={nextRef} type="button" className="primary" onClick={advance}>Next →</button>
+              <button ref={nextRef} type="button" className="primary" onClick={next}>{nextLabel}</button>
             ) : (
               <button type="button" className="ghost" onClick={dontKnow}>Show me</button>
             )}
@@ -351,7 +372,7 @@ export function PickGame({
               autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} enterKeyHint={answered ? "next" : "done"}
             />
             {answered ? (
-              <button ref={nextRef} type="submit" className="primary">Next →</button>
+              <button ref={nextRef} type="submit" className="primary">{nextLabel}</button>
             ) : (
               <>
                 <button type="submit" className="primary">Check</button>

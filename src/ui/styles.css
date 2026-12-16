@@ -385,3 +385,11 @@ button.link { min-height: 0; padding: 0; border: 0; background: none; color: var
 }
 /* plexus info: link into the 3D view */
 .px-info .view3d-link { display: inline-block; margin: -0.15rem 0 0.5rem; font-weight: 650; }
+/* review: step back through answered questions */
+.review-back { font-size: 1.15rem; }
+.review-back:disabled { opacity: 0.3; cursor: default; }
+.review-banner {
+  margin: 0.45rem auto 0; width: fit-content; padding: 0.15rem 0.7rem; border-radius: 999px;
+  font-size: 0.82rem; font-weight: 650; letter-spacing: 0.02em; color: #1f2633; background: #f3d27a;
+}
+.results > .linkish { display: block; margin: 1rem auto 0; }

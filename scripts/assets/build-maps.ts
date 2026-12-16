@@ -614,6 +614,64 @@ function buildScene(scene: Scene): IndexView[] {
   return out;
 }
 
+// ───────────── decorative backgrounds ─────────────
+// Plain shaded pictures for the home screen, not game maps: no outlines, nothing added to the index.
+//   npx tsx scripts/assets/build-maps.ts --decor   (-> public/decor/*.png)
+interface DecorSpec {
+  name: string;
+  cam: CamName;
+  /** whole muscles drawn (ids from muscles.json) */
+  muscles: string[];
+  bones: Names;
+  /** frame the picture on these bones */
+  cropTo: Names;
+  margin: number;
+}
+const DECOR: DecorSpec[] = [
+  {
+    // neck from the right with the whole skull; platysma left off so sternocleidomastoid shows
+    name: "neck-side", cam: "lateral", margin: 18,
+    muscles: [
+      "sternocleidomastoid", "digastric", "stylohyoid", "mylohyoid", "sternohyoid", "omohyoid", "sternothyroid", "thyrohyoid",
+      "anterior_scalene", "middle_scalene", "posterior_scalene", "longus_capitis",
+      "trapezius", "splenius_capitis", "levator_scapulae",
+    ],
+    bones: [...SKULL, "mandible", ...CERVICAL, "hyoid bone", ...LARYNX, "clavicle", "manubrium", "scapula", /^(first|second) rib$/, "rib"],
+    cropTo: [...SKULL, "mandible", ...CERVICAL, "right clavicle"],
+  },
+];
+function buildDecor(spec: DecorSpec) {
+  const scene: Scene = { region: "neck", prefix: "decor", sides: "right", views: [] };
+  const c = CAMERAS[spec.cam];
+  const meshes: Mesh[] = [];
+  const push = (label: number, els: string[]) => {
+    for (const e of els) { const g = loadElement(e); meshes.push({ label, tris: g.tris, normals: g.normals }); }
+  };
+  push(0, boneElements(spec.bones, scene, "bp3d"));
+  const missing: string[] = [];
+  spec.muscles.forEach((id, i) => {
+    const m = bpMap.map[id];
+    if (!m) return void missing.push(id);
+    push(i + 1, sidedElements(m.concept, scene));
+  });
+  if (missing.length) console.warn(`${spec.name}: no BodyParts3D mesh for ${missing.join(", ")}`);
+  const b = projBox(boneElements(spec.cropTo, scene, "bp3d"), c);
+  const M = spec.margin;
+  const width = b.maxX - b.minX + 2 * M, height = b.maxY - b.minY + 2 * M;
+  const ppm = Math.min(10, 2400 / Math.max(width, height));
+  const ras = render(meshes, c, { minX: b.minX - M, maxY: b.maxY + M, width, height, ppm });
+  absorbEnclosed(ras, 0);
+  const img = grayPng(ras, 2);
+  const dir = join(root, "public/decor");
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, `${spec.name}.png`), img.png);
+  console.log(`decor/${spec.name}.png: ${img.w}x${img.h}px, ${(img.png.length / 1024).toFixed(0)} KB`);
+}
+if (process.argv[2] === "--decor") {
+  for (const spec of DECOR) buildDecor(spec);
+  process.exit(0);
+}
+
 // ───────────── run ─────────────
 const only = process.argv.slice(2);
 mkdirSync(OUT, { recursive: true });

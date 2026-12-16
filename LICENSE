@@ -7,8 +7,9 @@ Muscle Stack is made of two kinds of material under different licenses.
    (src/core/plexusData.ts), which were written for this project.
 
 2. ANATOMY ASSETS: their own Creative Commons licenses
-   The rendered muscle maps (public/maps/), the 3D models (public/3d/) and
-   data/map-index.json are derived from third-party 3D anatomy models and
+   The rendered muscle maps (public/maps/), the 3D models (public/3d/), the
+   home-screen background pictures (public/decor/) and data/map-index.json
+   are derived from third-party 3D anatomy models and
    keep those models' licenses. They are NOT covered by the MIT License.
 
    a. Derived from Z-Anatomy, licensed CC BY-SA 4.0
@@ -24,7 +25,8 @@ Muscle Stack is made of two kinds of material under different licenses.
         public/3d/ab-back.*, ab-front.*, bk-back.*, hd-face.*, hd-jaw.*,
           ll-sole.*
 
-   b. Every other file in public/maps/ and public/3d/ is derived from
+   b. Every other file in public/maps/, public/3d/ and public/decor/ is
+      derived from
       BodyParts3D, licensed CC BY 4.0
       (https://creativecommons.org/licenses/by/4.0/).
         "BodyParts3D, © The Database Center for Life Science licensed under

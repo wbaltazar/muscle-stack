@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { drawable } from "../core/locate";
 import { countSlots, defaultTimeLimitSec, LIMB_PARTS, type LimbPart, type Scope } from "../core/quiz";
 import { REGION_IDS, type RegionId } from "../core/types";
 import { FACT_FIELDS, FACT_LABELS } from "../core/facts";
 import { quizPool, type PlexusMode } from "../core/plexus";
 import { PLEXUSES } from "../core/plexusData";
+import { NeuronBackdrop } from "./NeuronBackdrop";
 import { getPlexus } from "./PlexusGame";
 
 const PLEXUS_MODES: { mode: PlexusMode; label: string; blurb: string }[] = [
@@ -77,18 +79,35 @@ export function Home({
   })();
   const asked = mapMode && settings.questions !== null ? Math.min(settings.questions, n) : n;
 
+  const nerves = settings.topic === "nerves";
+  // background pictures fade in once loaded (kept in state: React owns these elements' classes)
+  const [loaded, setLoaded] = useState({ back: false, arm: false });
   return (
-    <main className={`home ${settings.topic === "nerves" ? "nerve" : ""}`}>
+    <main className={`home ${nerves ? "nerve" : ""}`}>
+      {/* decorative backgrounds: both sets stay mounted and crossfade when the topic changes */}
+      {/* nerves: drawn multipolar neurons; desktop gets one lying across the page, phones one standing behind the menu */}
+      <NeuronBackdrop seed={7} horizontal className={`home-bg nerve-bg wide shown ${nerves ? "" : "off"}`} />
+      <NeuronBackdrop seed={7} className={`home-bg nerve-bg right shown ${nerves ? "" : "off"}`} />
+      {/* muscles: the superficial back (Z-Anatomy) and the forearm and hand (BodyParts3D), renders the maps
+          already use and the Credits page lists */}
+      <img className={`home-bg right ${loaded.back ? "shown" : ""} ${nerves ? "off" : ""}`} src={`${import.meta.env.BASE_URL}maps/bk-back-1.png`}
+        alt="" aria-hidden="true" onLoad={() => setLoaded((l) => ({ ...l, back: true }))} />
+      {/* forearm and hand, cropped from the anterior upper-limb render */}
+      <div className={`home-bg left ${loaded.arm ? "shown" : ""} ${nerves ? "off" : ""}`} aria-hidden="true">
+        <img src={`${import.meta.env.BASE_URL}maps/ul-front-1.png`} alt="" onLoad={() => setLoaded((l) => ({ ...l, arm: true }))} />
+      </div>
       <header className="hero">
         <h1>
-          Muscle <span>Stack</span>
+          {/* keyed so the word re-enters with its animation */}
+          <span key={settings.topic} className="title-word">{nerves ? "Nerve" : "Muscle"}</span> <span className="stack">Stack</span>
         </h1>
-        <p>
-          {settings.topic === "nerves"
+        <p key={settings.topic} className="subtitle">
+          {nerves
             ? "Learn the brachial, lumbosacral and cervical plexuses, root to branch."
             : "Learn every named skeletal muscle, superficial to deep."}
         </p>
-        <div className="topic-switch" role="tablist" aria-label="Topic">
+        <div className={`topic-switch ${nerves ? "right" : ""}`} role="tablist" aria-label="Topic">
+          <span className="topic-pill" aria-hidden="true" />
           {([["muscles", "Muscles"], ["nerves", "Nerve plexuses"]] as const).map(([t, label]) => (
             <button key={t} type="button" role="tab" aria-selected={settings.topic === t}
               className={settings.topic === t ? "selected" : ""} onClick={() => set({ topic: t })}>
@@ -98,8 +117,8 @@ export function Home({
         </div>
       </header>
 
-      {settings.topic !== "nerves" && (
-      <section className="card">
+      {!nerves && (
+      <section className="card topic-card from-left">
         <div className="segmented mode-pick grid4" role="radiogroup" aria-label="Game">
           {MODES.map((m) => (
             <button
@@ -247,8 +266,8 @@ export function Home({
       </section>
       )}
 
-      {settings.topic === "nerves" && (
-      <section className="card plexus-home">
+      {nerves && (
+      <section className="card plexus-home topic-card from-right">
         <fieldset>
           <legend>Plexus</legend>
         <div className="region-grid">

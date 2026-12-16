@@ -51,7 +51,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--ring); outl
 /* ───────── Home ───────── */
 .home { max-width: 760px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
 .hero h1 { margin: 0.5rem 0 0.25rem; font-size: clamp(2rem, 7vw, 3rem); letter-spacing: -0.02em; }
-.hero h1 span { color: var(--muscle); }
+.hero h1 .stack { color: var(--muscle); }
 .hero p { margin: 0 0 1.5rem; color: var(--ink-soft); }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.25rem; }
 .card h2 { margin: 0 0 0.25rem; }
@@ -299,9 +299,16 @@ button.link { min-height: 0; padding: 0; border: 0; background: none; color: var
 .prompt-link { color: inherit !important; text-decoration-thickness: 1.5px; font-weight: inherit; }
 
 /* home: muscles / nerve plexuses switch */
-.topic-switch { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 0 1.25rem; border-radius: 999px; background: rgba(31, 38, 51, 0.07); width: min(100%, 26rem); }
-.topic-switch button { min-height: 40px; border: 0; border-radius: 999px; background: transparent; font-weight: 650; color: var(--ink-soft); transition: background 0.15s, color 0.15s; }
-.topic-switch button.selected { background: var(--card, #fff); color: var(--ink); box-shadow: 0 1px 3px rgba(31, 38, 51, 0.18); }
+.topic-switch { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 0 0 1.25rem; border-radius: 999px; background: rgba(31, 38, 51, 0.07); width: min(100%, 26rem); }
+.topic-switch button { position: relative; z-index: 1; min-height: 40px; border: 0; border-radius: 999px; background: transparent; font-weight: 650; color: var(--ink-soft); transition: color 0.3s; }
+.topic-switch button.selected { color: var(--ink); }
+/* the white pill slides under the chosen tab */
+.topic-pill {
+  position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc((100% - 12px) / 2);
+  border-radius: 999px; background: var(--card, #fff); box-shadow: 0 1px 3px rgba(31, 38, 51, 0.18);
+  transition: transform 0.38s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.topic-switch.right .topic-pill { transform: translateX(calc(100% + 4px)); }
 
 /* nerve plexus screens: blue accents (muscle screens keep the red) */
 .nerve {
@@ -310,4 +317,82 @@ button.link { min-height: 0; padding: 0; border: 0; background: none; color: var
   --ring: #9dbbe9;
   --progress-from: #2f64b0;
   --progress-to: #5b93dd;
+}
+
+/* home: faint back-muscle figure behind the Muscles menu */
+.home-bg {
+  position: fixed; z-index: -1; bottom: 0; --h: min(100vh, 1200px);
+  height: var(--h); width: auto;
+
+  mix-blend-mode: multiply; opacity: 0; pointer-events: none; user-select: none;
+  transition: opacity 0.6s ease;
+}
+.home-bg.shown { opacity: 0.28; }
+/* each centred in its margin beside the 760px column, kept inside the window */
+.home-bg.right { right: max(2vw, calc((50vw - 380px) / 2 - var(--h) * 0.2158)); } /* 518×1200 */
+/* forearm & hand: a window onto ul-front-1.png (494×1200), source rows 575–1185, columns 0–270 */
+.home-bg.left {
+  width: calc(var(--h) * 0.4426); overflow: hidden;
+  left: max(2vw, calc((50vw - 380px) / 2 - var(--h) * 0.2213));
+}
+.home-bg.left img { position: absolute; left: 0; top: calc(var(--h) * -0.9426); height: calc(var(--h) * 1.9672); width: auto; }
+@media (max-width: 1099px) { .home-bg.left { display: none; } }
+@media (max-width: 899px) {
+  /* behind the content on phones: centred and fainter */
+  .home-bg.right { right: 50%; transform: translateX(50%); height: 100vh; }
+  .home-bg.shown { opacity: 0.14; }
+}
+@media (prefers-reduced-motion: reduce) { .home-bg { transition: none; } }
+/* let the figure show faintly through the menu cards */
+.home .card { background: rgba(255, 255, 255, 0.86); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+
+/* nerve plexus menu: drawn multipolar neurons in the margins (400×1100) */
+.nerve-bg { mix-blend-mode: normal; --h: min(92vh, 1100px); bottom: 3vh; }
+.nerve-bg .neuron * { stroke-linecap: round; stroke-linejoin: round; }
+.nerve-bg .dendrite, .nerve-bg .terminal { fill: none; stroke: var(--muscle); }
+.nerve-bg .tip { fill: var(--muscle); }
+.nerve-bg .axon { fill: none; stroke: var(--muscle); stroke-width: 4px; }
+.nerve-bg .myelin { fill: none; stroke: var(--muscle); stroke-width: 17px; stroke-opacity: 0.45; }
+.nerve-bg .soma { fill: var(--muscle); fill-opacity: 0.55; stroke: var(--muscle); stroke-width: 3px; }
+.nerve-bg .nucleus { fill: #fff; fill-opacity: 0.85; stroke: var(--muscle); stroke-width: 2.5px; }
+.nerve-bg .nucleolus { fill: var(--muscle); }
+.nerve-bg .bouton { fill: var(--muscle); fill-opacity: 0.7; }
+.home-bg.nerve-bg.shown { opacity: 0.22; }
+.home-bg.nerve-bg.right { right: max(2vw, calc((50vw - 380px) / 2 - var(--h) * 0.1818)); }
+@media (max-width: 899px) { .home-bg.nerve-bg.shown { opacity: 0.12; } }
+/* phones: centre the neuron like the back figure */
+@media (max-width: 899px) { .home-bg.nerve-bg.right { right: 50%; transform: translateX(50%); } }
+/* three plexus tiles must fit a phone-width card */
+.plexus-home fieldset { min-width: 0; }
+.plexus-home .region-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 480px) {
+  .plexus-home .region { padding-left: 0.55rem; padding-right: 0.55rem; }
+  .plexus-home .region span { font-size: 0.92rem; }
+}
+@media (max-width: 400px) { .plexus-home .region span { font-size: 0.84rem; } }
+/* desktop: one neuron across the whole width, soma in the left margin, terminals in the right */
+.home-bg.nerve-bg.wide { left: 0; right: auto; top: 46%; bottom: auto; width: 100%; height: auto; transform: translateY(-50%); }
+@media (min-width: 900px) { .home-bg.nerve-bg.right { display: none; } }
+@media (max-width: 899px) { .home-bg.nerve-bg.wide { display: none; } }
+
+/* ───────── Muscles ↔ Nerve plexuses transition ───────── */
+/* registered so the accent colours animate instead of snapping */
+@property --muscle { syntax: "<color>"; inherits: true; initial-value: #b8433a; }
+@property --muscle-soft { syntax: "<color>"; inherits: true; initial-value: #f6e3e0; }
+@property --ring { syntax: "<color>"; inherits: true; initial-value: #e9a79f; }
+.home { transition: --muscle 0.45s ease, --muscle-soft 0.45s ease, --ring 0.45s ease; }
+/* the neurons keep their blue while fading out */
+.nerve-bg { --muscle: #2f64b0; }
+.home-bg.off { opacity: 0 !important; }
+.title-word { display: inline-block; animation: word-in 0.45s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.subtitle { animation: fade-in 0.45s ease; }
+.topic-card { animation: card-in-right 0.42s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.topic-card.from-left { animation-name: card-in-left; }
+@keyframes word-in { from { opacity: 0; transform: translateY(0.3em); filter: blur(6px); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes card-in-right { from { opacity: 0; transform: translateX(24px); } }
+@keyframes card-in-left { from { opacity: 0; transform: translateX(-24px); } }
+@media (prefers-reduced-motion: reduce) {
+  .home, .topic-pill { transition: none; }
+  .title-word, .subtitle, .topic-card { animation: none; }
 }

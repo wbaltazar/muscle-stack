@@ -10,9 +10,10 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from "node:path";
 import type { Muscle, MuscleFile, RegionId } from "../../src/core/types";
 import { CACHE, readConcepts, SOURCE } from "./bp3d";
-import { worldTriangles } from "./blend";
-import { type Camera, type Clip, type Mesh, type Vec3, absorbEnclosed, grayPng, loopArea, render, simplify, traceLabel } from "./raster";
-import { ZA_SOURCE, type ZaPart, zaBlend, zaParts, zaProvenance } from "./za";
+import { PLEXUS_3D } from "../../src/core/plexus3d";
+import { curveTube, worldTriangles } from "./blend";
+import { type Camera, type Clip, type Mesh, type Vec3, absorbEnclosed, grayPng, loopArea, render, rgbPng, simplify, traceLabel } from "./raster";
+import { ZA_SOURCE, type ZaPart, zaBlend, zaCurves, zaParts, zaProvenance } from "./za";
 
 const root = join(import.meta.dirname, "../..");
 const OUT = join(root, "public/maps");
@@ -61,7 +62,16 @@ function loadElement(el: string): Geo {
   if (hit) return hit;
   let v: ArrayLike<number>;
   let f: ArrayLike<number>;
-  if (el.startsWith("za:")) {
+  if (el.startsWith("zac:")) {
+    // Z-Anatomy curve object (nerve, vessel) swept into a tube; metres -> mm
+    // "zac:<name>" or "zac:<name>@<thickness factor>"
+    const [name, thick] = el.slice(4).split("@");
+    const ob = zaCurves().get(name!);
+    if (!ob) throw new Error(`Z-Anatomy curve ${name} not found`);
+    const w = curveTube(zaBlend().bl, ob, 8, thick ? +thick : 1);
+    v = w.positions.map((x) => x * 1000);
+    f = w.tris;
+  } else if (el.startsWith("za:")) {
     // Z-Anatomy: metres -> mm; same axes as BodyParts3D (z up, -y anterior, -x right)
     const { bl, objects } = zaBlend();
     const ob = objects.get(el.slice(3));
@@ -362,12 +372,13 @@ function decimate(id: string, P: number[], N: number[], I: number[]) {
   return { id, P: P2, N: N2, I: I2 };
 }
 
-function exportModel(name: string, src: Source, cam: Camera, parts: { id: string; els: string[] }[], clip?: Clip): string {
+/** `exact` parts (thin nerve tubes) skip simplification, which would collapse them. */
+function exportModel(name: string, src: Source, cam: Camera, parts: { id: string; els: string[]; exact?: boolean }[], clip?: Clip): string {
   const key = JSON.stringify([src, parts.map((p) => [p.id, [...p.els].sort()]), clip ?? null]);
   const hit = models.get(key);
   if (hit) return hit;
   // merge each part's elements, dropping triangles wholly beyond the cut-away
-  const merged = parts.map(({ id, els }) => {
+  const merged = parts.map(({ id, els, exact }) => {
     const P: number[] = [], N: number[] = [], I: number[] = [];
     for (const e of els) {
       // simplify each element on its own (a merged skeleton would get a coarse grid), then append
@@ -388,7 +399,7 @@ function exportModel(name: string, src: Source, cam: Camera, parts: { id: string
         if (clip && tri.every((j) => d3(clip.axis, [g.pos[3 * j]!, g.pos[3 * j + 1]!, g.pos[3 * j + 2]!]) > clip.max)) continue;
         for (const j of tri) ei.push(vid(j));
       }
-      const d = decimate(id, ep, en, ei);
+      const d = exact ? { P: ep, N: en, I: ei } : decimate(id, ep, en, ei);
       const base = P.length / 3;
       P.push(...d.P); N.push(...d.N);
       for (const x of d.I) I.push(x + base);
@@ -616,10 +627,19 @@ function buildScene(scene: Scene): IndexView[] {
 
 // ───────────── decorative backgrounds ─────────────
 // Plain shaded pictures for the home screen, not game maps: no outlines, nothing added to the index.
-//   npx tsx scripts/assets/build-maps.ts --decor   (-> public/decor/*.png)
+//   npx tsx scripts/assets/build-maps.ts --decor [name…]   (-> public/decor/*.png)
+//   npx tsx scripts/assets/build-maps.ts --nerves   (-> public/3d/nv-*.json/.bin, see src/core/plexus3d.ts)
 interface DecorSpec {
   name: string;
   cam: CamName;
+  /** "za": bones are Z-Anatomy object names and `curves` (nerves) are drawn as tubes */
+  source?: Source;
+  /** Z-Anatomy curve base names (right side), drawn as tubes */
+  curves?: Names;
+  /** nerve tubes this many times their modelled thickness (default 1) */
+  thicken?: number;
+  /** colour picture: bones pale grey, nerves in this colour (default: greyscale) */
+  tint?: [number, number, number];
   /** whole muscles drawn (ids from muscles.json) */
   muscles: string[];
   bones: Names;
@@ -627,7 +647,46 @@ interface DecorSpec {
   cropTo: Names;
   margin: number;
 }
+const UL_NERVES: Names = [
+  "Roots of brachial plexus", /trunk of brachial plexus$/, /division of \w+ trunk of brachial plexus$/, "Posterior cord of brachial plexus",
+  "Dorsal scapular nerve", "Long thoracic nerve", "Suprascapular nerve", "Subclavian nerve", "Lateral pectoral nerve", "Medial pectoral nerve",
+  "Superior subscapular nerve", "Inferior subscapular nerve", "Thoracodorsal nerve", "Axillary nerve", "Muscular branches of axillary nerve",
+  "Superior lateral brachial cutaneous nerve", "Inferior lateral brachial cutaneous nerve", "Musculocutaneous nerve", "Lateral antebrachial cutaneous nerve",
+  "Medial brachial cutaneous nerve", "Medial antebrachial cutaneous nerve", /branch of medial antebrachial cutaneous nerve$/, "Posterior antebrachial cutaneous nerve",
+  "Median nerve", "Anterior interosseous nerve of forearm", "Muscular branches of median nerve", "Palmar branch of median nerve",
+  /palmar digital branches of median nerve$/, "(Communicating branch of median nerve with ulnar nerve)",
+  "Ulnar nerve", "Muscular branches of ulnar nerve", "Dorsal branch of ulnar nerve", "Palmar branch of ulnar nerve", "Deep branch of ulnar nerve",
+  "Superficial branch of ulnar nerve", /digital branches of ulnar nerve$/,
+  "Radial nerve", "Muscular branches of radial nerve", "Deep branch of radial nerve", "Posterior interosseous nerve of forearm",
+  "Superficial branch of radial nerve", "Dorsal digital branches of radial nerve",
+];
+const Z_UL_BONES: Names = [
+  "Clavicle", "Scapula", "Humerus", "Radius", "Ulna", /^(Scaphoid|Lunate|Triquetrum|Pisiform|Trapezium|Trapezoid|Capitate|Hamate)/,
+  /metacarpal bone$/, /phalanx of .*finger$/, /phalanx of thumb$/, /^Vertebra (C[4-7]|T[12])$/, /^(First|Second) rib$/,
+];
+const LL_NERVES: Names = [
+  "Iliohypogastric nerve", "Ilio-inguinal nerve", "Genitofemoral nerve", /branch of genitofemoral nerve$/, "Lateral femoral cutaneous nerve",
+  "Femoral nerve", "Anterior cutaneous branches of femoral nerve", "Saphenous nerve", /branch(es)? of saphenous nerve$/,
+  "Obturator nerve", /branch of obturator nerve$/, "Superior gluteal nerve", "Nerve to piriformis muscle", "Nerve to quadratus femoris muscle",
+  "Posterior femoral cutaneous nerve", /root of posterior femoral cutaneous nerve$/, "Pudendal nerve", "Sciatic nerve",
+  "Tibial nerve", "Medial sural cutaneous nerve", "Sural nerve", "Medial plantar nerve", "Lateral plantar nerve", /plantar digital branches/,
+  "Common fibular nerve", "Sural communicating branch of common fibular nerve", "Superficial fibular nerve", "Deep fibular nerve",
+  "Muscular branches of deep fibular nerve", /dorsal digital branches of (deep|superficial) fibular nerve$/i,
+  "Medial dorsal cutaneous nerve of foot", "Intermediate dorsal cutaneous nerve of foot",
+];
+const Z_LL_BONES: Names = [/^Vertebra L\d$/, "Sacrum", "Coccyx", "Hip bone", "Femur", "Patella", "Tibia", "Fibula", ...Z_FOOT];
 const DECOR: DecorSpec[] = [
+  {
+    // the right brachial plexus and upper-limb nerves, from the front, with the limb's bones
+    name: "brachial-plexus", cam: "anterior", margin: 20, source: "za",
+    muscles: [], curves: UL_NERVES, bones: Z_UL_BONES, thicken: 2.5, tint: [47, 100, 176], cropTo: [/^Vertebra C[4-7]$/, "Clavicle", "Humerus", "Radius", "Ulna", /metacarpal bone$/, /phalanx of .*finger$/],
+  },
+  {
+    // the right lumbosacral plexus and lower-limb nerves, from the front, with the limb's bones
+    name: "lumbosacral-plexus", cam: "anterior", margin: 20, source: "za",
+    muscles: [], curves: LL_NERVES, bones: Z_LL_BONES, thicken: 2.5, tint: [47, 100, 176],
+    cropTo: [/^Vertebra L\d$/, "Hip bone", "Femur", "Tibia", "Fibula", ...Z_FOOT],
+  },
   {
     // neck from the right with the whole skull; platysma left off so sternocleidomastoid shows
     name: "neck-side", cam: "lateral", margin: 18,
@@ -642,12 +701,21 @@ const DECOR: DecorSpec[] = [
 ];
 function buildDecor(spec: DecorSpec) {
   const scene: Scene = { region: "neck", prefix: "decor", sides: "right", views: [] };
+  const src: Source = spec.source ?? "bp3d";
   const c = CAMERAS[spec.cam];
   const meshes: Mesh[] = [];
   const push = (label: number, els: string[]) => {
     for (const e of els) { const g = loadElement(e); meshes.push({ label, tris: g.tris, normals: g.normals }); }
   };
-  push(0, boneElements(spec.bones, scene, "bp3d"));
+  push(0, boneElements(spec.bones, scene, src));
+  if (spec.curves) {
+    const all = [...zaCurves().keys()];
+    const want = new Set(spec.curves.flatMap((n) => all.filter((k) => k.endsWith(".r") && (typeof n === "string" ? k === `${n}.r` : n.test(k.slice(0, -2))))));
+    const unmatched = spec.curves.filter((n) => typeof n === "string" && !want.has(`${n}.r`));
+    if (unmatched.length) console.warn(`${spec.name}: no curve for ${unmatched.join(", ")}`);
+    console.log(`${spec.name}: ${want.size} nerve curves`);
+    push(1, [...want].map((k) => `zac:${k}${spec.thicken ? `@${spec.thicken}` : ""}`));
+  }
   const missing: string[] = [];
   spec.muscles.forEach((id, i) => {
     const m = bpMap.map[id];
@@ -655,20 +723,48 @@ function buildDecor(spec: DecorSpec) {
     push(i + 1, sidedElements(m.concept, scene));
   });
   if (missing.length) console.warn(`${spec.name}: no BodyParts3D mesh for ${missing.join(", ")}`);
-  const b = projBox(boneElements(spec.cropTo, scene, "bp3d"), c);
+  const b = projBox(boneElements(spec.cropTo, scene, src), c);
   const M = spec.margin;
   const width = b.maxX - b.minX + 2 * M, height = b.maxY - b.minY + 2 * M;
   const ppm = Math.min(10, 2400 / Math.max(width, height));
   const ras = render(meshes, c, { minX: b.minX - M, maxY: b.maxY + M, width, height, ppm });
   absorbEnclosed(ras, 0);
-  const img = grayPng(ras, 2);
+  const tint = spec.tint;
+  const img = tint
+    ? rgbPng(ras, 2, (label, shade) => {
+      if (label < 0) return [255, 255, 255];
+      const lum = shade / 255;
+      // bones: pale grey; nerves: the tint, lit parts lighter
+      if (label === 0) { const g = 255 - (255 - shade) * 0.5; return [g, g, g * 0.98]; }
+      return tint.map((c) => c + (255 - c) * lum * 0.45) as [number, number, number];
+    })
+    : grayPng(ras, 2);
   const dir = join(root, "public/decor");
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, `${spec.name}.png`), img.png);
   console.log(`decor/${spec.name}.png: ${img.w}x${img.h}px, ${(img.png.length / 1024).toFixed(0)} KB`);
 }
+// 3D nerve views for the plexus games: each mapped Z-Anatomy nerve curve as a tube, plus the limb's bones
+if (process.argv[2] === "--nerves") {
+  const curves = zaCurves();
+  const bones: Record<string, Names> = { brachial: Z_UL_BONES, lumbosacral: Z_LL_BONES };
+  const scene: Scene = { region: "neck", prefix: "nv", sides: "right", views: [] };
+  for (const [plexus, def] of Object.entries(PLEXUS_3D)) {
+    const names = [...new Set(Object.values(def!.nerves).flat())];
+    const missing = names.filter((n) => !curves.has(`${n}.r`));
+    if (missing.length) throw new Error(`${plexus}: no Z-Anatomy curve for ${missing.join(", ")}`);
+    exportModel(def!.model, "za", CAMERAS.anterior, [
+      { id: "", els: boneElements(bones[plexus]!, scene, "za") },
+      ...names.map((n) => ({ id: n, els: [`zac:${n}.r@2.5`], exact: true })),
+    ]);
+  }
+  process.exit(0);
+}
+
 if (process.argv[2] === "--decor") {
-  for (const spec of DECOR) buildDecor(spec);
+  // optional names after --decor pick which pictures to build
+  const pick = process.argv.slice(3);
+  for (const spec of DECOR) if (!pick.length || pick.includes(spec.name)) buildDecor(spec);
   process.exit(0);
 }
 

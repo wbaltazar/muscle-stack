@@ -1,5 +1,5 @@
-// Z-Anatomy source: the pre-2027 copy in .cache/z-anatomy (see SOURCE.md there). Only mesh objects
-// are read, by name; label (.j/.t), group (.g) and attachment-patch (.o/.e) objects are skipped.
+// Z-Anatomy source: the pre-2027 copy in .cache/z-anatomy (see SOURCE.md there). Mesh objects
+// and (for the nerve backgrounds) curve objects are read, by name; label (.j/.t), group (.g) and attachment-patch (.o/.e) objects are skipped.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -32,6 +32,12 @@ export function zaBlend(): { bl: Blend; objects: Map<string, BlendObject> } {
     objects = new Map(readObjects(blend).filter((o) => o.type === 1 && o.data).map((o) => [o.name, o]));
   }
   return { bl: blend, objects: objects! };
+}
+
+/** Curve objects (nerves, vessels) by name. */
+export function zaCurves(): Map<string, BlendObject> {
+  const { bl } = zaBlend();
+  return new Map(readObjects(bl).filter((o) => o.type === 2 && o.data).map((o) => [o.name, o]));
 }
 
 export interface ZaPart { base: string; l?: string; r?: string; mid?: string }

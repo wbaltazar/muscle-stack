@@ -5,7 +5,6 @@ import { REGION_IDS, type RegionId } from "../core/types";
 import { FACT_FIELDS, FACT_LABELS } from "../core/facts";
 import { quizPool, type PlexusMode } from "../core/plexus";
 import { PLEXUSES } from "../core/plexusData";
-import { NeuronBackdrop } from "./NeuronBackdrop";
 import { getPlexus } from "./PlexusGame";
 
 const PLEXUS_MODES: { mode: PlexusMode; label: string; blurb: string }[] = [
@@ -81,13 +80,15 @@ export function Home({
 
   const nerves = settings.topic === "nerves";
   // background pictures fade in once loaded (kept in state: React owns these elements' classes)
-  const [loaded, setLoaded] = useState({ back: false, arm: false });
+  const [loaded, setLoaded] = useState({ back: false, arm: false, br: false, ls: false });
   return (
     <main className={`home ${nerves ? "nerve" : ""}`}>
       {/* decorative backgrounds: both sets stay mounted and crossfade when the topic changes */}
-      {/* nerves: drawn multipolar neurons; desktop gets one lying across the page, phones one standing behind the menu */}
-      <NeuronBackdrop seed={7} horizontal className={`home-bg nerve-bg wide shown ${nerves ? "" : "off"}`} />
-      <NeuronBackdrop seed={7} className={`home-bg nerve-bg right shown ${nerves ? "" : "off"}`} />
+      {/* nerves: the brachial and lumbosacral plexuses with their limbs' nerves and bones (Z-Anatomy) */}
+      <img className={`home-bg plexus-bg br ${loaded.br ? "shown" : ""} ${nerves ? "" : "off"}`} src={`${import.meta.env.BASE_URL}decor/brachial-plexus.png`}
+        alt="" aria-hidden="true" onLoad={() => setLoaded((l) => ({ ...l, br: true }))} />
+      <img className={`home-bg plexus-bg ls ${loaded.ls ? "shown" : ""} ${nerves ? "" : "off"}`} src={`${import.meta.env.BASE_URL}decor/lumbosacral-plexus.png`}
+        alt="" aria-hidden="true" onLoad={() => setLoaded((l) => ({ ...l, ls: true }))} />
       {/* muscles: the superficial back (Z-Anatomy) and the forearm and hand (BodyParts3D), renders the maps
           already use and the Credits page lists */}
       <img className={`home-bg right ${loaded.back ? "shown" : ""} ${nerves ? "off" : ""}`} src={`${import.meta.env.BASE_URL}maps/bk-back-1.png`}

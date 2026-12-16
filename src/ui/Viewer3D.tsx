@@ -10,6 +10,9 @@ const MARK_COLORS: Record<Mark, [number, number, number]> = {
   info: [0.79, 0.64, 0.94],
 };
 const BONE: [number, number, number] = [0.94, 0.91, 0.83];
+// nerves follow the atlas convention: yellow (blue would read as veins)
+const NERVE_TARGET: [number, number, number] = [1, 0.78, 0.04];
+const NERVE_OTHER: [number, number, number] = [0.93, 0.85, 0.5];
 
 /** Muscle red with a small, stable per-muscle variation so neighbours can be told apart. */
 function muscleColor(id: string): [number, number, number] {
@@ -50,9 +53,15 @@ export interface Viewer3DProps {
   label: string;
   /** how other muscles start out (see-through suits deep targets) */
   initialOthers?: Others;
+  /** "nerve": parts are nerves, drawn yellow; marked ones strong yellow */
+  kind?: "muscle" | "nerve";
+  /** changing it re-frames the view on the marked parts (marks alone don't move the camera) */
+  frameKey?: string;
 }
 
-export default function Viewer3D({ model: name, cam, marks, groupOf, onTap, onHover, label, initialOthers = "solid" }: Viewer3DProps) {
+export default function Viewer3D({ model: name, cam, marks, groupOf, onTap, onHover, label, initialOthers = "solid", kind = "muscle", frameKey }: Viewer3DProps) {
+  const nerve = kind === "nerve";
+  const thing = nerve ? "nerve" : "muscle";
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const viewer = useRef<Viewer | null>(null);
   const [model, setModel] = useState<Model | null>(null);
@@ -98,7 +107,7 @@ export default function Viewer3D({ model: name, cam, marks, groupOf, onTap, onHo
     reset();
   }, [model]);
   // another view tab: same model, turn to that side
-  useEffect(() => { reset(); }, [cam.toViewer.join(), cam.up.join()]);
+  useEffect(() => { reset(); }, [cam.toViewer.join(), cam.up.join(), frameKey]);
 
   // styles follow marks and toggles
   useEffect(() => {
@@ -109,12 +118,12 @@ export default function Viewer3D({ model: name, cam, marks, groupOf, onTap, onHo
     for (const p of model.parts) {
       const mark = marks[p.id] ?? byGroup.get(groupOf(p.id));
       if (p.id === "") styles.set("", { color: BONE, mode: bone ? "solid" : "hidden" });
-      else if (mark) styles.set(p.id, { color: MARK_COLORS[mark], mode: "solid" });
-      else styles.set(p.id, { color: muscleColor(p.id), mode: others });
+      else if (mark) styles.set(p.id, { color: nerve ? NERVE_TARGET : MARK_COLORS[mark], mode: "solid" });
+      else styles.set(p.id, { color: nerve ? NERVE_OTHER : muscleColor(p.id), mode: others });
     }
     v.styles = styles;
     v.draw();
-  }, [model, marks, others, bone]);
+  }, [model, marks, others, bone, nerve]);
 
   // pointer: drag turns, two fingers pinch/pan, right-drag or shift-drag pans, tap names a muscle
   const pointers = useRef(new Map<number, { x: number; y: number }>());
@@ -174,7 +183,7 @@ export default function Viewer3D({ model: name, cam, marks, groupOf, onTap, onHo
     <div className="map viewer3d">
       <canvas
         ref={canvasRef}
-        aria-label={`3D model: ${label}. Drag to turn, pinch or scroll to zoom, tap a muscle to see its facts.`}
+        aria-label={`3D model: ${label}. Drag to turn, pinch or scroll to zoom, tap a ${thing} to see ${nerve ? "its details" : "its facts"}.`}
         role="img"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -185,7 +194,7 @@ export default function Viewer3D({ model: name, cam, marks, groupOf, onTap, onHo
         onContextMenu={(e) => e.preventDefault()}
       />
       <div className="v3d-controls">
-        <div className="segmented small" role="group" aria-label="Other muscles">
+        <div className="segmented small" role="group" aria-label={`Other ${thing}s`}>
           <span className="seg-label">Others</span>
           {(["solid", "ghost", "hidden"] as const).map((o) => (
             <button key={o} type="button" aria-pressed={others === o} className={others === o ? "selected" : ""} onClick={() => setOthers(o)}>
@@ -201,7 +210,7 @@ export default function Viewer3D({ model: name, cam, marks, groupOf, onTap, onHo
         <button type="button" aria-label="Reset view" onClick={reset}>⤢</button>
       </div>
       {(error || !model) && <p className="map-status muted">{error ?? "Loading 3D…"}</p>}
-      <p className="v3d-hint muted">Drag to turn · pinch or scroll to zoom · tap a muscle for its facts</p>
+      <p className="v3d-hint muted">Drag to turn · pinch or scroll to zoom · tap a {thing} for {nerve ? "its details" : "its facts"}</p>
     </div>
   );
 }

@@ -24,6 +24,9 @@ Muscle Stack is made of two kinds of material under different licenses.
           hd-face-*, hd-faceside-*, hd-jaw-*, ll-foottop-*, ll-sole-*
         public/3d/ab-back.*, ab-front.*, bk-back.*, hd-face.*, hd-jaw.*,
           ll-sole.*
+        public/3d/nv-brachial.*, nv-lumbosacral.* (nerve courses)
+        public/decor/brachial-plexus.png, lumbosacral-plexus.png (nerves drawn
+          from Z-Anatomy's nerve curves, with its bones)
 
    b. Every other file in public/maps/, public/3d/ and public/decor/ is
       derived from

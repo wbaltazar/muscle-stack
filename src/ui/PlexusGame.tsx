@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import {
   buildPlexus, createPlexusRound, findByName, nameMatches, nextPlexus, plexusAnswered, plexusDone, recordPlexus,
   type Plexus, type PlexusId, type PlexusMode, type PlexusRound,
 } from "../core/plexus";
 import { PLEXUSES } from "../core/plexusData";
+import { curveOwners, PLEXUS_3D } from "../core/plexus3d";
 import { dataset } from "./dataset";
 import { FactsCard } from "./FactsCard";
 import type { Settings } from "./settings";
@@ -13,6 +14,8 @@ import { PlexusDiagram } from "./PlexusDiagram";
 const KIND_LABEL = { root: "Root (anterior ramus)", trunk: "Trunk", division: "Division", cord: "Cord", branch: "Branch", terminal: "Terminal branch" };
 const MODE_LABEL: Record<PlexusMode, string> = { study: "Study", locate: "Locate", identify: "Identify", quiz: "Quiz" };
 const plexusCache = new Map<PlexusId, Plexus>();
+const Viewer3D = lazy(() => import("./Viewer3D"));
+const FRONT = { toViewer: [0, -1, 0] as [number, number, number], up: [0, 0, 1] as [number, number, number] };
 export function getPlexus(id: PlexusId): Plexus {
   let p = plexusCache.get(id);
   if (!p) plexusCache.set(id, (p = buildPlexus(dataset, PLEXUSES.find((x) => x.id === id)!)));
@@ -66,6 +69,11 @@ export function PlexusGame({
   const [chose, setChose] = useState<number | null>(null);
   const [hover, setHover] = useState<{ id: string; x: number; y: number } | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
+  // 3D view (brachial and lumbosacral only): the chosen nerve's Z-Anatomy course, in yellow
+  const def3d = PLEXUS_3D[plexusId];
+  const owners = useMemo(() => (def3d ? curveOwners(def3d) : new Map<string, string>()), [def3d]);
+  const [in3d, setIn3d] = useState(false);
+  const [frame3d, setFrame3d] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const nextRef = useRef<HTMLButtonElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -89,6 +97,7 @@ export function PlexusGame({
 
   const advance = () => {
     clearTimeout(timer.current);
+    setIn3d(false); // each question starts on the diagram
     setRound((r) => (r ? nextPlexus(r) : r));
   };
   const finish = (correct: boolean, extra: Record<string, Mark> = {}) => {
@@ -201,6 +210,10 @@ export function PlexusGame({
   const total = round?.questions.length ?? 0;
   const pct = total ? (100 * (round!.current)) / total : 0;
   const info = showFacts && selected ? p.byId.get(selected) : null;
+  const target3d = selected ?? (answered && q ? q.id : null);
+  const show3d = !!def3d && in3d && explore;
+  const marks3d: Record<string, Mark> = Object.fromEntries((target3d && def3d?.nerves[target3d] || []).map((c) => [c, "target" as Mark]));
+  const open3d = (id: string | null) => { setIn3d(true); setFrame3d(`${id ?? ""}:${Date.now()}`); };
   const muscleCard = showFacts && muscle ? muscle : null;
   const quizMuscle = q?.quiz?.muscle;
   // after answering, the muscle in the question is a link to its facts
@@ -253,8 +266,17 @@ export function PlexusGame({
 
       <div className="stage">
         <div className="map-wrap" ref={wrapRef} onPointerDownCapture={stay}>
-          <PlexusDiagram plexus={p} marks={marks} labels={labels} onTap={onTap}
-            focus={q && (mode === "identify" || (mode === "quiz" && q.quiz?.kind !== "supplies") || answered) ? q.id : null} onHover={explore ? onHover : undefined} />
+          {show3d ? (
+            <Suspense fallback={<p className="map-status muted">Loading 3D…</p>}>
+              <Viewer3D kind="nerve" model={def3d!.model} cam={FRONT} marks={marks3d} frameKey={frame3d} initialOthers="solid"
+                groupOf={(c) => owners.get(c) ?? c} label={`${p.name} nerves`}
+                onTap={(c) => { const id = owners.get(c); if (id) onTap(id); }}
+                onHover={(c, x, y) => onHover(c ? owners.get(c) ?? c : null, x, y)} />
+            </Suspense>
+          ) : (
+            <PlexusDiagram plexus={p} marks={marks} labels={labels} onTap={onTap}
+              focus={q && (mode === "identify" || (mode === "quiz" && q.quiz?.kind !== "supplies") || answered) ? q.id : null} onHover={explore ? onHover : undefined} />
+          )}
           {explore && hover && (
             <div className="hover-tag" style={{ left: hover.x, top: hover.y }} aria-hidden="true">{name(hover.id)}</div>
           )}
@@ -279,6 +301,9 @@ export function PlexusGame({
             {info && (
               <section className="px-info" aria-label={info.name}>
                 <h3>{info.name}</h3>
+                {def3d && (def3d.nerves[info.id]
+                  ? !show3d && <button type="button" className="linkish view3d-link" onClick={() => open3d(info.id)}>View in 3D</button>
+                  : show3d && <p className="muted small">Not modelled in 3D.</p>)}
                 <dl>
                   <div><dt>Type</dt><dd>{KIND_LABEL[info.kind]}</dd></div>
                   <div><dt>Roots</dt><dd>{info.roots}</dd></div>
@@ -310,6 +335,12 @@ export function PlexusGame({
             title="Show details for what you tap: a structure's roots and branches, a muscle's facts">
             Facts
           </button>
+          {def3d && (
+            <button type="button" className={`chip ${in3d ? "selected" : ""}`} aria-pressed={in3d}
+              onClick={() => (in3d ? setIn3d(false) : open3d(target3d))} title="See the nerves' course along the bones in 3D">
+              3D
+            </button>
+          )}
         </nav>
       )}
     </div>

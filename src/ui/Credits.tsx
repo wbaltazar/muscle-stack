@@ -52,11 +52,13 @@ export function Credits({ onBack }: { onBack: () => void }) {
           <p>These views are rendered from <b>Z-Anatomy</b> 3D models, which fill gaps in BodyParts3D:</p>
           <blockquote>{za.credit}</blockquote>
           <p className="small">{zaLabels.join(" · ")}</p>
+          <p className="small">Also the 3D nerve views in the brachial and lumbosacral plexus games, and the plexus pictures behind the Nerve plexuses menu (Z-Anatomy's nerves and bones).</p>
           <dl>
             <dt>License</dt>
             <dd>
               <a href={za.licenseUrl} target="_blank" rel="noreferrer">{za.license}</a>. These drawings and 3D models (their files in{" "}
-              <span className="mono">maps/</span> and <span className="mono">3d/</span>) are shared under the same license.
+              <span className="mono">maps/</span>, <span className="mono">3d/</span> and{" "}
+              <span className="mono">decor/</span>) are shared under the same license.
             </dd>
             <dt>Source</dt>
             <dd>

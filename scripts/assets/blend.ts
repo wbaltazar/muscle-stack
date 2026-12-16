@@ -233,3 +233,96 @@ export function worldTriangles(bl: Blend, ob: BlendObject): { positions: Float32
   for (const f of faces) for (let k = 1; k + 1 < f.length; k++) det < 0 ? t.push(f[0]!, f[k + 1]!, f[k]!) : t.push(f[0]!, f[k]!, f[k + 1]!);
   return { positions: out, tris: Uint32Array.from(t) };
 }
+
+/**
+ * World-space tube mesh of a curve object (Z-Anatomy draws nerves and vessels as bevelled curves).
+ * Each spline is sampled (Bézier segments evaluated; poly/NURBS control points used as a polyline),
+ * then a ring of `sides` vertices sized by the bevel depth x point radius is swept along it.
+ */
+/** Thin nerves scaled up by `thicken` but no further than 3 mm; thicker ones keep their modelled size. */
+const thickRadius = (r: number, thicken: number) => (thicken === 1 ? r : Math.max(r, Math.min(r * thicken, 0.003)));
+
+export function curveTube(bl: Blend, ob: BlendObject, sides = 8, thicken = 1): { positions: Float32Array; tris: Uint32Array } {
+  const cb = bl.deref(ob.data, "Curve");
+  if (!cb) throw new Error(`curve data of ${ob.name} not found`);
+  const c = bl.body(cb);
+  const depth = Math.max(c.readFloatLE(bl.field("Curve", "ext2").abs), 1e-4);
+  const resolu = Math.max(2, Math.min(12, c.readInt16LE(bl.field("Curve", "resolu").abs)));
+  const N = bl.struct("Nurb");
+  const fN = (p: string) => bl.field("Nurb", p).abs;
+  const M = ob.world;
+  const scale = Math.cbrt(Math.abs(
+    M[0]! * (M[5]! * M[10]! - M[9]! * M[6]!) - M[4]! * (M[1]! * M[10]! - M[9]! * M[2]!) + M[8]! * (M[1]! * M[6]! - M[5]! * M[2]!),
+  )) || 1;
+  const world = (x: number, y: number, z: number): [number, number, number] =>
+    [0, 1, 2].map((r) => M[r]! * x + M[4 + r]! * y + M[8 + r]! * z + M[12 + r]!) as [number, number, number];
+
+  const pos: number[] = [];
+  const tri: number[] = [];
+  let ptr = c.readBigUInt64LE(bl.field("Curve", "nurb").abs);
+  for (let guard = 0; ptr && guard < 10000; guard++) {
+    const nb = bl.deref(ptr, "Nurb", cb);
+    if (!nb) break;
+    const n = bl.body(nb).subarray(0, N.size);
+    const pnts = n.readInt16LE(fN("pntsu"));
+    const cyclic = (n.readInt16LE(fN("flagu")) & 1) === 1;
+    const pts: { p: [number, number, number]; r: number }[] = [];
+    const bezPtr = n.readBigUInt64LE(fN("bezt")), bpPtr = n.readBigUInt64LE(fN("bp"));
+    if (bezPtr) {
+      const bb = bl.deref(bezPtr, "BezTriple", nb);
+      if (bb) {
+        const B = bl.body(bb);
+        const at = (i: number, k: number) => [0, 1, 2].map((j) => B.readFloatLE(i * 72 + (k * 3 + j) * 4)) as [number, number, number];
+        const rad = (i: number) => B.readFloatLE(i * 72 + 44);
+        const segs = cyclic ? pnts : pnts - 1;
+        for (let i = 0; i < segs; i++) {
+          const j = (i + 1) % pnts;
+          const p0 = at(i, 1), p1 = at(i, 2), p2 = at(j, 0), p3 = at(j, 1);
+          for (let s = 0; s < resolu; s++) {
+            const t = s / resolu, u = 1 - t;
+            const w = [u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t];
+            pts.push({ p: [0, 1, 2].map((k) => w[0]! * p0[k]! + w[1]! * p1[k]! + w[2]! * p2[k]! + w[3]! * p3[k]!) as [number, number, number], r: u * rad(i) + t * rad(j) });
+          }
+        }
+        if (!cyclic && pnts) pts.push({ p: at(pnts - 1, 1), r: rad(pnts - 1) });
+      }
+    } else if (bpPtr) {
+      const bb = bl.deref(bpPtr, "BPoint", nb);
+      if (bb) {
+        const B = bl.body(bb);
+        for (let i = 0; i < pnts; i++) pts.push({ p: [0, 1, 2].map((k) => B.readFloatLE(i * 36 + 4 * k)) as [number, number, number], r: B.readFloatLE(i * 36 + 28) });
+      }
+    }
+    // sweep a ring along the polyline (world space)
+    const W = pts.map((q) => ({ p: world(...q.p), r: thickRadius(Math.max(q.r, 0.05) * depth * scale, thicken) }));
+    if (W.length >= 2) {
+      let prevN: [number, number, number] | null = null;
+      const base = pos.length / 3;
+      for (let i = 0; i < W.length; i++) {
+        const a = W[Math.max(0, i - 1)]!.p, b = W[Math.min(W.length - 1, i + 1)]!.p;
+        let t = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+        const tl = Math.hypot(t[0]!, t[1]!, t[2]!) || 1;
+        t = t.map((x) => x / tl);
+        // parallel-transport a normal so the rings don't twist
+        let nn: number[] = prevN ?? (Math.abs(t[2]!) < 0.9 ? [0, 0, 1] : [1, 0, 0]);
+        const d = nn[0]! * t[0]! + nn[1]! * t[1]! + nn[2]! * t[2]!;
+        nn = nn.map((x, k) => x - d * t[k]!);
+        const nl = Math.hypot(nn[0]!, nn[1]!, nn[2]!) || 1;
+        nn = nn.map((x) => x / nl);
+        prevN = nn as [number, number, number];
+        const bnv = [t[1]! * nn[2]! - t[2]! * nn[1]!, t[2]! * nn[0]! - t[0]! * nn[2]!, t[0]! * nn[1]! - t[1]! * nn[0]!];
+        for (let s = 0; s < sides; s++) {
+          const ang = (s / sides) * Math.PI * 2, cs = Math.cos(ang), sn = Math.sin(ang);
+          for (let k = 0; k < 3; k++) pos.push(W[i]!.p[k]! + W[i]!.r * (cs * nn[k]! + sn * bnv[k]!));
+        }
+      }
+      for (let i = 0; i + 1 < W.length; i++)
+        for (let s = 0; s < sides; s++) {
+          const a = base + i * sides + s, b = base + i * sides + ((s + 1) % sides), c2 = a + sides, d2 = b + sides;
+          tri.push(a, c2, b, b, c2, d2);
+        }
+    }
+    ptr = n.readBigUInt64LE(fN("next"));
+  }
+  return { positions: Float32Array.from(pos), tris: Uint32Array.from(tri) };
+}

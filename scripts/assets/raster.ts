@@ -285,3 +285,42 @@ export function absorbEnclosed(r: Raster, bone: number): number {
   }
   return absorbed;
 }
+
+/** RGB PNG, downsampled by `factor`; `color(label, shade)` gives each pixel's colour (label -1 = background). */
+export function rgbPng(r: Raster, factor: number, color: (label: number, shade: number) => [number, number, number]): { png: Buffer; w: number; h: number } {
+  const w = Math.floor(r.w / factor), h = Math.floor(r.h / factor);
+  const raw = Buffer.alloc((3 * w + 1) * h);
+  for (let y = 0; y < h; y++) {
+    raw[y * (3 * w + 1)] = 0;
+    for (let x = 0; x < w; x++) {
+      const acc = [0, 0, 0];
+      for (let dy = 0; dy < factor; dy++)
+        for (let dx = 0; dx < factor; dx++) {
+          const i = (y * factor + dy) * r.w + x * factor + dx;
+          const c = color(r.label[i]!, r.shade[i]!);
+          for (let k = 0; k < 3; k++) acc[k]! += c[k]!;
+        }
+      for (let k = 0; k < 3; k++) raw[y * (3 * w + 1) + 1 + 3 * x + k] = Math.round(acc[k]! / (factor * factor));
+    }
+  }
+  const chunk = (type: string, data: Buffer) => {
+    const len = Buffer.alloc(4);
+    len.writeUInt32BE(data.length);
+    const td = Buffer.concat([Buffer.from(type, "ascii"), data]);
+    const crc = Buffer.alloc(4);
+    crc.writeUInt32BE(crc32(td) >>> 0);
+    return Buffer.concat([len, td, crc]);
+  };
+  const ihdr = Buffer.alloc(13);
+  ihdr.writeUInt32BE(w, 0);
+  ihdr.writeUInt32BE(h, 4);
+  ihdr[8] = 8; // bit depth
+  ihdr[9] = 2; // truecolour
+  const png = Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk("IHDR", ihdr),
+    chunk("IDAT", deflateSync(raw, { level: 9 })),
+    chunk("IEND", Buffer.alloc(0)),
+  ]);
+  return { png, w, h };
+}

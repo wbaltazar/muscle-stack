@@ -1,0 +1,1026 @@
+{
+ "source": {
+  "name": "BodyParts3D 4.0 (is-a tree, 99% polygon reduction)",
+  "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+  "file": "isa_BP3D_4.0_obj_99.zip",
+  "license": "CC BY 4.0",
+  "credit": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International"
+ },
+ "side": "right",
+ "map": {
+  "levator_palpebrae_superioris": {
+   "fma": "FMA49048",
+   "concept": "right levator palpebrae superioris"
+  },
+  "superior_rectus": {
+   "fma": "FMA49044",
+   "concept": "right superior rectus"
+  },
+  "inferior_rectus": {
+   "fma": "FMA49046",
+   "concept": "right inferior rectus"
+  },
+  "medial_rectus": {
+   "fma": "FMA49056",
+   "concept": "right medial rectus"
+  },
+  "lateral_rectus": {
+   "fma": "FMA49054",
+   "concept": "right lateral rectus"
+  },
+  "superior_oblique": {
+   "fma": "FMA49052",
+   "concept": "right superior oblique"
+  },
+  "inferior_oblique": {
+   "fma": "FMA49050",
+   "concept": "right inferior oblique"
+  },
+  "genioglossus": {
+   "fma": "FMA46698",
+   "concept": "right genioglossus"
+  },
+  "hyoglossus": {
+   "fma": "FMA46703",
+   "concept": "right hyoglossus"
+  },
+  "tensor_veli_palatini": {
+   "fma": "FMA46731",
+   "concept": "right tensor veli palatini"
+  },
+  "levator_veli_palatini": {
+   "fma": "FMA46728",
+   "concept": "right levator veli palatini"
+  },
+  "musculus_uvulae": {
+   "fma": "FMA46733",
+   "concept": "uvular muscle"
+  },
+  "palatopharyngeus": {
+   "fma": "FMA46671",
+   "concept": "right palatopharyngeus"
+  },
+  "superior_pharyngeal_constrictor": {
+   "fma": "FMA46631",
+   "concept": "right superior pharyngeal constrictor"
+  },
+  "middle_pharyngeal_constrictor": {
+   "fma": "FMA46633",
+   "concept": "right middle pharyngeal constrictor"
+  },
+  "inferior_pharyngeal_constrictor": {
+   "fma": "FMA46635",
+   "concept": "right inferior pharyngeal constrictor"
+  },
+  "stylopharyngeus": {
+   "fma": "FMA46667",
+   "concept": "right stylopharyngeus"
+  },
+  "salpingopharyngeus": {
+   "fma": "FMA46669",
+   "concept": "right salpingopharyngeus"
+  },
+  "cricothyroid": {
+   "fma": "FMA46608",
+   "concept": "zone of cricothyroid"
+  },
+  "cricothyroid_straight_part": {
+   "fma": "FMA46611",
+   "concept": "straight part of right cricothyroid"
+  },
+  "cricothyroid_oblique_part": {
+   "fma": "FMA46613",
+   "concept": "oblique part of right cricothyroid"
+  },
+  "posterior_cricoarytenoid": {
+   "fma": "FMA46577",
+   "concept": "right posterior crico-arytenoid"
+  },
+  "lateral_cricoarytenoid": {
+   "fma": "FMA46580",
+   "concept": "right lateral crico-arytenoid"
+  },
+  "transverse_arytenoid": {
+   "fma": "FMA46582",
+   "concept": "transverse arytenoid"
+  },
+  "oblique_arytenoid": {
+   "fma": "FMA46584",
+   "concept": "right oblique arytenoid"
+  },
+  "oblique_arytenoid_aryepiglottic_part": {
+   "fma": "FMA46604",
+   "concept": "right aryepiglotticus"
+  },
+  "thyroarytenoid": {
+   "fma": "FMA46589",
+   "concept": "right thyro-arytenoid"
+  },
+  "vocalis": {
+   "fma": "FMA46592",
+   "concept": "right vocalis"
+  },
+  "platysma": {
+   "fma": "FMA45739",
+   "concept": "right platysma"
+  },
+  "sternocleidomastoid": {
+   "fma": "FMA13408",
+   "concept": "right sternocleidomastoid"
+  },
+  "digastric": {
+   "fma": "FMA46292",
+   "concept": "right digastric"
+  },
+  "stylohyoid": {
+   "fma": "FMA45826",
+   "concept": "right stylohyoid"
+  },
+  "mylohyoid": {
+   "fma": "FMA46321",
+   "concept": "right mylohyoid"
+  },
+  "geniohyoid": {
+   "fma": "FMA46326",
+   "concept": "right geniohyoid"
+  },
+  "sternohyoid": {
+   "fma": "FMA13346",
+   "concept": "right sternohyoid"
+  },
+  "omohyoid": {
+   "fma": "FMA13348",
+   "concept": "right omohyoid"
+  },
+  "sternothyroid": {
+   "fma": "FMA13350",
+   "concept": "right sternothyroid"
+  },
+  "thyrohyoid": {
+   "fma": "FMA13352",
+   "concept": "right thyrohyoid"
+  },
+  "anterior_scalene": {
+   "fma": "FMA13392",
+   "concept": "right scalenus anterior"
+  },
+  "middle_scalene": {
+   "fma": "FMA13390",
+   "concept": "right scalenus medius"
+  },
+  "posterior_scalene": {
+   "fma": "FMA13388",
+   "concept": "right scalenus posterior"
+  },
+  "longus_colli": {
+   "fma": "FMA46279",
+   "concept": "zone of longus colli"
+  },
+  "longus_capitis": {
+   "fma": "FMA46309",
+   "concept": "right longus capitis"
+  },
+  "rectus_capitis_anterior": {
+   "fma": "FMA46313",
+   "concept": "right rectus capitis anterior"
+  },
+  "rectus_capitis_lateralis": {
+   "fma": "FMA46317",
+   "concept": "right rectus capitis lateralis"
+  },
+  "trapezius": {
+   "fma": "FMA32529",
+   "concept": "zone of trapezius"
+  },
+  "trapezius_descending_part": {
+   "fma": "FMA33586",
+   "concept": "descending part of right trapezius"
+  },
+  "trapezius_transverse_part": {
+   "fma": "FMA33584",
+   "concept": "transverse part of right trapezius"
+  },
+  "trapezius_ascending_part": {
+   "fma": "FMA33581",
+   "concept": "ascending part of right trapezius"
+  },
+  "levator_scapulae": {
+   "fma": "FMA32540",
+   "concept": "right levator scapulae"
+  },
+  "rhomboid_major": {
+   "fma": "FMA13381",
+   "concept": "right rhomboid major"
+  },
+  "rhomboid_minor": {
+   "fma": "FMA13383",
+   "concept": "right rhomboid minor"
+  },
+  "serratus_posterior_superior": {
+   "fma": "FMA13403",
+   "concept": "right serratus posterior superior"
+  },
+  "serratus_posterior_inferior": {
+   "fma": "FMA13405",
+   "concept": "right serratus posterior inferior"
+  },
+  "spinotransversales": {
+   "fma": "FMA77180",
+   "concept": "splenius"
+  },
+  "splenius_capitis": {
+   "fma": "FMA22728",
+   "concept": "right splenius capitis"
+  },
+  "splenius_cervicis": {
+   "fma": "FMA22726",
+   "concept": "right splenius cervicis"
+  },
+  "iliocostalis": {
+   "fma": "FMA77177",
+   "concept": "iliocostalis"
+  },
+  "iliocostalis_lumborum": {
+   "fma": "FMA22740",
+   "concept": "right iliocostalis lumborum"
+  },
+  "iliocostalis_thoracis": {
+   "fma": "FMA22742",
+   "concept": "right iliocostalis thoracis"
+  },
+  "iliocostalis_cervicis": {
+   "fma": "FMA22744",
+   "concept": "right iliocostalis cervicis"
+  },
+  "longissimus": {
+   "fma": "FMA77178",
+   "concept": "longissimus"
+  },
+  "longissimus_thoracis": {
+   "fma": "FMA22751",
+   "concept": "right longissimus thoracis"
+  },
+  "longissimus_cervicis": {
+   "fma": "FMA22757",
+   "concept": "right longissimus cervicis"
+  },
+  "longissimus_capitis": {
+   "fma": "FMA22754",
+   "concept": "right longissimus capitis"
+  },
+  "spinalis": {
+   "fma": "FMA77179",
+   "concept": "spinalis"
+  },
+  "spinalis_thoracis": {
+   "fma": "FMA22779",
+   "concept": "right spinalis thoracis"
+  },
+  "semispinalis": {
+   "fma": "FMA22823",
+   "concept": "semispinalis"
+  },
+  "semispinalis_thoracis": {
+   "fma": "FMA22872",
+   "concept": "right semispinalis thoracis"
+  },
+  "semispinalis_cervicis": {
+   "fma": "FMA22874",
+   "concept": "right semispinalis cervicis"
+  },
+  "semispinalis_capitis": {
+   "fma": "FMA22876",
+   "concept": "right semispinalis capitis"
+  },
+  "rotatores": {
+   "fma": "FMA23081",
+   "concept": "rotator muscle"
+  },
+  "rotatores_cervicis": {
+   "fma": "FMA23082",
+   "concept": "cervical rotator"
+  },
+  "rotatores_thoracis": {
+   "fma": "FMA23083",
+   "concept": "thoracic rotator"
+  },
+  "rotatores_lumborum": {
+   "fma": "FMA23084",
+   "concept": "lumbar rotator"
+  },
+  "interspinales_cervicis": {
+   "fma": "FMA71309",
+   "concept": "set of interspinales cervicis"
+  },
+  "interspinales_lumborum": {
+   "fma": "FMA71307",
+   "concept": "set of interspinales lumborum"
+  },
+  "intertransversarii_anterior_cervical": {
+   "fma": "FMA71442",
+   "concept": "set of anterior cervical intertransversarii"
+  },
+  "intertransversarii_posterior_cervical": {
+   "fma": "FMA71443",
+   "concept": "set of posterior cervical intertransversarii"
+  },
+  "levatores_costarum_breves": {
+   "fma": "FMA74077",
+   "concept": "set of right levatores costarum breves"
+  },
+  "levatores_costarum_longi": {
+   "fma": "FMA74075",
+   "concept": "set of right levatores costarum longi"
+  },
+  "rectus_capitis_posterior_major": {
+   "fma": "FMA32530",
+   "concept": "right rectus capitis posterior major"
+  },
+  "rectus_capitis_posterior_minor": {
+   "fma": "FMA32532",
+   "concept": "right rectus capitis posterior minor"
+  },
+  "obliquus_capitis_superior": {
+   "fma": "FMA32534",
+   "concept": "right obliquus capitis superior"
+  },
+  "obliquus_capitis_inferior": {
+   "fma": "FMA32536",
+   "concept": "right obliquus capitis inferior"
+  },
+  "pectoralis_major": {
+   "fma": "FMA34686",
+   "concept": "zone of pectoralis major"
+  },
+  "pectoralis_major_clavicular_head": {
+   "fma": "FMA34690",
+   "concept": "clavicular part of right pectoralis major"
+  },
+  "pectoralis_major_sternocostal_head": {
+   "fma": "FMA79979",
+   "concept": "sternocostal part of right pectoralis major"
+  },
+  "pectoralis_major_abdominal_part": {
+   "fma": "FMA45874",
+   "concept": "abdominal part of right pectoralis major"
+  },
+  "pectoralis_minor": {
+   "fma": "FMA13375",
+   "concept": "right pectoralis minor"
+  },
+  "subclavius": {
+   "fma": "FMA13412",
+   "concept": "right subclavius"
+  },
+  "serratus_anterior": {
+   "fma": "FMA13398",
+   "concept": "right serratus anterior"
+  },
+  "external_intercostals": {
+   "fma": "FMA9756",
+   "concept": "external intercostal muscle"
+  },
+  "internal_intercostals": {
+   "fma": "FMA9757",
+   "concept": "internal intercostal muscle"
+  },
+  "innermost_intercostals": {
+   "fma": "FMA9758",
+   "concept": "innermost intercostal muscle"
+  },
+  "transversus_thoracis": {
+   "fma": "FMA9761",
+   "concept": "right transversus thoracis"
+  },
+  "diaphragm": {
+   "fma": "FMA13295",
+   "concept": "diaphragm"
+  },
+  "external_oblique": {
+   "fma": "FMA13336",
+   "concept": "right external oblique"
+  },
+  "levator_ani": {
+   "fma": "FMA19089",
+   "concept": "zone of levator ani"
+  },
+  "levator_ani_pubococcygeus": {
+   "fma": "FMA45854",
+   "concept": "right pubococcygeus"
+  },
+  "levator_ani_puborectalis": {
+   "fma": "FMA45856",
+   "concept": "right puborectalis"
+  },
+  "levator_ani_iliococcygeus": {
+   "fma": "FMA45858",
+   "concept": "right iliococcygeus"
+  },
+  "ischiococcygeus": {
+   "fma": "FMA46443",
+   "concept": "right coccygeus"
+  },
+  "external_anal_sphincter": {
+   "fma": "FMA21930",
+   "concept": "external anal sphincter"
+  },
+  "deltoid": {
+   "fma": "FMA34676",
+   "concept": "zone of deltoid"
+  },
+  "deltoid_clavicular_part": {
+   "fma": "FMA34680",
+   "concept": "clavicular part of right deltoid"
+  },
+  "deltoid_acromial_part": {
+   "fma": "FMA34682",
+   "concept": "acromial part of right deltoid"
+  },
+  "deltoid_spinal_part": {
+   "fma": "FMA34684",
+   "concept": "spinal part of right deltoid"
+  },
+  "supraspinatus": {
+   "fma": "FMA32544",
+   "concept": "right supraspinatus"
+  },
+  "infraspinatus": {
+   "fma": "FMA32547",
+   "concept": "right infraspinatus muscle"
+  },
+  "teres_minor": {
+   "fma": "FMA32553",
+   "concept": "right teres minor"
+  },
+  "teres_major": {
+   "fma": "FMA32551",
+   "concept": "right teres major"
+  },
+  "subscapularis": {
+   "fma": "FMA13414",
+   "concept": "right subscapularis"
+  },
+  "biceps_brachii_long_head": {
+   "fma": "FMA37686",
+   "concept": "long head of right biceps brachii"
+  },
+  "biceps_brachii_short_head": {
+   "fma": "FMA37684",
+   "concept": "short head of right biceps brachii"
+  },
+  "coracobrachialis": {
+   "fma": "FMA37665",
+   "concept": "right coracobrachialis"
+  },
+  "brachialis": {
+   "fma": "FMA37668",
+   "concept": "right brachialis"
+  },
+  "triceps_brachii_long_head": {
+   "fma": "FMA37699",
+   "concept": "long head of right triceps brachii"
+  },
+  "triceps_brachii_lateral_head": {
+   "fma": "FMA37697",
+   "concept": "lateral head of right triceps brachii"
+  },
+  "triceps_brachii_medial_head": {
+   "fma": "FMA37695",
+   "concept": "medial head of right triceps brachii"
+  },
+  "anconeus": {
+   "fma": "FMA37705",
+   "concept": "right anconeus"
+  },
+  "pronator_teres_humeral_head": {
+   "fma": "FMA38560",
+   "concept": "humeral head of right pronator teres"
+  },
+  "pronator_teres_ulnar_head": {
+   "fma": "FMA38562",
+   "concept": "ulnar head of right pronator teres"
+  },
+  "flexor_carpi_radialis": {
+   "fma": "FMA38460",
+   "concept": "right flexor carpi radialis"
+  },
+  "palmaris_longus": {
+   "fma": "FMA38463",
+   "concept": "right palmaris longus"
+  },
+  "flexor_carpi_ulnaris_humeral_head": {
+   "fma": "FMA38617",
+   "concept": "humeral head of right flexor carpi ulnaris"
+  },
+  "flexor_carpi_ulnaris_ulnar_head": {
+   "fma": "FMA38619",
+   "concept": "ulnar head of right flexor carpi ulnaris"
+  },
+  "flexor_digitorum_superficialis": {
+   "fma": "FMA38470",
+   "concept": "right flexor digitorum superficialis"
+  },
+  "flexor_digitorum_profundus": {
+   "fma": "FMA38479",
+   "concept": "right flexor digitorum profundus"
+  },
+  "flexor_pollicis_longus": {
+   "fma": "FMA38482",
+   "concept": "right flexor pollicis longus"
+  },
+  "pronator_quadratus": {
+   "fma": "FMA38454",
+   "concept": "right pronator quadratus"
+  },
+  "brachioradialis": {
+   "fma": "FMA38486",
+   "concept": "right brachioradialis"
+  },
+  "extensor_carpi_radialis_longus": {
+   "fma": "FMA38495",
+   "concept": "right extensor carpi radialis longus"
+  },
+  "extensor_carpi_radialis_brevis": {
+   "fma": "FMA38498",
+   "concept": "right extensor carpi radialis brevis"
+  },
+  "extensor_digitorum": {
+   "fma": "FMA38501",
+   "concept": "right extensor digitorum"
+  },
+  "extensor_digiti_minimi": {
+   "fma": "FMA38504",
+   "concept": "right extensor digiti minimi"
+  },
+  "extensor_carpi_ulnaris": {
+   "fma": "FMA38507",
+   "concept": "right extensor carpi ulnaris"
+  },
+  "supinator": {
+   "fma": "FMA38513",
+   "concept": "right supinator"
+  },
+  "abductor_pollicis_longus": {
+   "fma": "FMA38516",
+   "concept": "right abductor pollicis longus"
+  },
+  "extensor_pollicis_brevis": {
+   "fma": "FMA38519",
+   "concept": "right extensor pollicis brevis"
+  },
+  "extensor_pollicis_longus": {
+   "fma": "FMA38522",
+   "concept": "right extensor pollicis longus"
+  },
+  "extensor_indicis": {
+   "fma": "FMA38525",
+   "concept": "right extensor indicis"
+  },
+  "abductor_pollicis_brevis": {
+   "fma": "FMA37386",
+   "concept": "right abductor pollicis brevis"
+  },
+  "flexor_pollicis_brevis": {
+   "fma": "FMA37388",
+   "concept": "right flexor pollicis brevis"
+  },
+  "flexor_pollicis_brevis_superficial_head": {
+   "fma": "FMA65198",
+   "concept": "superficial head of right flexor pollicis brevis"
+  },
+  "opponens_pollicis": {
+   "fma": "FMA37390",
+   "concept": "right opponens pollicis"
+  },
+  "abductor_digiti_minimi_hand": {
+   "fma": "FMA37396",
+   "concept": "abductor digiti minimi of right hand"
+  },
+  "flexor_digiti_minimi_brevis_hand": {
+   "fma": "FMA37398",
+   "concept": "flexor digiti minimi brevis of right hand"
+  },
+  "opponens_digiti_minimi_hand": {
+   "fma": "FMA37400",
+   "concept": "opponens digiti minimi of right hand"
+  },
+  "adductor_pollicis_oblique_head": {
+   "fma": "FMA46121",
+   "concept": "oblique head of right adductor pollicis"
+  },
+  "adductor_pollicis_transverse_head": {
+   "fma": "FMA46123",
+   "concept": "transverse head of right adductor pollicis"
+  },
+  "lumbricals_hand": {
+   "fma": "FMA42398",
+   "concept": "set of lumbricals of right hand"
+  },
+  "dorsal_interossei_hand": {
+   "fma": "FMA42404",
+   "concept": "set of dorsal interossei of right hand"
+  },
+  "palmar_interossei": {
+   "fma": "FMA42402",
+   "concept": "set of palmar interossei of right hand"
+  },
+  "gluteus_maximus": {
+   "fma": "FMA22328",
+   "concept": "right gluteus maximus"
+  },
+  "gluteus_medius": {
+   "fma": "FMA22330",
+   "concept": "right gluteus medius"
+  },
+  "gluteus_minimus": {
+   "fma": "FMA22332",
+   "concept": "right gluteus minimus"
+  },
+  "tensor_fasciae_latae": {
+   "fma": "FMA22425",
+   "concept": "right tensor fasciae latae"
+  },
+  "piriformis": {
+   "fma": "FMA22340",
+   "concept": "right piriformis"
+  },
+  "superior_gemellus": {
+   "fma": "FMA22334",
+   "concept": "right gemellus superior"
+  },
+  "obturator_internus": {
+   "fma": "FMA22324",
+   "concept": "right obturator internus"
+  },
+  "inferior_gemellus": {
+   "fma": "FMA22336",
+   "concept": "right gemellus inferior"
+  },
+  "quadratus_femoris": {
+   "fma": "FMA22338",
+   "concept": "right quadratus femoris"
+  },
+  "psoas_major": {
+   "fma": "FMA22342",
+   "concept": "right psoas major"
+  },
+  "iliacus": {
+   "fma": "FMA22322",
+   "concept": "right iliacus"
+  },
+  "sartorius": {
+   "fma": "FMA22354",
+   "concept": "right sartorius"
+  },
+  "quadriceps_femoris": {
+   "fma": "FMA22429",
+   "concept": "zone of quadriceps femoris"
+  },
+  "rectus_femoris": {
+   "fma": "FMA38928",
+   "concept": "right rectus femoris"
+  },
+  "vastus_lateralis": {
+   "fma": "FMA38930",
+   "concept": "right vastus lateralis"
+  },
+  "vastus_medialis": {
+   "fma": "FMA38932",
+   "concept": "right vastus medialis"
+  },
+  "vastus_intermedius": {
+   "fma": "FMA38934",
+   "concept": "right vastus intermedius"
+  },
+  "pectineus": {
+   "fma": "FMA22450",
+   "concept": "right pectineus"
+  },
+  "adductor_longus": {
+   "fma": "FMA22456",
+   "concept": "right adductor longus"
+  },
+  "adductor_brevis": {
+   "fma": "FMA22452",
+   "concept": "right adductor brevis"
+  },
+  "adductor_magnus": {
+   "fma": "FMA22459",
+   "concept": "right adductor magnus"
+  },
+  "adductor_magnus_adductor_part_minimus": {
+   "fma": "FMA43886",
+   "concept": "right adductor minimus"
+  },
+  "gracilis": {
+   "fma": "FMA43883",
+   "concept": "right gracilis"
+  },
+  "obturator_externus": {
+   "fma": "FMA22326",
+   "concept": "right obturator externus"
+  },
+  "biceps_femoris_long_head": {
+   "fma": "FMA45888",
+   "concept": "long head of right biceps femoris"
+  },
+  "biceps_femoris_short_head": {
+   "fma": "FMA45891",
+   "concept": "short head of right biceps femoris"
+  },
+  "semitendinosus": {
+   "fma": "FMA22358",
+   "concept": "right semitendinosus"
+  },
+  "semimembranosus": {
+   "fma": "FMA22448",
+   "concept": "right semimembranosus"
+  },
+  "tibialis_anterior": {
+   "fma": "FMA22544",
+   "concept": "right tibialis anterior"
+  },
+  "extensor_hallucis_longus": {
+   "fma": "FMA22546",
+   "concept": "right extensor hallucis longus"
+  },
+  "extensor_digitorum_longus": {
+   "fma": "FMA22548",
+   "concept": "right extensor digitorum longus"
+  },
+  "fibularis_tertius": {
+   "fma": "FMA22550",
+   "concept": "right fibularis tertius"
+  },
+  "fibularis_longus": {
+   "fma": "FMA22552",
+   "concept": "right fibularis longus"
+  },
+  "fibularis_brevis": {
+   "fma": "FMA22554",
+   "concept": "right fibularis brevis"
+  },
+  "gastrocnemius_medial_head": {
+   "fma": "FMA45957",
+   "concept": "medial head of right gastrocnemius"
+  },
+  "gastrocnemius_lateral_head": {
+   "fma": "FMA45960",
+   "concept": "lateral head of right gastrocnemius"
+  },
+  "soleus": {
+   "fma": "FMA22558",
+   "concept": "right soleus"
+  },
+  "plantaris": {
+   "fma": "FMA22560",
+   "concept": "right plantaris"
+  },
+  "popliteus": {
+   "fma": "FMA22591",
+   "concept": "right popliteus"
+  },
+  "flexor_hallucis_longus": {
+   "fma": "FMA65014",
+   "concept": "right flexor hallucis longus"
+  },
+  "flexor_digitorum_longus": {
+   "fma": "FMA65016",
+   "concept": "right flexor digitorum longus"
+  },
+  "tibialis_posterior": {
+   "fma": "FMA65018",
+   "concept": "right tibialis posterior"
+  },
+  "extensor_hallucis_brevis": {
+   "fma": "FMA51144",
+   "concept": "right extensor hallucis brevis"
+  },
+  "abductor_hallucis": {
+   "fma": "FMA37459",
+   "concept": "right abductor hallucis"
+  },
+  "flexor_digitorum_brevis": {
+   "fma": "FMA37461",
+   "concept": "right flexor digitorum brevis"
+  },
+  "abductor_digiti_minimi_foot": {
+   "fma": "FMA37463",
+   "concept": "abductor digiti minimi of right foot"
+  },
+  "quadratus_plantae": {
+   "fma": "FMA37465",
+   "concept": "right flexor accessorius"
+  },
+  "lumbricals_foot_1": {
+   "fma": "FMA37717",
+   "concept": "first lumbrical of right foot"
+  },
+  "lumbricals_foot_2": {
+   "fma": "FMA37719",
+   "concept": "second lumbrical of right foot"
+  },
+  "lumbricals_foot_3": {
+   "fma": "FMA37485",
+   "concept": "third lumbrical of right foot"
+  },
+  "lumbricals_foot_4": {
+   "fma": "FMA37483",
+   "concept": "fourth lumbrical of right foot"
+  },
+  "flexor_hallucis_brevis_medial_head": {
+   "fma": "FMA45971",
+   "concept": "medial head of right flexor hallucis brevis"
+  },
+  "flexor_hallucis_brevis_lateral_head": {
+   "fma": "FMA45973",
+   "concept": "lateral head of right flexor hallucis brevis"
+  },
+  "adductor_hallucis_oblique_head": {
+   "fma": "FMA46018",
+   "concept": "oblique head of right adductor hallucis"
+  },
+  "adductor_hallucis_transverse_head": {
+   "fma": "FMA46020",
+   "concept": "transverse head of right adductor hallucis"
+  },
+  "flexor_digiti_minimi_brevis_foot": {
+   "fma": "FMA37471",
+   "concept": "flexor digiti minimi brevis of right foot"
+  },
+  "opponens_digiti_minimi_foot": {
+   "fma": "FMA86034",
+   "concept": "opponens digiti minimi of right foot"
+  },
+  "plantar_interossei_1": {
+   "fma": "FMA37745",
+   "concept": "first plantar interosseous of right foot"
+  },
+  "plantar_interossei_2": {
+   "fma": "FMA37743",
+   "concept": "second plantar interosseous of right foot"
+  },
+  "plantar_interossei_3": {
+   "fma": "FMA37741",
+   "concept": "third plantar interosseous of right foot"
+  }
+ },
+ "unmapped": [
+  "epicranius",
+  "occipitofrontalis",
+  "occipitofrontalis_frontal_belly",
+  "occipitofrontalis_occipital_belly",
+  "temporoparietalis",
+  "auricularis_anterior",
+  "auricularis_superior",
+  "auricularis_posterior",
+  "helicis_major",
+  "helicis_minor",
+  "tragicus",
+  "antitragicus",
+  "transversus_auriculae",
+  "obliquus_auriculae",
+  "orbicularis_oculi",
+  "orbicularis_oculi_orbital_part",
+  "orbicularis_oculi_palpebral_part",
+  "orbicularis_oculi_deep_part",
+  "corrugator_supercilii",
+  "depressor_supercilii",
+  "procerus",
+  "nasalis",
+  "nasalis_transverse_part",
+  "nasalis_alar_part",
+  "depressor_septi_nasi",
+  "orbicularis_oris",
+  "buccinator",
+  "levator_labii_superioris",
+  "levator_labii_superioris_alaeque_nasi",
+  "zygomaticus_major",
+  "zygomaticus_minor",
+  "levator_anguli_oris",
+  "risorius",
+  "depressor_anguli_oris",
+  "depressor_labii_inferioris",
+  "mentalis",
+  "transversus_menti",
+  "incisivus_labii_superioris",
+  "incisivus_labii_inferioris",
+  "masseter",
+  "masseter_superficial_part",
+  "masseter_deep_part",
+  "temporalis",
+  "lateral_pterygoid",
+  "lateral_pterygoid_upper_head",
+  "lateral_pterygoid_lower_head",
+  "medial_pterygoid",
+  "tensor_tympani",
+  "stapedius",
+  "chondroglossus",
+  "styloglossus",
+  "superior_longitudinal_tongue",
+  "inferior_longitudinal_tongue",
+  "transverse_tongue",
+  "vertical_tongue",
+  "palatoglossus",
+  "superior_pharyngeal_constrictor_pterygopharyngeal_part",
+  "superior_pharyngeal_constrictor_buccopharyngeal_part",
+  "superior_pharyngeal_constrictor_mylopharyngeal_part",
+  "superior_pharyngeal_constrictor_glossopharyngeal_part",
+  "middle_pharyngeal_constrictor_chondropharyngeal_part",
+  "middle_pharyngeal_constrictor_ceratopharyngeal_part",
+  "inferior_pharyngeal_constrictor_thyropharyngeal_part",
+  "inferior_pharyngeal_constrictor_cricopharyngeal_part",
+  "arytenoid",
+  "thyroarytenoid_thyroepiglottic_part",
+  "ceratocricoid",
+  "sternocleidomastoid_sternal_head",
+  "sternocleidomastoid_clavicular_head",
+  "digastric_anterior_belly",
+  "digastric_posterior_belly",
+  "omohyoid_superior_belly",
+  "omohyoid_inferior_belly",
+  "levator_glandulae_thyroideae",
+  "scalenus_minimus",
+  "latissimus_dorsi",
+  "erector_spinae",
+  "spinalis_cervicis",
+  "spinalis_capitis",
+  "transversospinales",
+  "multifidus",
+  "interspinales",
+  "interspinales_thoracis",
+  "intertransversarii",
+  "intertransversarii_thoracic",
+  "intertransversarii_medial_lumbar",
+  "intertransversarii_lateral_lumbar",
+  "levatores_costarum",
+  "sternalis",
+  "subcostales",
+  "diaphragm_sternal_part",
+  "diaphragm_costal_part",
+  "diaphragm_lumbar_part",
+  "diaphragm_lumbar_part_right_crus",
+  "diaphragm_lumbar_part_left_crus",
+  "rectus_abdominis",
+  "pyramidalis",
+  "internal_oblique",
+  "transversus_abdominis",
+  "cremaster",
+  "quadratus_lumborum",
+  "levator_ani_pubococcygeus_puboperinealis",
+  "levator_ani_pubococcygeus_puboprostaticus",
+  "levator_ani_pubococcygeus_pubovaginalis",
+  "levator_ani_pubococcygeus_puboanalis",
+  "deep_transverse_perineal",
+  "external_urethral_sphincter",
+  "compressor_urethrae",
+  "sphincter_urethrovaginalis",
+  "superficial_transverse_perineal",
+  "ischiocavernosus",
+  "bulbospongiosus",
+  "external_anal_sphincter_subcutaneous_part",
+  "external_anal_sphincter_superficial_part",
+  "external_anal_sphincter_deep_part",
+  "biceps_brachii",
+  "triceps_brachii",
+  "articularis_cubiti",
+  "pronator_teres",
+  "flexor_carpi_ulnaris",
+  "flexor_digitorum_superficialis_humeroulnar_head",
+  "flexor_digitorum_superficialis_radial_head",
+  "flexor_pollicis_brevis_deep_head",
+  "palmaris_brevis",
+  "adductor_pollicis",
+  "lumbricals_hand_1",
+  "lumbricals_hand_2",
+  "lumbricals_hand_3",
+  "lumbricals_hand_4",
+  "dorsal_interossei_hand_1",
+  "dorsal_interossei_hand_2",
+  "dorsal_interossei_hand_3",
+  "dorsal_interossei_hand_4",
+  "palmar_interossei_1",
+  "palmar_interossei_2",
+  "palmar_interossei_3",
+  "iliopsoas",
+  "psoas_minor",
+  "rectus_femoris_straight_head",
+  "rectus_femoris_reflected_head",
+  "articularis_genus",
+  "adductor_magnus_adductor_part",
+  "adductor_magnus_hamstring_part",
+  "biceps_femoris",
+  "triceps_surae",
+  "gastrocnemius",
+  "extensor_digitorum_brevis",
+  "lumbricals_foot",
+  "flexor_hallucis_brevis",
+  "adductor_hallucis",
+  "dorsal_interossei_foot",
+  "dorsal_interossei_foot_1",
+  "dorsal_interossei_foot_2",
+  "dorsal_interossei_foot_3",
+  "dorsal_interossei_foot_4",
+  "plantar_interossei"
+ ]
+}

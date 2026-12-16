@@ -1,0 +1,286 @@
+import { drawable } from "../core/locate";
+import { countSlots, defaultTimeLimitSec, LIMB_PARTS, type LimbPart, type Scope } from "../core/quiz";
+import { REGION_IDS, type RegionId } from "../core/types";
+import { FACT_FIELDS, FACT_LABELS } from "../core/facts";
+import { quizPool, type PlexusMode } from "../core/plexus";
+import { PLEXUSES } from "../core/plexusData";
+import { getPlexus } from "./PlexusGame";
+
+const PLEXUS_MODES: { mode: PlexusMode; label: string; blurb: string }[] = [
+  { mode: "study", label: "Study", blurb: "Labelled diagram. Tap any part for its roots, branches, the muscles it supplies and its skin area." },
+  { mode: "locate", label: "Locate", blurb: "A structure is named; tap it on the unlabelled diagram." },
+  { mode: "identify", label: "Identify", blurb: "A structure is highlighted; type its name." },
+  { mode: "quiz", label: "Quiz", blurb: "Which nerve supplies a muscle, what a nerve supplies, its roots and where it comes from." },
+];
+import { dataset } from "./dataset";
+import { MAP_REGIONS, mapIndex } from "./maps";
+import type { Mode, Settings } from "./settings";
+
+const MODES: { mode: Mode; label: string; blurb: string }[] = [
+  { mode: "locate", label: "Locate", blurb: "A muscle is named; tap it on the model. Switch views and peel back layers to find deep ones." },
+  { mode: "identify", label: "Identify", blurb: "A muscle is highlighted; type its name. Typos and synonyms are accepted." },
+  { mode: "facts", label: "Facts", blurb: "A muscle is shown and named; pick its origin, insertion, action or innervation from four choices." },
+  { mode: "name", label: "Name 'em all", blurb: "Type every muscle you can before the clock runs out. Typos are forgiven; synonyms and eponyms count." },
+];
+const QUESTION_CHOICES: { value: number | null; label: string }[] = [
+  { value: 10, label: "10" },
+  { value: 20, label: "20" },
+  { value: null, label: "All" },
+];
+
+const TIMER_CHOICES: { value: Settings["timer"]; label: string }[] = [
+  { value: "auto", label: "Auto" },
+  { value: 5, label: "5 min" },
+  { value: 10, label: "10 min" },
+  { value: 20, label: "20 min" },
+  { value: 45, label: "45 min" },
+  { value: null, label: "Untimed" },
+];
+
+const sameScope = (a: Scope, b: Scope) =>
+  a.kind === b.kind && (a.kind === "all" || (b.kind === "region" && a.region === b.region));
+
+export function Home({
+  settings,
+  onChange,
+  onStart,
+  onCredits,
+  onPlexus,
+}: {
+  settings: Settings;
+  onChange: (s: Settings) => void;
+  onStart: () => void;
+  onCredits: () => void;
+  onPlexus: () => void;
+}) {
+  const mapMode = settings.mode !== "name";
+  const scopes: { scope: Scope; label: string }[] = [
+    ...REGION_IDS.map((region) => ({ scope: { kind: "region", region } as Scope, label: dataset.regions.get(region)!.name })),
+    { scope: { kind: "all" }, label: "Whole body" },
+  ];
+  const hasMaps = (scope: Scope) => scope.kind === "all" || MAP_REGIONS.has(scope.region);
+  const count = (scope: Scope) =>
+    mapMode
+      ? hasMaps(scope) ? drawable(dataset, mapIndex, { ...settings, scope }).drawn.length : 0
+      : countSlots(dataset, { ...settings, scope });
+  const n = count(settings.scope);
+  const limbParts = settings.scope.kind === "region" ? LIMB_PARTS[settings.scope.region] : undefined;
+  const autoMin = Math.round(defaultTimeLimitSec(n) / 60);
+  const set = (patch: Partial<Settings>) => onChange({ ...settings, ...patch });
+  const setMode = (mode: Mode) =>
+    set(mode !== "name" && !hasMaps(settings.scope) ? { mode, scope: { kind: "region", region: "upper_limb" } } : { mode });
+  const current = MODES.find((m) => m.mode === settings.mode)!;
+  const plexusCount = (() => {
+    const p = getPlexus(settings.plexus);
+    const all = settings.plexusMode === "quiz" ? quizPool(dataset, p, Math.random).length : p.nodes.length;
+    return settings.questions === null ? all : Math.min(settings.questions, all);
+  })();
+  const asked = mapMode && settings.questions !== null ? Math.min(settings.questions, n) : n;
+
+  return (
+    <main className={`home ${settings.topic === "nerves" ? "nerve" : ""}`}>
+      <header className="hero">
+        <h1>
+          Muscle <span>Stack</span>
+        </h1>
+        <p>
+          {settings.topic === "nerves"
+            ? "Learn the brachial, lumbosacral and cervical plexuses, root to branch."
+            : "Learn every named skeletal muscle, superficial to deep."}
+        </p>
+        <div className="topic-switch" role="tablist" aria-label="Topic">
+          {([["muscles", "Muscles"], ["nerves", "Nerve plexuses"]] as const).map(([t, label]) => (
+            <button key={t} type="button" role="tab" aria-selected={settings.topic === t}
+              className={settings.topic === t ? "selected" : ""} onClick={() => set({ topic: t })}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </header>
+
+      {settings.topic !== "nerves" && (
+      <section className="card">
+        <div className="segmented mode-pick grid4" role="radiogroup" aria-label="Game">
+          {MODES.map((m) => (
+            <button
+              key={m.mode}
+              type="button"
+              role="radio"
+              aria-checked={settings.mode === m.mode}
+              className={settings.mode === m.mode ? "selected" : ""}
+              onClick={() => setMode(m.mode)}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+        <p className="muted">{current.blurb}</p>
+
+        <fieldset>
+          <legend>Region</legend>
+          <div className="region-grid">
+            {scopes.map(({ scope, label }) => (
+              <button
+                key={label}
+                type="button"
+                className={`region ${sameScope(scope, settings.scope) ? "selected" : ""}`}
+                aria-pressed={sameScope(scope, settings.scope)}
+                disabled={mapMode && !hasMaps(scope)}
+                onClick={() => !sameScope(scope, settings.scope) && set({ scope })}
+              >
+                <span>{label}</span>
+                <small>{mapMode && !hasMaps(scope) ? "soon" : count(scope)}</small>
+              </button>
+            ))}
+          </div>
+          {limbParts && settings.scope.kind === "region" && (
+            <div className="limb-part" role="radiogroup" aria-label="Part of the limb">
+              {([undefined, "proximal", "distal"] as (LimbPart | undefined)[]).map((part) => {
+                const scope: Scope = { kind: "region", region: (settings.scope as { region: RegionId }).region, ...(part ? { part } : {}) };
+                const on = (settings.scope.kind === "region" ? settings.scope.part : undefined) === part;
+                return (
+                  <button key={part ?? "whole"} type="button" role="radio" aria-checked={on} className={`region ${on ? "selected" : ""}`}
+                    onClick={() => set({ scope })}>
+                    <span className="top">
+                      {part ? (part === "proximal" ? "Proximal" : "Distal") : "Whole"}
+                      <small>{count(scope)}</small>
+                    </span>
+                    <small className="sub">{part ? limbParts[part].label : "Both halves"}</small>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </fieldset>
+
+        {settings.mode === "facts" && (
+          <fieldset>
+            <legend>Ask about</legend>
+            <div className="segmented grid4" role="group" aria-label="Facts to ask about">
+              {FACT_FIELDS.map((f) => {
+                const on = settings.factFields.includes(f);
+                return (
+                  <button key={f} type="button" aria-pressed={on} className={on ? "selected" : ""}
+                    onClick={() => {
+                      const next = on ? settings.factFields.filter((x) => x !== f) : FACT_FIELDS.filter((x) => x === f || settings.factFields.includes(x));
+                      if (next.length) set({ factFields: next });
+                    }}>
+                    {FACT_LABELS[f]}
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+        )}
+
+        <fieldset>
+          <legend>Count</legend>
+          <div className="segmented" role="radiogroup">
+            {(["whole", "parts"] as const).map((g) => (
+              <button
+                key={g}
+                type="button"
+                role="radio"
+                aria-checked={settings.granularity === g}
+                className={settings.granularity === g ? "selected" : ""}
+                onClick={() => set({ granularity: g })}
+              >
+                {g === "whole" ? "Whole muscles" : "Every head & part"}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        {mapMode ? (
+          <fieldset>
+            <legend>Questions</legend>
+            <div className="segmented" role="radiogroup">
+              {QUESTION_CHOICES.map((c) => (
+                <button
+                  key={c.label}
+                  type="button"
+                  role="radio"
+                  aria-checked={settings.questions === c.value}
+                  className={settings.questions === c.value ? "selected" : ""}
+                  onClick={() => set({ questions: c.value })}
+                >
+                  {c.value === null ? `All (${n})` : c.label}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        ) : (
+        <fieldset>
+          <legend>Timer</legend>
+          <div className="segmented wrap" role="radiogroup">
+            {TIMER_CHOICES.map((c) => (
+              <button
+                key={c.label}
+                type="button"
+                role="radio"
+                aria-checked={settings.timer === c.value}
+                className={settings.timer === c.value ? "selected" : ""}
+                onClick={() => set({ timer: c.value })}
+              >
+                {c.value === "auto" ? `Auto (${autoMin} min)` : c.label}
+              </button>
+            ))}
+          </div>
+        </fieldset>
+        )}
+
+        <fieldset className="toggles">
+          <legend>Include</legend>
+          <label>
+            <input type="checkbox" checked={settings.includeInconstant} onChange={(e) => set({ includeInconstant: e.target.checked })} />
+            Inconstant muscles <span className="muted">(palmaris longus, plantaris, pyramidalis…)</span>
+          </label>
+          <label>
+            <input type="checkbox" checked={settings.includeExtended} onChange={(e) => set({ includeExtended: e.target.checked })} />
+            Extended set <span className="muted">(intrinsic auricular, TA2 levator ani subdivisions…)</span>
+          </label>
+        </fieldset>
+
+        <button type="button" className="primary start" onClick={onStart} disabled={n === 0}>
+          {mapMode ? `Start: ${asked} questions` : `Start: ${n} muscles`}
+        </button>
+      </section>
+      )}
+
+      {settings.topic === "nerves" && (
+      <section className="card plexus-home">
+        <fieldset>
+          <legend>Plexus</legend>
+        <div className="region-grid">
+          {PLEXUSES.map((x) => (
+            <button key={x.id} type="button" className={`region ${settings.plexus === x.id ? "selected" : ""}`}
+              aria-pressed={settings.plexus === x.id} onClick={() => set({ plexus: x.id })}>
+              <span>{x.name.replace(" plexus", "")}</span>
+              <small>{x.roots}</small>
+            </button>
+          ))}
+        </div>
+        </fieldset>
+        <div className="segmented mode-pick grid4" role="radiogroup" aria-label="Plexus game">
+          {PLEXUS_MODES.map((m) => (
+            <button key={m.mode} type="button" role="radio" aria-checked={settings.plexusMode === m.mode}
+              className={settings.plexusMode === m.mode ? "selected" : ""} onClick={() => set({ plexusMode: m.mode })}>
+              {m.label}
+            </button>
+          ))}
+        </div>
+        <p className="muted">{PLEXUS_MODES.find((m) => m.mode === settings.plexusMode)!.blurb}</p>
+        <button type="button" className="primary start" onClick={onPlexus}>
+          {settings.plexusMode === "study" ? "Open diagram" : `Start: ${plexusCount} questions`}
+        </button>
+      </section>
+      )}
+
+      <footer className="muted small">
+        Names follow Terminologia Anatomica 2 (2019). Free and open; progress stays on this device.
+        <br />
+        <button type="button" className="link" onClick={onCredits}>Credits &amp; licenses</button>
+      </footer>
+    </main>
+  );
+}

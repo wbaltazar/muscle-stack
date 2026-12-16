@@ -1,0 +1,3234 @@
+{
+ "source": {
+  "name": "BodyParts3D 4.0 (is-a tree, 99% polygon reduction)",
+  "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+  "file": "isa_BP3D_4.0_obj_99.zip",
+  "license": "CC BY 4.0",
+  "credit": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+  "sha256": "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793",
+  "downloaded": "2026-12-16T05:07Z"
+ },
+ "sources": {
+  "bp3d": {
+   "name": "BodyParts3D 4.0 (is-a tree, 99% polygon reduction)",
+   "url": "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html",
+   "file": "isa_BP3D_4.0_obj_99.zip",
+   "license": "CC BY 4.0",
+   "credit": "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International",
+   "sha256": "ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793",
+   "downloaded": "2026-12-16T05:07Z"
+  },
+  "za": {
+   "name": "Z-Anatomy",
+   "url": "https://github.com/Z-Anatomy/Models-of-human-anatomy",
+   "file": "Z-Anatomy.zip",
+   "license": "CC BY-SA 4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+   "credit": "Z-Anatomy – The libre 3D atlas of anatomy (models derived from BodyParts3D), licensed under CC BY-SA 4.0",
+   "commit": "9a4ec0a5c449c1594404eb8cf37634cb29e43379",
+   "sha256": "e029688545627bd0214b269e1063143abb580aad72b2c2445d6d8a9a0d9da736",
+   "downloaded": "2026-12-16T05:50:37Z"
+  }
+ },
+ "changes": "Meshes selected per region (right side for limbs, both sides elsewhere), rendered in orthographic projection with optional cut-away planes, visible regions traced to SVG outlines, Lambert shading baked to grayscale PNG. Z-Anatomy meshes were read from its Blender file, scaled to millimetres, and only muscle and bone objects used.",
+ "views": [
+  {
+   "region": "upper_limb",
+   "source": "bp3d",
+   "key": "ul-front-1",
+   "model": "ul-front",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Front",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "ul-front-1.json",
+   "width": 367.8,
+   "height": 893.2,
+   "focus": null,
+   "area": {
+    "levator_scapulae": 1024.6,
+    "rhomboid_major": 9.7,
+    "rhomboid_minor": 159.3,
+    "pectoralis_minor": 39.5,
+    "subclavius": 20.6,
+    "serratus_anterior": 1574.3,
+    "deltoid_clavicular_part": 4980.9,
+    "deltoid_acromial_part": 2978.2,
+    "deltoid_spinal_part": 209.7,
+    "supraspinatus": 49.2,
+    "teres_major": 124.4,
+    "subscapularis": 14.5,
+    "biceps_brachii_long_head": 4268.7,
+    "biceps_brachii_short_head": 4024.4,
+    "coracobrachialis": 159.7,
+    "brachialis": 2005.9,
+    "triceps_brachii_long_head": 673.9,
+    "triceps_brachii_lateral_head": 180.2,
+    "triceps_brachii_medial_head": 535.9,
+    "pronator_teres_humeral_head": 1303.1,
+    "pronator_teres_ulnar_head": 8.3,
+    "flexor_carpi_radialis": 3429,
+    "palmaris_longus": 4138,
+    "flexor_carpi_ulnaris_humeral_head": 2001.2,
+    "flexor_carpi_ulnaris_ulnar_head": 36.8,
+    "flexor_digitorum_superficialis": 2708.1,
+    "flexor_digitorum_profundus": 490.2,
+    "flexor_pollicis_longus": 717.3,
+    "pronator_quadratus": 439.9,
+    "brachioradialis": 5059.1,
+    "extensor_digiti_minimi": 9,
+    "abductor_pollicis_longus": 55.5,
+    "extensor_pollicis_brevis": 16.1,
+    "extensor_pollicis_longus": 12.6,
+    "abductor_pollicis_brevis": 487.4,
+    "flexor_pollicis_brevis_superficial_head": 306.8,
+    "opponens_pollicis": 92.8,
+    "abductor_digiti_minimi_hand": 553.4,
+    "flexor_digiti_minimi_brevis_hand": 143.3,
+    "opponens_digiti_minimi_hand": 81.3,
+    "adductor_pollicis_oblique_head": 183.9,
+    "adductor_pollicis_transverse_head": 308.6,
+    "lumbricals_hand": 228.8,
+    "dorsal_interossei_hand": 219.2,
+    "palmar_interossei": 69.7,
+    "trapezius_descending_part": 3005.3,
+    "trapezius_transverse_part": 262.6,
+    "trapezius_ascending_part": 103.3,
+    "pectoralis_major_clavicular_head": 3340.5,
+    "pectoralis_major_sternocostal_head": 17224.9,
+    "pectoralis_major_abdominal_part": 2913.2
+   }
+  },
+  {
+   "region": "upper_limb",
+   "source": "bp3d",
+   "key": "ul-front-2",
+   "model": "ul-front",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Front",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "ul-front-2.json",
+   "width": 367.8,
+   "height": 893.2,
+   "focus": null,
+   "area": {
+    "levator_scapulae": 1025,
+    "rhomboid_major": 1127.5,
+    "rhomboid_minor": 271,
+    "pectoralis_minor": 3205.6,
+    "subclavius": 187.7,
+    "serratus_anterior": 3380.8,
+    "supraspinatus": 792.1,
+    "infraspinatus": 7.5,
+    "teres_minor": 291.5,
+    "teres_major": 872.5,
+    "subscapularis": 1496.1,
+    "coracobrachialis": 1850.2,
+    "brachialis": 8027.2,
+    "triceps_brachii_medial_head": 1374.1,
+    "flexor_digitorum_superficialis": 8672.6,
+    "flexor_digitorum_profundus": 568.5,
+    "flexor_pollicis_longus": 884.7,
+    "pronator_quadratus": 585.3,
+    "supinator": 670.3,
+    "abductor_pollicis_longus": 79.6,
+    "extensor_pollicis_brevis": 16.8,
+    "extensor_pollicis_longus": 12.6,
+    "opponens_pollicis": 703.7,
+    "opponens_digiti_minimi_hand": 273.8,
+    "adductor_pollicis_oblique_head": 237.8,
+    "adductor_pollicis_transverse_head": 468.3,
+    "lumbricals_hand": 725.7,
+    "dorsal_interossei_hand": 362,
+    "palmar_interossei": 96.1
+   }
+  },
+  {
+   "region": "upper_limb",
+   "source": "bp3d",
+   "key": "ul-front-3",
+   "model": "ul-front",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Front",
+   "layer": 3,
+   "layerName": "Deep",
+   "file": "ul-front-3.json",
+   "width": 367.8,
+   "height": 893.2,
+   "focus": null,
+   "area": {
+    "supraspinatus": 802.6,
+    "subscapularis": 6703.9,
+    "brachialis": 8034.8,
+    "triceps_brachii_medial_head": 1911.2,
+    "flexor_digitorum_profundus": 6397.9,
+    "flexor_pollicis_longus": 1624.3,
+    "pronator_quadratus": 688.2,
+    "supinator": 709.7,
+    "abductor_pollicis_longus": 85.5,
+    "extensor_pollicis_brevis": 27.4,
+    "extensor_pollicis_longus": 12.6,
+    "adductor_pollicis_oblique_head": 312.5,
+    "adductor_pollicis_transverse_head": 687,
+    "dorsal_interossei_hand": 601.8,
+    "palmar_interossei": 249
+   }
+  },
+  {
+   "region": "upper_limb",
+   "source": "bp3d",
+   "key": "ul-back-1",
+   "model": "ul-front",
+   "cam": {
+    "toViewer": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Back",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "ul-back-1.json",
+   "width": 367.8,
+   "height": 893.2,
+   "focus": null,
+   "area": {
+    "levator_scapulae": 59.8,
+    "rhomboid_major": 158.7,
+    "serratus_anterior": 4214,
+    "deltoid_acromial_part": 1495.1,
+    "deltoid_spinal_part": 7399.3,
+    "infraspinatus": 2485.9,
+    "teres_minor": 486,
+    "teres_major": 2050.9,
+    "biceps_brachii_short_head": 9.1,
+    "brachialis": 204.7,
+    "triceps_brachii_long_head": 6310.9,
+    "triceps_brachii_lateral_head": 4474.2,
+    "triceps_brachii_medial_head": 617.2,
+    "anconeus": 1336.5,
+    "flexor_carpi_radialis": 6,
+    "palmaris_longus": 151,
+    "flexor_carpi_ulnaris_humeral_head": 1119.2,
+    "flexor_carpi_ulnaris_ulnar_head": 3176.8,
+    "flexor_digitorum_superficialis": 200.1,
+    "flexor_digitorum_profundus": 4.4,
+    "flexor_pollicis_longus": 24.1,
+    "brachioradialis": 787.6,
+    "extensor_carpi_radialis_longus": 2292.7,
+    "extensor_carpi_radialis_brevis": 818,
+    "extensor_digitorum": 5936.4,
+    "extensor_digiti_minimi": 889.3,
+    "extensor_carpi_ulnaris": 2122.4,
+    "abductor_pollicis_longus": 453.9,
+    "extensor_pollicis_brevis": 417.6,
+    "extensor_pollicis_longus": 395.7,
+    "extensor_indicis": 248.3,
+    "abductor_pollicis_brevis": 8.7,
+    "flexor_pollicis_brevis_superficial_head": 6.6,
+    "opponens_pollicis": 12,
+    "abductor_digiti_minimi_hand": 337.7,
+    "flexor_digiti_minimi_brevis_hand": 11.8,
+    "opponens_digiti_minimi_hand": 6.2,
+    "adductor_pollicis_oblique_head": 17,
+    "adductor_pollicis_transverse_head": 172.2,
+    "lumbricals_hand": 199.3,
+    "dorsal_interossei_hand": 1271.8,
+    "palmar_interossei": 37.4,
+    "trapezius_descending_part": 5892.5,
+    "trapezius_transverse_part": 4192.4,
+    "trapezius_ascending_part": 18007.4,
+    "pectoralis_major_sternocostal_head": 507.3,
+    "pectoralis_major_abdominal_part": 181.2
+   }
+  },
+  {
+   "region": "upper_limb",
+   "source": "bp3d",
+   "key": "ul-back-2",
+   "model": "ul-front",
+   "cam": {
+    "toViewer": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Back",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "ul-back-2.json",
+   "width": 367.8,
+   "height": 893.2,
+   "focus": null,
+   "area": {
+    "levator_scapulae": 1879.7,
+    "rhomboid_major": 5272.7,
+    "rhomboid_minor": 1463.4,
+    "subclavius": 24.7,
+    "serratus_anterior": 4337.7,
+    "supraspinatus": 1188.3,
+    "infraspinatus": 6862.2,
+    "teres_minor": 1416.2,
+    "teres_major": 2626.6,
+    "coracobrachialis": 384.1,
+    "brachialis": 1857.6,
+    "triceps_brachii_medial_head": 6590.8,
+    "flexor_digitorum_superficialis": 1473.5,
+    "flexor_digitorum_profundus": 830.2,
+    "flexor_pollicis_longus": 45.4,
+    "pronator_quadratus": 22.2,
+    "supinator": 1959.9,
+    "abductor_pollicis_longus": 2079.2,
+    "extensor_pollicis_brevis": 655.7,
+    "extensor_pollicis_longus": 1201.8,
+    "extensor_indicis": 866.3,
+    "opponens_pollicis": 12.5,
+    "opponens_digiti_minimi_hand": 6.2,
+    "adductor_pollicis_oblique_head": 17.3,
+    "adductor_pollicis_transverse_head": 172.2,
+    "lumbricals_hand": 343.6,
+    "dorsal_interossei_hand": 1297.9,
+    "palmar_interossei": 37.4
+   }
+  },
+  {
+   "region": "upper_limb",
+   "source": "bp3d",
+   "key": "ul-side-1",
+   "model": "ul-front",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Side",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "ul-side-1.json",
+   "width": 283.9,
+   "height": 893.2,
+   "focus": null,
+   "area": {
+    "levator_scapulae": 575.6,
+    "rhomboid_major": 48.2,
+    "serratus_anterior": 2939.2,
+    "deltoid_clavicular_part": 1619.2,
+    "deltoid_acromial_part": 5788.7,
+    "deltoid_spinal_part": 5031,
+    "infraspinatus": 690.6,
+    "teres_minor": 21.6,
+    "teres_major": 965.8,
+    "biceps_brachii_long_head": 3395.5,
+    "biceps_brachii_short_head": 212,
+    "brachialis": 1740,
+    "triceps_brachii_long_head": 340.2,
+    "triceps_brachii_lateral_head": 4921.7,
+    "triceps_brachii_medial_head": 109.1,
+    "anconeus": 187.3,
+    "pronator_teres_humeral_head": 4.4,
+    "flexor_carpi_radialis": 942.9,
+    "palmaris_longus": 229.5,
+    "flexor_carpi_ulnaris_humeral_head": 20.8,
+    "flexor_digitorum_superficialis": 1435.4,
+    "flexor_digitorum_profundus": 388.5,
+    "flexor_pollicis_longus": 201.9,
+    "pronator_quadratus": 115.6,
+    "brachioradialis": 5866.8,
+    "extensor_carpi_radialis_longus": 3043.9,
+    "extensor_carpi_radialis_brevis": 913.7,
+    "extensor_digitorum": 2297,
+    "abductor_pollicis_longus": 529.2,
+    "extensor_pollicis_brevis": 312.9,
+    "extensor_pollicis_longus": 262.6,
+    "extensor_indicis": 198.1,
+    "abductor_pollicis_brevis": 197.4,
+    "flexor_pollicis_brevis_superficial_head": 4,
+    "opponens_pollicis": 171.7,
+    "adductor_pollicis_transverse_head": 148.3,
+    "lumbricals_hand": 165,
+    "dorsal_interossei_hand": 452.5,
+    "palmar_interossei": 4.4,
+    "trapezius_descending_part": 5038.1,
+    "trapezius_transverse_part": 1274.6,
+    "trapezius_ascending_part": 4649,
+    "pectoralis_major_clavicular_head": 1277.7,
+    "pectoralis_major_sternocostal_head": 8017.5,
+    "pectoralis_major_abdominal_part": 2968.3
+   }
+  },
+  {
+   "region": "upper_limb",
+   "source": "bp3d",
+   "key": "ul-side-2",
+   "model": "ul-front",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Side",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "ul-side-2.json",
+   "width": 283.9,
+   "height": 893.2,
+   "focus": null,
+   "area": {
+    "levator_scapulae": 2237.3,
+    "rhomboid_major": 722.7,
+    "rhomboid_minor": 413.6,
+    "pectoralis_minor": 2648.1,
+    "subclavius": 276.9,
+    "serratus_anterior": 9666,
+    "supraspinatus": 453,
+    "infraspinatus": 2443,
+    "teres_minor": 1727.6,
+    "teres_major": 2467.6,
+    "subscapularis": 129.1,
+    "coracobrachialis": 883.9,
+    "brachialis": 3002.3,
+    "triceps_brachii_medial_head": 928.5,
+    "flexor_digitorum_superficialis": 3026.9,
+    "flexor_digitorum_profundus": 396.1,
+    "flexor_pollicis_longus": 797.5,
+    "pronator_quadratus": 167.6,
+    "supinator": 1914.2,
+    "abductor_pollicis_longus": 1002.6,
+    "extensor_pollicis_brevis": 312.9,
+    "extensor_pollicis_longus": 264.1,
+    "extensor_indicis": 277.8,
+    "opponens_pollicis": 183.8,
+    "adductor_pollicis_transverse_head": 148.3,
+    "lumbricals_hand": 203.7,
+    "dorsal_interossei_hand": 452.5,
+    "palmar_interossei": 4.4
+   }
+  },
+  {
+   "region": "upper_limb",
+   "source": "bp3d",
+   "key": "ul-side-3",
+   "model": "ul-front",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Side",
+   "layer": 3,
+   "layerName": "Deep",
+   "file": "ul-side-3.json",
+   "width": 283.9,
+   "height": 893.2,
+   "focus": null,
+   "area": {
+    "supraspinatus": 620.6,
+    "subscapularis": 265.1,
+    "brachialis": 3002.3,
+    "triceps_brachii_medial_head": 928.5,
+    "flexor_digitorum_profundus": 1810.7,
+    "flexor_pollicis_longus": 986.9,
+    "pronator_quadratus": 167.6,
+    "supinator": 1916,
+    "abductor_pollicis_longus": 1002.6,
+    "extensor_pollicis_brevis": 312.9,
+    "extensor_pollicis_longus": 264.1,
+    "extensor_indicis": 297.1,
+    "adductor_pollicis_transverse_head": 155.3,
+    "dorsal_interossei_hand": 480.9,
+    "palmar_interossei": 37
+   }
+  },
+  {
+   "region": "upper_limb",
+   "source": "bp3d",
+   "key": "ul-palm-1",
+   "model": "ul-front",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Palm",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "ul-palm-1.json",
+   "width": 129,
+   "height": 182.7,
+   "focus": [
+    "hand_thenar",
+    "hand_hypothenar",
+    "hand_central"
+   ],
+   "area": {
+    "flexor_carpi_radialis": 129.2,
+    "palmaris_longus": 2140.7,
+    "flexor_carpi_ulnaris_humeral_head": 168.6,
+    "flexor_digitorum_superficialis": 864.5,
+    "flexor_digitorum_profundus": 456.7,
+    "flexor_pollicis_longus": 158.5,
+    "pronator_quadratus": 28.8,
+    "brachioradialis": 51.3,
+    "extensor_digiti_minimi": 9.1,
+    "abductor_pollicis_longus": 56.3,
+    "extensor_pollicis_brevis": 16.2,
+    "extensor_pollicis_longus": 12.8,
+    "abductor_pollicis_brevis": 487.1,
+    "flexor_pollicis_brevis_superficial_head": 306.2,
+    "opponens_pollicis": 92.9,
+    "abductor_digiti_minimi_hand": 552.5,
+    "flexor_digiti_minimi_brevis_hand": 144.3,
+    "opponens_digiti_minimi_hand": 81.3,
+    "adductor_pollicis_oblique_head": 184.7,
+    "adductor_pollicis_transverse_head": 308.8,
+    "lumbricals_hand": 229.1,
+    "dorsal_interossei_hand": 218.6,
+    "palmar_interossei": 70
+   }
+  },
+  {
+   "region": "upper_limb",
+   "source": "bp3d",
+   "key": "ul-palm-2",
+   "model": "ul-front",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Palm",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "ul-palm-2.json",
+   "width": 129,
+   "height": 182.7,
+   "focus": [
+    "hand_thenar",
+    "hand_hypothenar",
+    "hand_central"
+   ],
+   "area": {
+    "flexor_digitorum_superficialis": 1765.9,
+    "flexor_digitorum_profundus": 482.9,
+    "flexor_pollicis_longus": 195.1,
+    "pronator_quadratus": 38.6,
+    "abductor_pollicis_longus": 67.9,
+    "extensor_pollicis_brevis": 16.7,
+    "extensor_pollicis_longus": 12.8,
+    "opponens_pollicis": 704,
+    "opponens_digiti_minimi_hand": 273.6,
+    "adductor_pollicis_oblique_head": 237.9,
+    "adductor_pollicis_transverse_head": 467.4,
+    "lumbricals_hand": 725.9,
+    "dorsal_interossei_hand": 362,
+    "palmar_interossei": 96.6
+   }
+  },
+  {
+   "region": "upper_limb",
+   "source": "bp3d",
+   "key": "ul-palm-3",
+   "model": "ul-front",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Palm",
+   "layer": 3,
+   "layerName": "Deep",
+   "file": "ul-palm-3.json",
+   "width": 129,
+   "height": 182.7,
+   "focus": [
+    "hand_thenar",
+    "hand_hypothenar",
+    "hand_central"
+   ],
+   "area": {
+    "flexor_digitorum_profundus": 2157.3,
+    "flexor_pollicis_longus": 294.1,
+    "pronator_quadratus": 38.6,
+    "abductor_pollicis_longus": 73.5,
+    "extensor_pollicis_brevis": 26.3,
+    "extensor_pollicis_longus": 12.8,
+    "adductor_pollicis_oblique_head": 312.4,
+    "adductor_pollicis_transverse_head": 686.9,
+    "dorsal_interossei_hand": 601.6,
+    "palmar_interossei": 250.6
+   }
+  },
+  {
+   "region": "upper_limb",
+   "source": "bp3d",
+   "key": "ul-dorsum-1",
+   "model": "ul-front",
+   "cam": {
+    "toViewer": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Back of hand",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "ul-dorsum-1.json",
+   "width": 129,
+   "height": 182.7,
+   "focus": [
+    "hand_thenar",
+    "hand_hypothenar",
+    "hand_central"
+   ],
+   "area": {
+    "palmaris_longus": 117.5,
+    "flexor_carpi_ulnaris_humeral_head": 39,
+    "flexor_pollicis_longus": 23.8,
+    "brachioradialis": 12.3,
+    "extensor_carpi_radialis_longus": 91.4,
+    "extensor_carpi_radialis_brevis": 95.4,
+    "extensor_digitorum": 2285.8,
+    "extensor_digiti_minimi": 229.2,
+    "extensor_carpi_ulnaris": 208.7,
+    "abductor_pollicis_longus": 79.3,
+    "extensor_pollicis_brevis": 219.3,
+    "extensor_pollicis_longus": 369,
+    "extensor_indicis": 212.3,
+    "abductor_pollicis_brevis": 9,
+    "flexor_pollicis_brevis_superficial_head": 6.5,
+    "opponens_pollicis": 11.7,
+    "abductor_digiti_minimi_hand": 338.4,
+    "flexor_digiti_minimi_brevis_hand": 12,
+    "opponens_digiti_minimi_hand": 5.9,
+    "adductor_pollicis_oblique_head": 17.6,
+    "adductor_pollicis_transverse_head": 171.4,
+    "lumbricals_hand": 200.3,
+    "dorsal_interossei_hand": 1269.3,
+    "palmar_interossei": 37
+   }
+  },
+  {
+   "region": "upper_limb",
+   "source": "bp3d",
+   "key": "ul-dorsum-2",
+   "model": "ul-front",
+   "cam": {
+    "toViewer": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Back of hand",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "ul-dorsum-2.json",
+   "width": 129,
+   "height": 182.7,
+   "focus": [
+    "hand_thenar",
+    "hand_hypothenar",
+    "hand_central"
+   ],
+   "area": {
+    "flexor_digitorum_profundus": 25.7,
+    "flexor_pollicis_longus": 27.8,
+    "abductor_pollicis_longus": 79.3,
+    "extensor_pollicis_brevis": 219.3,
+    "extensor_pollicis_longus": 384.4,
+    "extensor_indicis": 545.1,
+    "opponens_pollicis": 12,
+    "opponens_digiti_minimi_hand": 5.9,
+    "adductor_pollicis_oblique_head": 18,
+    "adductor_pollicis_transverse_head": 171.4,
+    "lumbricals_hand": 343.2,
+    "dorsal_interossei_hand": 1296,
+    "palmar_interossei": 37
+   }
+  },
+  {
+   "region": "lower_limb",
+   "source": "bp3d",
+   "key": "ll-front-1",
+   "model": "ll-front",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Front",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "ll-front-1.json",
+   "width": 267.5,
+   "height": 1211.6,
+   "focus": null,
+   "area": {
+    "gluteus_maximus": 779.8,
+    "gluteus_minimus": 328.5,
+    "tensor_fasciae_latae": 2983.1,
+    "piriformis": 951.6,
+    "obturator_internus": 6.4,
+    "psoas_major": 7879,
+    "iliacus": 5981.5,
+    "sartorius": 12291.7,
+    "rectus_femoris": 16736.6,
+    "vastus_lateralis": 6586,
+    "vastus_medialis": 8165.7,
+    "vastus_intermedius": 77.5,
+    "pectineus": 3142.6,
+    "adductor_longus": 4256.3,
+    "adductor_brevis": 40.3,
+    "adductor_magnus": 482.9,
+    "gracilis": 5369.6,
+    "biceps_femoris_long_head": 414.9,
+    "biceps_femoris_short_head": 349.4,
+    "semimembranosus": 107.5,
+    "tibialis_anterior": 6238.9,
+    "extensor_hallucis_longus": 674.6,
+    "extensor_digitorum_longus": 2123.5,
+    "fibularis_tertius": 30.3,
+    "fibularis_longus": 1425.3,
+    "fibularis_brevis": 4.6,
+    "gastrocnemius_medial_head": 3677.3,
+    "soleus": 3253,
+    "plantaris": 250.2,
+    "popliteus": 36.4,
+    "flexor_hallucis_longus": 62.7,
+    "flexor_digitorum_longus": 1839.1,
+    "tibialis_posterior": 297.6,
+    "extensor_hallucis_brevis": 159.5,
+    "abductor_hallucis": 437.3,
+    "flexor_digitorum_brevis": 325.4,
+    "flexor_hallucis_brevis_medial_head": 133,
+    "flexor_hallucis_brevis_lateral_head": 16.8,
+    "adductor_hallucis_oblique_head": 91,
+    "plantar_interossei_1": 6.6
+   }
+  },
+  {
+   "region": "lower_limb",
+   "source": "bp3d",
+   "key": "ll-front-2",
+   "model": "ll-front",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Front",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "ll-front-2.json",
+   "width": 267.5,
+   "height": 1211.6,
+   "focus": null,
+   "area": {
+    "gluteus_medius": 1247.9,
+    "gluteus_minimus": 1468.1,
+    "piriformis": 1105.5,
+    "obturator_internus": 64,
+    "quadratus_femoris": 384.5,
+    "psoas_major": 8023.8,
+    "iliacus": 6843.9,
+    "vastus_intermedius": 12278,
+    "adductor_brevis": 4978.7,
+    "adductor_magnus": 12968.3,
+    "adductor_magnus_adductor_part_minimus": 510.2,
+    "obturator_externus": 785.9,
+    "biceps_femoris_short_head": 746.7,
+    "semimembranosus": 4303.4,
+    "extensor_hallucis_longus": 1680.6,
+    "fibularis_brevis": 341,
+    "soleus": 4558,
+    "plantaris": 250.2,
+    "popliteus": 117.2,
+    "flexor_hallucis_longus": 436.8,
+    "flexor_digitorum_longus": 1931.7,
+    "tibialis_posterior": 1367.7,
+    "quadratus_plantae": 155.7,
+    "flexor_hallucis_brevis_medial_head": 166.2,
+    "flexor_hallucis_brevis_lateral_head": 33.4,
+    "adductor_hallucis_oblique_head": 91,
+    "plantar_interossei_1": 13.3
+   }
+  },
+  {
+   "region": "lower_limb",
+   "source": "bp3d",
+   "key": "ll-front-3",
+   "model": "ll-front",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Front",
+   "layer": 3,
+   "layerName": "Deep",
+   "file": "ll-front-3.json",
+   "width": 267.5,
+   "height": 1211.6,
+   "focus": null,
+   "area": {
+    "gluteus_minimus": 1477.5,
+    "piriformis": 1105.5,
+    "obturator_internus": 64,
+    "quadratus_femoris": 384.5,
+    "psoas_major": 8023.8,
+    "iliacus": 6843.9,
+    "vastus_intermedius": 12278,
+    "adductor_magnus": 15817.4,
+    "adductor_magnus_adductor_part_minimus": 2035.9,
+    "obturator_externus": 1129.4,
+    "biceps_femoris_short_head": 746.7,
+    "fibularis_brevis": 447.7,
+    "popliteus": 117.2,
+    "flexor_hallucis_longus": 972.2,
+    "flexor_digitorum_longus": 1945.7,
+    "tibialis_posterior": 1385.3,
+    "plantar_interossei_1": 13.3
+   }
+  },
+  {
+   "region": "lower_limb",
+   "source": "bp3d",
+   "key": "ll-back-1",
+   "model": "ll-front",
+   "cam": {
+    "toViewer": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Back",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "ll-back-1.json",
+   "width": 267.5,
+   "height": 1211.6,
+   "focus": null,
+   "area": {
+    "gluteus_maximus": 20881.5,
+    "gluteus_medius": 4079.2,
+    "tensor_fasciae_latae": 1075.7,
+    "psoas_major": 3506.5,
+    "sartorius": 52.2,
+    "rectus_femoris": 287.2,
+    "vastus_lateralis": 9673.3,
+    "adductor_magnus": 1048.6,
+    "gracilis": 1196.5,
+    "biceps_femoris_long_head": 16630.1,
+    "semitendinosus": 8935,
+    "semimembranosus": 5801.8,
+    "extensor_digitorum_longus": 315,
+    "fibularis_tertius": 91.5,
+    "fibularis_longus": 3144.9,
+    "fibularis_brevis": 1326.4,
+    "gastrocnemius_medial_head": 9502.3,
+    "gastrocnemius_lateral_head": 12115.9,
+    "soleus": 3722.6,
+    "plantaris": 1058.8,
+    "flexor_hallucis_longus": 1180.7,
+    "flexor_digitorum_longus": 375.1,
+    "tibialis_posterior": 160.8,
+    "extensor_hallucis_brevis": 27,
+    "flexor_digitorum_brevis": 311.7,
+    "abductor_digiti_minimi_foot": 437,
+    "quadratus_plantae": 131.5,
+    "flexor_hallucis_brevis_medial_head": 6.1,
+    "flexor_hallucis_brevis_lateral_head": 38.5,
+    "adductor_hallucis_oblique_head": 24.5,
+    "flexor_digiti_minimi_brevis_foot": 35.7,
+    "opponens_digiti_minimi_foot": 26
+   }
+  },
+  {
+   "region": "lower_limb",
+   "source": "bp3d",
+   "key": "ll-back-2",
+   "model": "ll-front",
+   "cam": {
+    "toViewer": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Back",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "ll-back-2.json",
+   "width": 267.5,
+   "height": 1211.6,
+   "focus": null,
+   "area": {
+    "gluteus_medius": 9463.1,
+    "piriformis": 2318.2,
+    "superior_gemellus": 634.3,
+    "obturator_internus": 1342.2,
+    "inferior_gemellus": 784.9,
+    "quadratus_femoris": 2110.5,
+    "psoas_major": 3529.7,
+    "vastus_intermedius": 3607.5,
+    "adductor_brevis": 18.9,
+    "adductor_magnus": 10726.8,
+    "obturator_externus": 148.1,
+    "biceps_femoris_short_head": 4864.3,
+    "semimembranosus": 14937.7,
+    "fibularis_brevis": 2144.7,
+    "soleus": 15105.1,
+    "plantaris": 3962.4,
+    "popliteus": 1211,
+    "flexor_hallucis_longus": 1229.1,
+    "flexor_digitorum_longus": 501.3,
+    "tibialis_posterior": 160.8,
+    "quadratus_plantae": 179.9,
+    "lumbricals_foot_1": 29.3,
+    "lumbricals_foot_2": 6.9,
+    "lumbricals_foot_3": 30.6,
+    "lumbricals_foot_4": 6.4,
+    "flexor_hallucis_brevis_medial_head": 24.7,
+    "flexor_hallucis_brevis_lateral_head": 87.7,
+    "adductor_hallucis_oblique_head": 40.8,
+    "flexor_digiti_minimi_brevis_foot": 134.6,
+    "opponens_digiti_minimi_foot": 76.2
+   }
+  },
+  {
+   "region": "lower_limb",
+   "source": "bp3d",
+   "key": "ll-back-3",
+   "model": "ll-front",
+   "cam": {
+    "toViewer": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Back",
+   "layer": 3,
+   "layerName": "Deep",
+   "file": "ll-back-3.json",
+   "width": 267.5,
+   "height": 1211.6,
+   "focus": null,
+   "area": {
+    "gluteus_minimus": 5076.8,
+    "piriformis": 2553.2,
+    "superior_gemellus": 634.3,
+    "obturator_internus": 1342.2,
+    "inferior_gemellus": 784.9,
+    "quadratus_femoris": 2110.5,
+    "psoas_major": 3529.7,
+    "iliacus": 15,
+    "vastus_intermedius": 3654.1,
+    "adductor_magnus": 20899.1,
+    "obturator_externus": 148.1,
+    "biceps_femoris_short_head": 4881.6,
+    "fibularis_brevis": 2430.4,
+    "popliteus": 2086.3,
+    "flexor_hallucis_longus": 4295.3,
+    "flexor_digitorum_longus": 4484.3,
+    "tibialis_posterior": 2629.4
+   }
+  },
+  {
+   "region": "lower_limb",
+   "source": "bp3d",
+   "key": "ll-side-1",
+   "model": "ll-front",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Outer side",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "ll-side-1.json",
+   "width": 295.9,
+   "height": 1211.6,
+   "focus": null,
+   "area": {
+    "gluteus_maximus": 9976.8,
+    "gluteus_medius": 6573.5,
+    "gluteus_minimus": 993.1,
+    "tensor_fasciae_latae": 4159.9,
+    "superior_gemellus": 12.5,
+    "obturator_internus": 7.4,
+    "inferior_gemellus": 106,
+    "quadratus_femoris": 121.8,
+    "psoas_major": 4377.6,
+    "iliacus": 43.6,
+    "sartorius": 1094.8,
+    "rectus_femoris": 7645.1,
+    "vastus_lateralis": 20457.7,
+    "vastus_medialis": 80,
+    "vastus_intermedius": 24.7,
+    "pectineus": 48.9,
+    "adductor_longus": 19.4,
+    "adductor_magnus": 14,
+    "biceps_femoris_long_head": 11157.7,
+    "biceps_femoris_short_head": 1715,
+    "semitendinosus": 112.6,
+    "semimembranosus": 6.6,
+    "tibialis_anterior": 7171.3,
+    "extensor_hallucis_longus": 487,
+    "extensor_digitorum_longus": 5177.8,
+    "fibularis_tertius": 521.6,
+    "fibularis_longus": 6245.8,
+    "fibularis_brevis": 688.8,
+    "gastrocnemius_medial_head": 136.6,
+    "gastrocnemius_lateral_head": 6656.3,
+    "soleus": 1367.2,
+    "plantaris": 263,
+    "popliteus": 4.6,
+    "flexor_hallucis_longus": 6.4,
+    "flexor_digitorum_longus": 77,
+    "extensor_hallucis_brevis": 346.6,
+    "flexor_digitorum_brevis": 352.2,
+    "abductor_digiti_minimi_foot": 579.2,
+    "quadratus_plantae": 69.1,
+    "adductor_hallucis_oblique_head": 33.1,
+    "flexor_digiti_minimi_brevis_foot": 27.5,
+    "opponens_digiti_minimi_foot": 69.1
+   }
+  },
+  {
+   "region": "lower_limb",
+   "source": "bp3d",
+   "key": "ll-side-2",
+   "model": "ll-front",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Outer side",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "ll-side-2.json",
+   "width": 295.9,
+   "height": 1211.6,
+   "focus": null,
+   "area": {
+    "gluteus_medius": 7883.6,
+    "gluteus_minimus": 993.1,
+    "piriformis": 140.7,
+    "superior_gemellus": 75.4,
+    "obturator_internus": 90.5,
+    "inferior_gemellus": 369.8,
+    "quadratus_femoris": 346.8,
+    "psoas_major": 4398.2,
+    "iliacus": 1803.7,
+    "vastus_intermedius": 11787.4,
+    "adductor_brevis": 928.1,
+    "adductor_magnus": 1357.8,
+    "adductor_magnus_adductor_part_minimus": 432.5,
+    "biceps_femoris_short_head": 4873.5,
+    "semimembranosus": 6366.6,
+    "extensor_hallucis_longus": 1940.6,
+    "fibularis_brevis": 2170.2,
+    "soleus": 4270.3,
+    "plantaris": 817,
+    "popliteus": 110.3,
+    "flexor_hallucis_longus": 350.7,
+    "flexor_digitorum_longus": 94.3,
+    "tibialis_posterior": 1746.4,
+    "quadratus_plantae": 208.7,
+    "flexor_hallucis_brevis_lateral_head": 8.7,
+    "adductor_hallucis_oblique_head": 33.1,
+    "flexor_digiti_minimi_brevis_foot": 149.3,
+    "opponens_digiti_minimi_foot": 101.7
+   }
+  },
+  {
+   "region": "lower_limb",
+   "source": "bp3d",
+   "key": "ll-side-3",
+   "model": "ll-front",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Outer side",
+   "layer": 3,
+   "layerName": "Deep",
+   "file": "ll-side-3.json",
+   "width": 295.9,
+   "height": 1211.6,
+   "focus": null,
+   "area": {
+    "gluteus_minimus": 4152,
+    "piriformis": 1308.6,
+    "superior_gemellus": 197,
+    "obturator_internus": 91.2,
+    "inferior_gemellus": 377.2,
+    "quadratus_femoris": 346.8,
+    "psoas_major": 4398.2,
+    "iliacus": 1803.7,
+    "vastus_intermedius": 11787.4,
+    "adductor_magnus": 1360.3,
+    "adductor_magnus_adductor_part_minimus": 512.5,
+    "biceps_femoris_short_head": 4876.3,
+    "fibularis_brevis": 2170.2,
+    "popliteus": 265.8,
+    "flexor_hallucis_longus": 662.3,
+    "flexor_digitorum_longus": 199.5,
+    "tibialis_posterior": 2465.8
+   }
+  },
+  {
+   "region": "lower_limb",
+   "source": "bp3d",
+   "key": "ll-medial-1",
+   "model": "ll-front",
+   "cam": {
+    "toViewer": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Inner side",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "ll-medial-1.json",
+   "width": 295.9,
+   "height": 1211.6,
+   "focus": null,
+   "area": {
+    "gluteus_maximus": 4053.4,
+    "gluteus_medius": 11.5,
+    "gluteus_minimus": 19.1,
+    "piriformis": 907,
+    "superior_gemellus": 19.4,
+    "obturator_internus": 3055.7,
+    "inferior_gemellus": 122.1,
+    "psoas_major": 3909.2,
+    "iliacus": 1656.7,
+    "sartorius": 7530.1,
+    "rectus_femoris": 1455.4,
+    "vastus_medialis": 3960.1,
+    "vastus_intermedius": 6.4,
+    "adductor_longus": 1823.3,
+    "adductor_magnus": 4151.3,
+    "gracilis": 11234.4,
+    "biceps_femoris_long_head": 1416.1,
+    "biceps_femoris_short_head": 9.2,
+    "semitendinosus": 7313.8,
+    "semimembranosus": 8635.6,
+    "tibialis_anterior": 700,
+    "extensor_hallucis_longus": 357.3,
+    "extensor_digitorum_longus": 118,
+    "fibularis_longus": 98.9,
+    "fibularis_brevis": 174.3,
+    "gastrocnemius_medial_head": 13309.3,
+    "gastrocnemius_lateral_head": 1205.9,
+    "soleus": 3034.8,
+    "plantaris": 986.5,
+    "popliteus": 252.3,
+    "flexor_hallucis_longus": 959.5,
+    "flexor_digitorum_longus": 2071.3,
+    "tibialis_posterior": 618.5,
+    "extensor_hallucis_brevis": 142.5,
+    "abductor_hallucis": 1301.2,
+    "flexor_digitorum_brevis": 1044.6,
+    "quadratus_plantae": 5.9,
+    "lumbricals_foot_1": 144.5,
+    "lumbricals_foot_2": 59.9,
+    "flexor_hallucis_brevis_medial_head": 280.3,
+    "flexor_hallucis_brevis_lateral_head": 70.8,
+    "adductor_hallucis_oblique_head": 11.2
+   }
+  },
+  {
+   "region": "lower_limb",
+   "source": "bp3d",
+   "key": "ll-medial-2",
+   "model": "ll-front",
+   "cam": {
+    "toViewer": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Inner side",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "ll-medial-2.json",
+   "width": 295.9,
+   "height": 1211.6,
+   "focus": null,
+   "area": {
+    "gluteus_medius": 11.5,
+    "gluteus_minimus": 19.1,
+    "piriformis": 907,
+    "superior_gemellus": 19.4,
+    "obturator_internus": 3055.7,
+    "inferior_gemellus": 122.1,
+    "psoas_major": 3909.2,
+    "iliacus": 1656.7,
+    "vastus_intermedius": 5553.6,
+    "adductor_brevis": 951.8,
+    "adductor_magnus": 9980.4,
+    "adductor_magnus_adductor_part_minimus": 352.9,
+    "biceps_femoris_short_head": 59.6,
+    "semimembranosus": 13345.2,
+    "extensor_hallucis_longus": 404.2,
+    "fibularis_brevis": 174.8,
+    "soleus": 9329.8,
+    "plantaris": 2805.2,
+    "popliteus": 1377.1,
+    "flexor_hallucis_longus": 1083.1,
+    "flexor_digitorum_longus": 2402.3,
+    "tibialis_posterior": 641.7,
+    "quadratus_plantae": 432.2,
+    "lumbricals_foot_1": 187.6,
+    "lumbricals_foot_2": 86.6,
+    "lumbricals_foot_3": 39.8,
+    "lumbricals_foot_4": 83.1,
+    "flexor_hallucis_brevis_medial_head": 464.1,
+    "flexor_hallucis_brevis_lateral_head": 285.4,
+    "adductor_hallucis_oblique_head": 69.1,
+    "flexor_digiti_minimi_brevis_foot": 87.2
+   }
+  },
+  {
+   "region": "lower_limb",
+   "source": "bp3d",
+   "key": "ll-medial-3",
+   "model": "ll-front",
+   "cam": {
+    "toViewer": [
+     1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Inner side",
+   "layer": 3,
+   "layerName": "Deep",
+   "file": "ll-medial-3.json",
+   "width": 295.9,
+   "height": 1211.6,
+   "focus": null,
+   "area": {
+    "gluteus_minimus": 19.1,
+    "piriformis": 907,
+    "superior_gemellus": 19.4,
+    "obturator_internus": 3055.7,
+    "inferior_gemellus": 122.1,
+    "quadratus_femoris": 57.8,
+    "psoas_major": 3940.3,
+    "iliacus": 1656.7,
+    "vastus_intermedius": 5747.3,
+    "adductor_magnus": 12107.5,
+    "adductor_magnus_adductor_part_minimus": 368.7,
+    "biceps_femoris_short_head": 2398.8,
+    "fibularis_brevis": 475.3,
+    "popliteus": 1595.3,
+    "flexor_hallucis_longus": 3635.5,
+    "flexor_digitorum_longus": 4457.8,
+    "tibialis_posterior": 2173.7,
+    "plantar_interossei_1": 24.2,
+    "plantar_interossei_2": 100.9,
+    "plantar_interossei_3": 5.6
+   }
+  },
+  {
+   "region": "lower_limb",
+   "source": "za",
+   "key": "ll-sole-1",
+   "model": "ll-sole",
+   "cam": {
+    "toViewer": [
+     0,
+     0,
+     -1
+    ],
+    "up": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "label": "Sole",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "ll-sole-1.json",
+   "width": 117.7,
+   "height": 252.9,
+   "focus": [
+    "foot_dorsum",
+    "sole_1",
+    "sole_2",
+    "sole_3",
+    "sole_4"
+   ],
+   "area": {
+    "fibularis_longus": 158,
+    "fibularis_brevis": 30.8,
+    "plantaris": 10.5,
+    "flexor_hallucis_longus": 590.7,
+    "flexor_digitorum_longus": 701.8,
+    "tibialis_posterior": 214.9,
+    "abductor_hallucis": 1304,
+    "flexor_digitorum_brevis": 3765.6,
+    "abductor_digiti_minimi_foot": 922.8,
+    "lumbricals_foot": 347.2,
+    "flexor_hallucis_brevis_medial_head": 257.7,
+    "flexor_hallucis_brevis_lateral_head": 496.3,
+    "adductor_hallucis_oblique_head": 9,
+    "adductor_hallucis_transverse_head": 196.6,
+    "flexor_digiti_minimi_brevis_foot": 445,
+    "dorsal_interossei_foot": 66.3,
+    "plantar_interossei": 136.7
+   }
+  },
+  {
+   "region": "lower_limb",
+   "source": "za",
+   "key": "ll-sole-2",
+   "model": "ll-sole",
+   "cam": {
+    "toViewer": [
+     0,
+     0,
+     -1
+    ],
+    "up": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "label": "Sole",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "ll-sole-2.json",
+   "width": 117.7,
+   "height": 252.9,
+   "focus": [
+    "foot_dorsum",
+    "sole_1",
+    "sole_2",
+    "sole_3",
+    "sole_4"
+   ],
+   "area": {
+    "fibularis_brevis": 208.2,
+    "plantaris": 10.5,
+    "flexor_hallucis_longus": 775.3,
+    "flexor_digitorum_longus": 2308.6,
+    "tibialis_posterior": 570.8,
+    "quadratus_plantae": 1287.1,
+    "lumbricals_foot": 368.8,
+    "flexor_hallucis_brevis_medial_head": 341.4,
+    "flexor_hallucis_brevis_lateral_head": 572.9,
+    "adductor_hallucis_oblique_head": 261.5,
+    "adductor_hallucis_transverse_head": 238.1,
+    "flexor_digiti_minimi_brevis_foot": 492.4,
+    "opponens_digiti_minimi_foot": 69.4,
+    "dorsal_interossei_foot": 69.2,
+    "plantar_interossei": 269.4
+   }
+  },
+  {
+   "region": "lower_limb",
+   "source": "za",
+   "key": "ll-sole-3",
+   "model": "ll-sole",
+   "cam": {
+    "toViewer": [
+     0,
+     0,
+     -1
+    ],
+    "up": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "label": "Sole",
+   "layer": 3,
+   "layerName": "Deep",
+   "file": "ll-sole-3.json",
+   "width": 117.7,
+   "height": 252.9,
+   "focus": [
+    "foot_dorsum",
+    "sole_1",
+    "sole_2",
+    "sole_3",
+    "sole_4"
+   ],
+   "area": {
+    "fibularis_brevis": 208.2,
+    "flexor_hallucis_longus": 775.9,
+    "flexor_digitorum_longus": 2359.7,
+    "tibialis_posterior": 605.4,
+    "dorsal_interossei_foot": 274.2,
+    "plantar_interossei": 375.4
+   }
+  },
+  {
+   "region": "lower_limb",
+   "source": "za",
+   "key": "ll-foottop-1",
+   "model": "ll-sole",
+   "cam": {
+    "toViewer": [
+     0,
+     0,
+     1
+    ],
+    "up": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "label": "Top of foot",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "ll-foottop-1.json",
+   "width": 117.7,
+   "height": 252.9,
+   "focus": [
+    "foot_dorsum",
+    "sole_1",
+    "sole_2",
+    "sole_3",
+    "sole_4"
+   ],
+   "area": {
+    "tibialis_anterior": 354,
+    "extensor_hallucis_longus": 572.3,
+    "extensor_digitorum_longus": 76.6,
+    "fibularis_tertius": 182.6,
+    "fibularis_longus": 62.1,
+    "fibularis_brevis": 224.5,
+    "plantaris": 65.9,
+    "flexor_hallucis_longus": 187.1,
+    "flexor_digitorum_longus": 131.9,
+    "tibialis_posterior": 281.9,
+    "extensor_digitorum_brevis": 1947.8,
+    "extensor_hallucis_brevis": 527.5,
+    "abductor_hallucis": 185.6,
+    "flexor_digitorum_brevis": 6.7,
+    "abductor_digiti_minimi_foot": 111.2,
+    "lumbricals_foot": 13.9,
+    "flexor_hallucis_brevis_medial_head": 40.4,
+    "flexor_hallucis_brevis_lateral_head": 6.5,
+    "adductor_hallucis_oblique_head": 14.8,
+    "opponens_digiti_minimi_foot": 46.9,
+    "dorsal_interossei_foot": 1217.8,
+    "plantar_interossei": 29
+   }
+  },
+  {
+   "region": "back",
+   "source": "za",
+   "key": "bk-back-1",
+   "model": "bk-back",
+   "cam": {
+    "toViewer": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Back",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "bk-back-1.json",
+   "width": 409.3,
+   "height": 948.1,
+   "focus": null,
+   "area": {
+    "trapezius_descending_part": 34170.4,
+    "trapezius_transverse_part": 11983.3,
+    "trapezius_ascending_part": 11482,
+    "latissimus_dorsi": 71144.1,
+    "levator_scapulae": 48.8,
+    "rhomboid_major": 9.5,
+    "serratus_posterior_inferior": 69.6,
+    "splenius_capitis": 1068.1,
+    "splenius_cervicis": 46.4,
+    "iliocostalis_lumborum": 2376.7,
+    "longissimus_thoracis": 532.8,
+    "spinalis_thoracis": 15.9,
+    "spinalis_capitis": 137.8,
+    "obliquus_capitis_superior": 20.9
+   }
+  },
+  {
+   "region": "back",
+   "source": "za",
+   "key": "bk-back-2",
+   "model": "bk-back",
+   "cam": {
+    "toViewer": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Back",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "bk-back-2.json",
+   "width": 409.3,
+   "height": 948.1,
+   "focus": null,
+   "area": {
+    "levator_scapulae": 3106.7,
+    "rhomboid_major": 11194.2,
+    "rhomboid_minor": 3166,
+    "serratus_posterior_superior": 2175.8,
+    "serratus_posterior_inferior": 19745.2,
+    "splenius_capitis": 5063.1,
+    "splenius_cervicis": 1558.8,
+    "iliocostalis_lumborum": 12788.4,
+    "iliocostalis_thoracis": 4589.8,
+    "longissimus_thoracis": 13864.9,
+    "spinalis_thoracis": 2573.5,
+    "spinalis_cervicis": 45.6,
+    "spinalis_capitis": 3320.7,
+    "semispinalis_thoracis": 4158.6,
+    "multifidus": 74,
+    "rotatores": 679.5,
+    "interspinales_cervicis": 151.5,
+    "interspinales_lumborum": 123.8,
+    "rectus_capitis_posterior_major": 64.1,
+    "rectus_capitis_posterior_minor": 86.9,
+    "obliquus_capitis_superior": 20.9,
+    "obliquus_capitis_inferior": 46.8
+   }
+  },
+  {
+   "region": "back",
+   "source": "za",
+   "key": "bk-back-3",
+   "model": "bk-back",
+   "cam": {
+    "toViewer": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Back",
+   "layer": 3,
+   "layerName": "Deep",
+   "file": "bk-back-3.json",
+   "width": 409.3,
+   "height": 948.1,
+   "focus": null,
+   "area": {
+    "splenius_capitis": 8865.1,
+    "splenius_cervicis": 6301.8,
+    "iliocostalis_lumborum": 20435.3,
+    "iliocostalis_thoracis": 6319.1,
+    "iliocostalis_cervicis": 1544.9,
+    "longissimus_thoracis": 27337.2,
+    "longissimus_cervicis": 313.8,
+    "spinalis_thoracis": 2816.8,
+    "spinalis_cervicis": 45.6,
+    "spinalis_capitis": 3320.7,
+    "semispinalis_thoracis": 4696.7,
+    "multifidus": 74,
+    "rotatores": 836.5,
+    "interspinales_cervicis": 151.5,
+    "interspinales_thoracis": 5.8,
+    "interspinales_lumborum": 513.4,
+    "levatores_costarum_longi": 181.2,
+    "rectus_capitis_posterior_major": 64.1,
+    "rectus_capitis_posterior_minor": 86.9,
+    "obliquus_capitis_superior": 20.9,
+    "obliquus_capitis_inferior": 46.8
+   }
+  },
+  {
+   "region": "back",
+   "source": "za",
+   "key": "bk-side-1",
+   "model": "bk-back",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Side",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "bk-side-1.json",
+   "width": 283,
+   "height": 948.1,
+   "focus": null,
+   "area": {
+    "trapezius_descending_part": 2864.5,
+    "trapezius_transverse_part": 1591.5,
+    "trapezius_ascending_part": 4880.2,
+    "latissimus_dorsi": 21679.8,
+    "levator_scapulae": 890.3,
+    "rhomboid_major": 109.2,
+    "serratus_posterior_superior": 60.2,
+    "splenius_capitis": 1686.9,
+    "splenius_cervicis": 33.2,
+    "iliocostalis_lumborum": 727.4,
+    "iliocostalis_cervicis": 34.6,
+    "longissimus_thoracis": 22,
+    "longissimus_cervicis": 66.6,
+    "longissimus_capitis": 18.3,
+    "spinalis_capitis": 222.2,
+    "multifidus": 274.7,
+    "rotatores": 58.5,
+    "intertransversarii_lateral_lumbar": 879.6,
+    "rectus_capitis_posterior_major": 4.2,
+    "obliquus_capitis_superior": 55.2,
+    "obliquus_capitis_inferior": 13
+   }
+  },
+  {
+   "region": "back",
+   "source": "za",
+   "key": "bk-side-2",
+   "model": "bk-back",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Side",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "bk-side-2.json",
+   "width": 283,
+   "height": 948.1,
+   "focus": null,
+   "area": {
+    "levator_scapulae": 2559.1,
+    "rhomboid_major": 1261.6,
+    "rhomboid_minor": 464.4,
+    "serratus_posterior_superior": 2343,
+    "serratus_posterior_inferior": 3298.7,
+    "splenius_capitis": 2696.5,
+    "splenius_cervicis": 261.9,
+    "iliocostalis_lumborum": 2887.3,
+    "iliocostalis_thoracis": 1341.2,
+    "iliocostalis_cervicis": 238,
+    "longissimus_thoracis": 711.3,
+    "longissimus_cervicis": 66.6,
+    "longissimus_capitis": 24.5,
+    "spinalis_thoracis": 4.4,
+    "spinalis_capitis": 636.4,
+    "semispinalis_thoracis": 26.2,
+    "multifidus": 472.9,
+    "rotatores": 380.6,
+    "interspinales_cervicis": 7.3,
+    "intertransversarii_lateral_lumbar": 974.3,
+    "levatores_costarum_breves": 95.4,
+    "levatores_costarum_longi": 83.3,
+    "rectus_capitis_posterior_major": 4.2,
+    "obliquus_capitis_superior": 55.2,
+    "obliquus_capitis_inferior": 13.7
+   }
+  },
+  {
+   "region": "back",
+   "source": "za",
+   "key": "bk-side-3",
+   "model": "bk-back",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Side",
+   "layer": 3,
+   "layerName": "Deep",
+   "file": "bk-side-3.json",
+   "width": 283,
+   "height": 948.1,
+   "focus": null,
+   "area": {
+    "splenius_capitis": 3852.7,
+    "splenius_cervicis": 2106.8,
+    "iliocostalis_lumborum": 4112.3,
+    "iliocostalis_thoracis": 1974.8,
+    "iliocostalis_cervicis": 926.2,
+    "longissimus_thoracis": 994.9,
+    "longissimus_cervicis": 268.3,
+    "longissimus_capitis": 40.9,
+    "spinalis_thoracis": 5.8,
+    "spinalis_capitis": 636.4,
+    "semispinalis_thoracis": 53.7,
+    "multifidus": 472.9,
+    "rotatores": 381.1,
+    "interspinales_cervicis": 7.3,
+    "intertransversarii_lateral_lumbar": 974.3,
+    "levatores_costarum_breves": 116.9,
+    "levatores_costarum_longi": 138.1,
+    "rectus_capitis_posterior_major": 4.2,
+    "obliquus_capitis_superior": 55.2,
+    "obliquus_capitis_inferior": 14
+   }
+  },
+  {
+   "region": "back",
+   "source": "bp3d",
+   "key": "bk-subocc-1",
+   "model": "bk-subocc",
+   "cam": {
+    "toViewer": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Back of neck",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "bk-subocc-1.json",
+   "width": 155.8,
+   "height": 126.3,
+   "focus": [
+    "suboccipital"
+   ],
+   "area": {
+    "trapezius_descending_part": 7119.1,
+    "levator_scapulae": 34.1,
+    "splenius_capitis": 873.3,
+    "semispinalis_capitis": 139.7,
+    "rectus_capitis_posterior_major": 259.8,
+    "obliquus_capitis_superior": 38.4
+   }
+  },
+  {
+   "region": "back",
+   "source": "bp3d",
+   "key": "bk-subocc-2",
+   "model": "bk-subocc",
+   "cam": {
+    "toViewer": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Back of neck",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "bk-subocc-2.json",
+   "width": 155.8,
+   "height": 126.3,
+   "focus": [
+    "suboccipital"
+   ],
+   "area": {
+    "levator_scapulae": 350.5,
+    "splenius_capitis": 3428.6,
+    "spinalis": 111.7,
+    "semispinalis_cervicis": 7.3,
+    "semispinalis_capitis": 1489.9,
+    "rotatores_cervicis": 47.4,
+    "interspinales_cervicis": 67.6,
+    "rectus_capitis_posterior_major": 806.4,
+    "rectus_capitis_posterior_minor": 492.5,
+    "obliquus_capitis_superior": 122.2,
+    "obliquus_capitis_inferior": 192
+   }
+  },
+  {
+   "region": "neck",
+   "source": "bp3d",
+   "key": "nk-front-1",
+   "model": "nk-front",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Front",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "nk-front-1.json",
+   "width": 342.9,
+   "height": 251.4,
+   "focus": null,
+   "area": {
+    "platysma": 14681.7,
+    "sternocleidomastoid": 994.9,
+    "digastric": 16.6,
+    "sternohyoid": 135.2,
+    "omohyoid": 253.8,
+    "longus_colli": 5.2
+   }
+  },
+  {
+   "region": "neck",
+   "source": "bp3d",
+   "key": "nk-front-2",
+   "model": "nk-front",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Front",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "nk-front-2.json",
+   "width": 342.9,
+   "height": 251.4,
+   "focus": null,
+   "area": {
+    "digastric": 16.6,
+    "sternohyoid": 2865.6,
+    "omohyoid": 1592.5,
+    "sternothyroid": 70.6,
+    "anterior_scalene": 1025.1,
+    "middle_scalene": 1041.9,
+    "posterior_scalene": 350.4,
+    "longus_colli": 18.3,
+    "longus_capitis": 265.4
+   }
+  },
+  {
+   "region": "neck",
+   "source": "bp3d",
+   "key": "nk-front-3",
+   "model": "nk-front",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Front",
+   "layer": 3,
+   "layerName": "Deep",
+   "file": "nk-front-3.json",
+   "width": 342.9,
+   "height": 251.4,
+   "focus": null,
+   "area": {
+    "sternothyroid": 1901.9,
+    "thyrohyoid": 438.1,
+    "anterior_scalene": 1251.4,
+    "middle_scalene": 1081.6,
+    "posterior_scalene": 526.2,
+    "longus_colli": 331.8,
+    "longus_capitis": 441.5
+   }
+  },
+  {
+   "region": "neck",
+   "source": "bp3d",
+   "key": "nk-side-1",
+   "model": "nk-front",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Side",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "nk-side-1.json",
+   "width": 197.1,
+   "height": 251.4,
+   "focus": null,
+   "area": {
+    "platysma": 6810.3,
+    "sternocleidomastoid": 2051.5,
+    "digastric": 252.1,
+    "stylohyoid": 38.4,
+    "omohyoid": 368.2,
+    "anterior_scalene": 41.4,
+    "middle_scalene": 297.9,
+    "posterior_scalene": 12.5,
+    "longus_colli": 63.9,
+    "longus_capitis": 67.1
+   }
+  },
+  {
+   "region": "neck",
+   "source": "bp3d",
+   "key": "nk-side-2",
+   "model": "nk-front",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Side",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "nk-side-2.json",
+   "width": 197.1,
+   "height": 251.4,
+   "focus": null,
+   "area": {
+    "digastric": 489.2,
+    "stylohyoid": 89.4,
+    "mylohyoid": 16.1,
+    "geniohyoid": 25.4,
+    "sternohyoid": 584.1,
+    "omohyoid": 977.6,
+    "sternothyroid": 317.8,
+    "thyrohyoid": 255.9,
+    "anterior_scalene": 403.5,
+    "middle_scalene": 676.7,
+    "posterior_scalene": 262,
+    "longus_colli": 151.5,
+    "longus_capitis": 527.6,
+    "rectus_capitis_anterior": 5.3,
+    "rectus_capitis_lateralis": 128.5
+   }
+  },
+  {
+   "region": "neck",
+   "source": "bp3d",
+   "key": "nk-side-3",
+   "model": "nk-front",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Side",
+   "layer": 3,
+   "layerName": "Deep",
+   "file": "nk-side-3.json",
+   "width": 197.1,
+   "height": 251.4,
+   "focus": null,
+   "area": {
+    "geniohyoid": 124,
+    "sternothyroid": 470.1,
+    "thyrohyoid": 442.1,
+    "anterior_scalene": 467.6,
+    "middle_scalene": 722.8,
+    "posterior_scalene": 262,
+    "longus_colli": 182,
+    "longus_capitis": 654.7
+   }
+  },
+  {
+   "region": "thorax",
+   "source": "bp3d",
+   "key": "th-front-1",
+   "model": "th-front",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Front",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "th-front-1.json",
+   "width": 428.5,
+   "height": 616.8,
+   "focus": null,
+   "area": {
+    "pectoralis_major_clavicular_head": 7649.8,
+    "pectoralis_major_sternocostal_head": 34455.4,
+    "pectoralis_major_abdominal_part": 5847.7,
+    "pectoralis_minor": 108.3,
+    "subclavius": 65.1,
+    "serratus_anterior": 2559.2,
+    "external_intercostals": 2858.2,
+    "internal_intercostals": 5125.2,
+    "innermost_intercostals": 5.7,
+    "transversus_thoracis": 359.7,
+    "diaphragm": 14417.8,
+    "levatores_costarum_breves": 141.6,
+    "levatores_costarum_longi": 108.9
+   }
+  },
+  {
+   "region": "thorax",
+   "source": "bp3d",
+   "key": "th-front-2",
+   "model": "th-front",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Front",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "th-front-2.json",
+   "width": 428.5,
+   "height": 616.8,
+   "focus": null,
+   "area": {
+    "pectoralis_minor": 6402.7,
+    "subclavius": 401.9,
+    "serratus_anterior": 4590.1,
+    "external_intercostals": 11399,
+    "internal_intercostals": 11796.3,
+    "innermost_intercostals": 22,
+    "transversus_thoracis": 742.2,
+    "diaphragm": 14417.8,
+    "levatores_costarum_breves": 167.8,
+    "levatores_costarum_longi": 167.7
+   }
+  },
+  {
+   "region": "thorax",
+   "source": "bp3d",
+   "key": "th-front-3",
+   "model": "th-front",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Front",
+   "layer": 3,
+   "layerName": "Deep",
+   "file": "th-front-3.json",
+   "width": 428.5,
+   "height": 616.8,
+   "focus": null,
+   "area": {
+    "internal_intercostals": 18303.9,
+    "innermost_intercostals": 1233.9,
+    "transversus_thoracis": 742.2,
+    "diaphragm": 14417.8,
+    "levatores_costarum_breves": 749.5,
+    "levatores_costarum_longi": 811.8
+   }
+  },
+  {
+   "region": "thorax",
+   "source": "bp3d",
+   "key": "th-side-1",
+   "model": "th-front",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Side",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "th-side-1.json",
+   "width": 264.6,
+   "height": 616.8,
+   "focus": null,
+   "area": {
+    "pectoralis_major_clavicular_head": 2874.9,
+    "pectoralis_major_sternocostal_head": 8088.9,
+    "pectoralis_major_abdominal_part": 3006.2,
+    "pectoralis_minor": 109.9,
+    "subclavius": 138.9,
+    "serratus_anterior": 12085.2,
+    "external_intercostals": 8140.5,
+    "internal_intercostals": 3631.6,
+    "diaphragm": 1938.3,
+    "levatores_costarum_breves": 44.3,
+    "levatores_costarum_longi": 268.9
+   }
+  },
+  {
+   "region": "thorax",
+   "source": "bp3d",
+   "key": "th-side-2",
+   "model": "th-front",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Side",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "th-side-2.json",
+   "width": 264.6,
+   "height": 616.8,
+   "focus": null,
+   "area": {
+    "pectoralis_minor": 3020.7,
+    "subclavius": 443.4,
+    "serratus_anterior": 22372.7,
+    "external_intercostals": 12744.7,
+    "internal_intercostals": 4759,
+    "innermost_intercostals": 5.4,
+    "transversus_thoracis": 66.6,
+    "diaphragm": 1938.3,
+    "levatores_costarum_breves": 44.7,
+    "levatores_costarum_longi": 333.6
+   }
+  },
+  {
+   "region": "thorax",
+   "source": "bp3d",
+   "key": "th-side-3",
+   "model": "th-front",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Side",
+   "layer": 3,
+   "layerName": "Deep",
+   "file": "th-side-3.json",
+   "width": 264.6,
+   "height": 616.8,
+   "focus": null,
+   "area": {
+    "internal_intercostals": 22660.5,
+    "innermost_intercostals": 1088,
+    "transversus_thoracis": 91.7,
+    "diaphragm": 1947,
+    "levatores_costarum_breves": 182.5,
+    "levatores_costarum_longi": 878.3
+   }
+  },
+  {
+   "region": "thorax",
+   "source": "bp3d",
+   "key": "th-inside-1",
+   "model": "th-inside",
+   "cam": {
+    "toViewer": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Inside (from behind)",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "th-inside-1.json",
+   "width": 307.5,
+   "height": 331.7,
+   "focus": null,
+   "area": {
+    "external_intercostals": 2936,
+    "internal_intercostals": 9364.2,
+    "innermost_intercostals": 8194.2,
+    "transversus_thoracis": 8291
+   }
+  },
+  {
+   "region": "thorax",
+   "source": "bp3d",
+   "key": "th-below-1",
+   "model": "th-below",
+   "cam": {
+    "toViewer": [
+     0,
+     0,
+     -1
+    ],
+    "up": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "label": "From below",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "th-below-1.json",
+   "width": 293.2,
+   "height": 229.4,
+   "focus": null,
+   "area": {
+    "diaphragm": 28780.2
+   }
+  },
+  {
+   "region": "pelvis_perineum",
+   "source": "bp3d",
+   "key": "pv-above-1",
+   "model": "pv-above",
+   "cam": {
+    "toViewer": [
+     0,
+     0,
+     1
+    ],
+    "up": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "label": "From above",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "pv-above-1.json",
+   "width": 314.1,
+   "height": 186.3,
+   "focus": null,
+   "area": {
+    "levator_ani_pubococcygeus": 1092.4,
+    "levator_ani_puborectalis": 47.5,
+    "levator_ani_iliococcygeus": 103.1,
+    "piriformis": 1417.6,
+    "obturator_internus": 1760.7
+   }
+  },
+  {
+   "region": "pelvis_perineum",
+   "source": "bp3d",
+   "key": "pv-below-1",
+   "model": "pv-below",
+   "cam": {
+    "toViewer": [
+     0,
+     0,
+     -1
+    ],
+    "up": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "label": "From below",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "pv-below-1.json",
+   "width": 329.6,
+   "height": 186.3,
+   "focus": null,
+   "area": {
+    "levator_ani_pubococcygeus": 16.9,
+    "levator_ani_puborectalis": 1657,
+    "levator_ani_iliococcygeus": 1524.1,
+    "ischiococcygeus": 320,
+    "external_anal_sphincter": 241,
+    "piriformis": 869.2,
+    "obturator_internus": 1901.8
+   }
+  },
+  {
+   "region": "abdomen",
+   "source": "za",
+   "key": "ab-front-1",
+   "model": "ab-front",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Front",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "ab-front-1.json",
+   "width": 323.3,
+   "height": 721.2,
+   "focus": null,
+   "area": {
+    "rectus_abdominis": 45780,
+    "pyramidalis": 2201.4,
+    "external_oblique": 39486.4,
+    "internal_oblique": 1510.1,
+    "transversus_abdominis": 561.1,
+    "psoas_major": 1808.8,
+    "iliacus": 7270.9
+   }
+  },
+  {
+   "region": "abdomen",
+   "source": "za",
+   "key": "ab-front-2",
+   "model": "ab-front",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Front",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "ab-front-2.json",
+   "width": 323.3,
+   "height": 721.2,
+   "focus": null,
+   "area": {
+    "internal_oblique": 60311.7,
+    "transversus_abdominis": 6966.2,
+    "psoas_major": 1999.9,
+    "iliacus": 7312.6
+   }
+  },
+  {
+   "region": "abdomen",
+   "source": "za",
+   "key": "ab-front-3",
+   "model": "ab-front",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Front",
+   "layer": 3,
+   "layerName": "Deep",
+   "file": "ab-front-3.json",
+   "width": 323.3,
+   "height": 721.2,
+   "focus": null,
+   "area": {
+    "transversus_abdominis": 61525.5,
+    "psoas_major": 2009.4,
+    "iliacus": 7475.1
+   }
+  },
+  {
+   "region": "abdomen",
+   "source": "za",
+   "key": "ab-side-1",
+   "model": "ab-front",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Side",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "ab-side-1.json",
+   "width": 266.2,
+   "height": 721.2,
+   "focus": null,
+   "area": {
+    "rectus_abdominis": 6867.7,
+    "pyramidalis": 181.3,
+    "external_oblique": 31393.6,
+    "internal_oblique": 1714.3,
+    "transversus_abdominis": 3416.5,
+    "quadratus_lumborum": 1152.8,
+    "psoas_major": 531.2,
+    "iliacus": 2749.8
+   }
+  },
+  {
+   "region": "abdomen",
+   "source": "za",
+   "key": "ab-side-2",
+   "model": "ab-front",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Side",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "ab-side-2.json",
+   "width": 266.2,
+   "height": 721.2,
+   "focus": null,
+   "area": {
+    "internal_oblique": 19065.9,
+    "transversus_abdominis": 10763.4,
+    "quadratus_lumborum": 1152.8,
+    "psoas_major": 531.2,
+    "iliacus": 2749.8
+   }
+  },
+  {
+   "region": "abdomen",
+   "source": "za",
+   "key": "ab-side-3",
+   "model": "ab-front",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Side",
+   "layer": 3,
+   "layerName": "Deep",
+   "file": "ab-side-3.json",
+   "width": 266.2,
+   "height": 721.2,
+   "focus": null,
+   "area": {
+    "transversus_abdominis": 24810.2,
+    "quadratus_lumborum": 1152.8,
+    "psoas_major": 531.2,
+    "iliacus": 2749.8
+   }
+  },
+  {
+   "region": "abdomen",
+   "source": "za",
+   "key": "ab-back-1",
+   "model": "ab-back",
+   "cam": {
+    "toViewer": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Back",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "ab-back-1.json",
+   "width": 178.3,
+   "height": 246.4,
+   "focus": null,
+   "area": {
+    "quadratus_lumborum": 11430
+   }
+  },
+  {
+   "region": "head",
+   "source": "za",
+   "key": "hd-face-1",
+   "model": "hd-face",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Face (front)",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "hd-face-1.json",
+   "width": 200.8,
+   "height": 219.7,
+   "focus": null,
+   "area": {
+    "occipitofrontalis_frontal_belly": 6199.4,
+    "temporoparietalis": 2564,
+    "orbicularis_oculi_orbital_part": 2351.9,
+    "orbicularis_oculi_palpebral_part": 724.2,
+    "corrugator_supercilii": 7,
+    "procerus": 312.6,
+    "nasalis": 454.7,
+    "depressor_septi_nasi": 25,
+    "orbicularis_oris": 1726.5,
+    "levator_labii_superioris": 251.8,
+    "zygomaticus_major": 668.5,
+    "zygomaticus_minor": 426.3,
+    "levator_anguli_oris": 216.2,
+    "risorius": 436.3,
+    "depressor_anguli_oris": 597.2,
+    "depressor_labii_inferioris": 305,
+    "mentalis": 140.6,
+    "masseter_superficial_part": 597.3,
+    "temporalis": 1363.7
+   }
+  },
+  {
+   "region": "head",
+   "source": "za",
+   "key": "hd-faceside-1",
+   "model": "hd-face",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Face (side)",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "hd-faceside-1.json",
+   "width": 244.8,
+   "height": 219.7,
+   "focus": null,
+   "area": {
+    "occipitofrontalis_frontal_belly": 2016.1,
+    "occipitofrontalis_occipital_belly": 1098.9,
+    "temporoparietalis": 8240.5,
+    "orbicularis_oculi_orbital_part": 703.8,
+    "orbicularis_oculi_palpebral_part": 180.5,
+    "procerus": 27.7,
+    "nasalis": 422.9,
+    "depressor_septi_nasi": 11.1,
+    "orbicularis_oris": 620.8,
+    "levator_labii_superioris": 86.5,
+    "zygomaticus_major": 484.6,
+    "zygomaticus_minor": 127.7,
+    "levator_anguli_oris": 141.3,
+    "risorius": 316.6,
+    "depressor_anguli_oris": 509.1,
+    "depressor_labii_inferioris": 144.8,
+    "mentalis": 29.6,
+    "masseter_superficial_part": 1532.1,
+    "masseter_deep_part": 443.5,
+    "temporalis": 2218.7
+   }
+  },
+  {
+   "region": "head",
+   "source": "za",
+   "key": "hd-jaw-3",
+   "model": "hd-jaw",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Jaw (deep)",
+   "layer": 3,
+   "layerName": "Deep",
+   "file": "hd-jaw-3.json",
+   "width": 173.9,
+   "height": 209.8,
+   "focus": [
+    "mastication"
+   ],
+   "area": {
+    "lateral_pterygoid_upper_head": 60.7,
+    "lateral_pterygoid_lower_head": 145.4,
+    "medial_pterygoid": 558.8
+   }
+  },
+  {
+   "region": "head",
+   "source": "bp3d",
+   "key": "hd-eyefront-1",
+   "model": "hd-eyefront",
+   "cam": {
+    "toViewer": [
+     0,
+     -1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Eye (front)",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "hd-eyefront-1.json",
+   "width": 126.9,
+   "height": 73.8,
+   "focus": null,
+   "area": {
+    "levator_palpebrae_superioris": 388.2,
+    "superior_rectus": 43.1,
+    "inferior_rectus": 68.2,
+    "medial_rectus": 114.8,
+    "lateral_rectus": 41,
+    "superior_oblique": 50.1,
+    "inferior_oblique": 87.4
+   }
+  },
+  {
+   "region": "head",
+   "source": "bp3d",
+   "key": "hd-eyetop-1",
+   "model": "hd-eyefront",
+   "cam": {
+    "toViewer": [
+     0,
+     0,
+     1
+    ],
+    "up": [
+     0,
+     -1,
+     0
+    ]
+   },
+   "label": "Eye (above)",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "hd-eyetop-1.json",
+   "width": 126.9,
+   "height": 87.3,
+   "focus": null,
+   "area": {
+    "levator_palpebrae_superioris": 1045.4,
+    "superior_rectus": 7.2,
+    "inferior_rectus": 44.5,
+    "medial_rectus": 43.1,
+    "lateral_rectus": 243.3,
+    "superior_oblique": 349.3,
+    "inferior_oblique": 20.6
+   }
+  },
+  {
+   "region": "head",
+   "source": "bp3d",
+   "key": "hd-eyeside-1",
+   "model": "hd-eyefront",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Eye (side)",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "hd-eyeside-1.json",
+   "width": 87.3,
+   "height": 73.8,
+   "focus": null,
+   "area": {
+    "levator_palpebrae_superioris": 181.2,
+    "superior_rectus": 72.2,
+    "inferior_rectus": 107.1,
+    "medial_rectus": 16.2,
+    "lateral_rectus": 268.7,
+    "superior_oblique": 49,
+    "inferior_oblique": 115.7
+   }
+  },
+  {
+   "region": "head",
+   "source": "bp3d",
+   "key": "hd-throatback-1",
+   "model": "hd-throatback",
+   "cam": {
+    "toViewer": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Throat (back)",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "hd-throatback-1.json",
+   "width": 119.5,
+   "height": 158.1,
+   "focus": null,
+   "area": {
+    "tensor_veli_palatini": 49.5,
+    "levator_veli_palatini": 100.4,
+    "palatopharyngeus": 29.4,
+    "superior_pharyngeal_constrictor": 1799.6,
+    "middle_pharyngeal_constrictor": 747.6,
+    "inferior_pharyngeal_constrictor": 1692.1,
+    "stylopharyngeus": 378.7,
+    "salpingopharyngeus": 39.6
+   }
+  },
+  {
+   "region": "head",
+   "source": "bp3d",
+   "key": "hd-throatback-2",
+   "model": "hd-throatback",
+   "cam": {
+    "toViewer": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Throat (back)",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "hd-throatback-2.json",
+   "width": 119.5,
+   "height": 158.1,
+   "focus": null,
+   "area": {
+    "genioglossus": 190.1,
+    "tensor_veli_palatini": 159.8,
+    "levator_veli_palatini": 457,
+    "musculus_uvulae": 29.8,
+    "palatopharyngeus": 1746.5,
+    "stylopharyngeus": 436.8,
+    "salpingopharyngeus": 79.8,
+    "posterior_cricoarytenoid": 8.5,
+    "transverse_arytenoid": 23.6,
+    "oblique_arytenoid": 25.8,
+    "oblique_arytenoid_aryepiglottic_part": 5.2,
+    "thyroarytenoid": 17.7
+   }
+  },
+  {
+   "region": "head",
+   "source": "bp3d",
+   "key": "hd-throatside-1",
+   "model": "hd-throatback",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Throat (side)",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "hd-throatside-1.json",
+   "width": 120.5,
+   "height": 158.1,
+   "focus": null,
+   "area": {
+    "genioglossus": 604,
+    "hyoglossus": 330.3,
+    "tensor_veli_palatini": 147.8,
+    "levator_veli_palatini": 50.5,
+    "palatopharyngeus": 26.8,
+    "superior_pharyngeal_constrictor": 763.4,
+    "middle_pharyngeal_constrictor": 422.4,
+    "inferior_pharyngeal_constrictor": 447.2,
+    "stylopharyngeus": 292.1,
+    "salpingopharyngeus": 19.3,
+    "cricothyroid_straight_part": 37.7,
+    "cricothyroid_oblique_part": 64.5,
+    "oblique_arytenoid_aryepiglottic_part": 14.8,
+    "thyroarytenoid": 24
+   }
+  },
+  {
+   "region": "head",
+   "source": "bp3d",
+   "key": "hd-throatside-2",
+   "model": "hd-throatback",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Throat (side)",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "hd-throatside-2.json",
+   "width": 120.5,
+   "height": 158.1,
+   "focus": null,
+   "area": {
+    "genioglossus": 607.3,
+    "hyoglossus": 330.3,
+    "tensor_veli_palatini": 295.3,
+    "levator_veli_palatini": 157.3,
+    "musculus_uvulae": 8.6,
+    "palatopharyngeus": 357.1,
+    "stylopharyngeus": 379,
+    "salpingopharyngeus": 25.6,
+    "posterior_cricoarytenoid": 4.4,
+    "lateral_cricoarytenoid": 8.7,
+    "oblique_arytenoid_aryepiglottic_part": 14.8,
+    "thyroarytenoid": 24
+   }
+  },
+  {
+   "region": "head",
+   "source": "bp3d",
+   "key": "hd-larynxback-1",
+   "model": "hd-larynxback",
+   "cam": {
+    "toViewer": [
+     0,
+     1,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Larynx (back)",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "hd-larynxback-1.json",
+   "width": 65,
+   "height": 84.2,
+   "focus": [
+    "larynx"
+   ],
+   "area": {
+    "cricothyroid_oblique_part": 4.5,
+    "posterior_cricoarytenoid": 177.4,
+    "lateral_cricoarytenoid": 15,
+    "transverse_arytenoid": 36.3,
+    "oblique_arytenoid": 42.4,
+    "oblique_arytenoid_aryepiglottic_part": 65.4,
+    "thyroarytenoid": 47.6
+   }
+  },
+  {
+   "region": "head",
+   "source": "bp3d",
+   "key": "hd-larynxside-1",
+   "model": "hd-larynxback",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Larynx (side)",
+   "layer": 1,
+   "layerName": "Superficial",
+   "file": "hd-larynxside-1.json",
+   "width": 64.9,
+   "height": 84.2,
+   "focus": [
+    "larynx"
+   ],
+   "area": {
+    "cricothyroid_straight_part": 37.6,
+    "cricothyroid_oblique_part": 88,
+    "oblique_arytenoid_aryepiglottic_part": 21.1,
+    "thyroarytenoid": 24.1
+   }
+  },
+  {
+   "region": "head",
+   "source": "bp3d",
+   "key": "hd-larynxside-2",
+   "model": "hd-larynxback",
+   "cam": {
+    "toViewer": [
+     -1,
+     0,
+     0
+    ],
+    "up": [
+     0,
+     0,
+     1
+    ]
+   },
+   "label": "Larynx (side)",
+   "layer": 2,
+   "layerName": "Middle",
+   "file": "hd-larynxside-2.json",
+   "width": 64.9,
+   "height": 84.2,
+   "focus": [
+    "larynx"
+   ],
+   "area": {
+    "posterior_cricoarytenoid": 51.5,
+    "lateral_cricoarytenoid": 44.2,
+    "transverse_arytenoid": 5.8,
+    "oblique_arytenoid": 8.1,
+    "oblique_arytenoid_aryepiglottic_part": 35,
+    "thyroarytenoid": 265.2
+   }
+  }
+ ]
+}

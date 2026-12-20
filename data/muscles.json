@@ -512,7 +512,21 @@
       "origin": "Epicranial aponeurosis",
       "insertion": "Skin and fascia of eyebrows and forehead",
       "action": "Raises eyebrows; wrinkles forehead",
-      "innervation": "Temporal branch of facial nerve (CN VII)"
+      "innervation": "Temporal branch of facial nerve (CN VII)",
+      "relations": [
+        {
+          "movement": "Raises the eyebrows",
+          "synergists": [
+            "occipitofrontalis_occipital_belly"
+          ],
+          "antagonists": [
+            "corrugator_supercilii",
+            "depressor_supercilii",
+            "procerus",
+            "orbicularis_oculi"
+          ]
+        }
+      ]
     },
     {
       "id": "occipitofrontalis_occipital_belly",
@@ -739,7 +753,16 @@
       "origin": "Medial orbital margin, medial palpebral ligament and lacrimal bone",
       "insertion": "Skin around the orbit; lateral palpebral raphe",
       "action": "Closes eyelids: palpebral part gently (blinking), orbital part tightly (squinting); deep part aids tear drainage",
-      "innervation": "Temporal and zygomatic branches of facial nerve (CN VII)"
+      "innervation": "Temporal and zygomatic branches of facial nerve (CN VII)",
+      "relations": [
+        {
+          "movement": "Closes the eyelids",
+          "synergists": [],
+          "antagonists": [
+            "levator_palpebrae_superioris"
+          ]
+        }
+      ]
     },
     {
       "id": "orbicularis_oculi_orbital_part",
@@ -804,7 +827,19 @@
       "origin": "Medial end of superciliary arch",
       "insertion": "Skin above the middle of the eyebrow",
       "action": "Draws eyebrows medially and down (vertical frown lines)",
-      "innervation": "Temporal branch of facial nerve (CN VII)"
+      "innervation": "Temporal branch of facial nerve (CN VII)",
+      "relations": [
+        {
+          "movement": "Draws the eyebrows down",
+          "synergists": [
+            "depressor_supercilii",
+            "procerus"
+          ],
+          "antagonists": [
+            "occipitofrontalis_frontal_belly"
+          ]
+        }
+      ]
     },
     {
       "id": "depressor_supercilii",
@@ -820,7 +855,19 @@
       "origin": "Medial orbital rim (nasal part of frontal bone)",
       "insertion": "Skin of medial eyebrow",
       "action": "Depresses the medial eyebrow",
-      "innervation": "Temporal and zygomatic branches of facial nerve (CN VII)"
+      "innervation": "Temporal and zygomatic branches of facial nerve (CN VII)",
+      "relations": [
+        {
+          "movement": "Draws the eyebrows down",
+          "synergists": [
+            "corrugator_supercilii",
+            "procerus"
+          ],
+          "antagonists": [
+            "occipitofrontalis_frontal_belly"
+          ]
+        }
+      ]
     },
     {
       "id": "procerus",
@@ -836,7 +883,19 @@
       "origin": "Fascia over nasal bone and upper lateral nasal cartilage",
       "insertion": "Skin of lower forehead between the eyebrows",
       "action": "Draws medial eyebrows down; wrinkles skin over bridge of nose (transverse lines)",
-      "innervation": "Temporal and lower zygomatic branches of facial nerve (CN VII); often buccal"
+      "innervation": "Temporal and lower zygomatic branches of facial nerve (CN VII); often buccal",
+      "relations": [
+        {
+          "movement": "Draws the eyebrows down",
+          "synergists": [
+            "corrugator_supercilii",
+            "depressor_supercilii"
+          ],
+          "antagonists": [
+            "occipitofrontalis_frontal_belly"
+          ]
+        }
+      ]
     },
     {
       "id": "nasalis",
@@ -920,7 +979,21 @@
       "origin": "Modiolus near angle of mouth, maxilla and mandible (incisivus slips), skin and mucosa of lips",
       "insertion": "Skin and mucous membrane of lips",
       "action": "Closes and protrudes lips (kissing, whistling); shapes lips in speech",
-      "innervation": "Buccal and marginal mandibular branches of facial nerve (CN VII)"
+      "innervation": "Buccal and marginal mandibular branches of facial nerve (CN VII)",
+      "relations": [
+        {
+          "movement": "Closes and purses the lips",
+          "synergists": [
+            "mentalis"
+          ],
+          "antagonists": [
+            "levator_labii_superioris",
+            "depressor_labii_inferioris",
+            "zygomaticus_major",
+            "risorius"
+          ]
+        }
+      ]
     },
     {
       "id": "buccinator",
@@ -952,7 +1025,19 @@
       "origin": "Infra-orbital margin of maxilla",
       "insertion": "Skin of upper lip",
       "action": "Elevates and everts upper lip; deepens nasolabial sulcus",
-      "innervation": "Zygomatic and buccal branches of facial nerve (CN VII)"
+      "innervation": "Zygomatic and buccal branches of facial nerve (CN VII)",
+      "relations": [
+        {
+          "movement": "Raises the upper lip",
+          "synergists": [
+            "levator_labii_superioris_alaeque_nasi",
+            "zygomaticus_minor"
+          ],
+          "antagonists": [
+            "orbicularis_oris"
+          ]
+        }
+      ]
     },
     {
       "id": "levator_labii_superioris_alaeque_nasi",
@@ -968,7 +1053,19 @@
       "origin": "Frontal process of maxilla",
       "insertion": "Alar cartilage and skin of upper lip",
       "action": "Elevates upper lip; dilates nostril",
-      "innervation": "Zygomatic and buccal branches of facial nerve (CN VII)"
+      "innervation": "Zygomatic and buccal branches of facial nerve (CN VII)",
+      "relations": [
+        {
+          "movement": "Raises the upper lip",
+          "synergists": [
+            "levator_labii_superioris",
+            "zygomaticus_minor"
+          ],
+          "antagonists": [
+            "orbicularis_oris"
+          ]
+        }
+      ]
     },
     {
       "id": "zygomaticus_major",
@@ -984,7 +1081,19 @@
       "origin": "Lateral surface of zygomatic bone",
       "insertion": "Modiolus at angle of mouth",
       "action": "Draws angle of mouth upward and laterally (smiling)",
-      "innervation": "Zygomatic and buccal branches of facial nerve (CN VII)"
+      "innervation": "Zygomatic and buccal branches of facial nerve (CN VII)",
+      "relations": [
+        {
+          "movement": "Draws the angle of the mouth up and out (smiling)",
+          "synergists": [
+            "levator_anguli_oris",
+            "risorius"
+          ],
+          "antagonists": [
+            "depressor_anguli_oris"
+          ]
+        }
+      ]
     },
     {
       "id": "zygomaticus_minor",
@@ -1000,7 +1109,19 @@
       "origin": "Anterior surface of zygomatic bone",
       "insertion": "Skin of upper lip, lateral to levator labii superioris",
       "action": "Elevates upper lip; deepens nasolabial sulcus",
-      "innervation": "Zygomatic and buccal branches of facial nerve (CN VII)"
+      "innervation": "Zygomatic and buccal branches of facial nerve (CN VII)",
+      "relations": [
+        {
+          "movement": "Raises the upper lip",
+          "synergists": [
+            "levator_labii_superioris",
+            "levator_labii_superioris_alaeque_nasi"
+          ],
+          "antagonists": [
+            "orbicularis_oris"
+          ]
+        }
+      ]
     },
     {
       "id": "levator_anguli_oris",
@@ -1018,7 +1139,19 @@
       "origin": "Canine fossa of maxilla, below infra-orbital foramen",
       "insertion": "Modiolus at angle of mouth",
       "action": "Elevates angle of mouth",
-      "innervation": "Zygomatic and buccal branches of facial nerve (CN VII)"
+      "innervation": "Zygomatic and buccal branches of facial nerve (CN VII)",
+      "relations": [
+        {
+          "movement": "Draws the angle of the mouth up and out (smiling)",
+          "synergists": [
+            "zygomaticus_major",
+            "risorius"
+          ],
+          "antagonists": [
+            "depressor_anguli_oris"
+          ]
+        }
+      ]
     },
     {
       "id": "risorius",
@@ -1034,7 +1167,19 @@
       "origin": "Parotid fascia and skin of cheek",
       "insertion": "Modiolus at angle of mouth",
       "action": "Draws angle of mouth laterally (grin)",
-      "innervation": "Buccal branch of facial nerve (CN VII)"
+      "innervation": "Buccal branch of facial nerve (CN VII)",
+      "relations": [
+        {
+          "movement": "Draws the angle of the mouth up and out (smiling)",
+          "synergists": [
+            "zygomaticus_major",
+            "levator_anguli_oris"
+          ],
+          "antagonists": [
+            "depressor_anguli_oris"
+          ]
+        }
+      ]
     },
     {
       "id": "depressor_anguli_oris",
@@ -1052,7 +1197,20 @@
       "origin": "Oblique line of mandible",
       "insertion": "Modiolus at angle of mouth",
       "action": "Depresses angle of mouth (frowning)",
-      "innervation": "Marginal mandibular branch of facial nerve (CN VII)"
+      "innervation": "Marginal mandibular branch of facial nerve (CN VII)",
+      "relations": [
+        {
+          "movement": "Draws the angle of the mouth down",
+          "synergists": [
+            "platysma",
+            "depressor_labii_inferioris"
+          ],
+          "antagonists": [
+            "zygomaticus_major",
+            "levator_anguli_oris"
+          ]
+        }
+      ]
     },
     {
       "id": "depressor_labii_inferioris",
@@ -1070,7 +1228,20 @@
       "origin": "Oblique line of mandible, between symphysis and mental foramen",
       "insertion": "Skin of lower lip",
       "action": "Depresses lower lip and draws it laterally",
-      "innervation": "Marginal mandibular branch of facial nerve (CN VII)"
+      "innervation": "Marginal mandibular branch of facial nerve (CN VII)",
+      "relations": [
+        {
+          "movement": "Draws the lower lip down",
+          "synergists": [
+            "platysma",
+            "depressor_anguli_oris"
+          ],
+          "antagonists": [
+            "mentalis",
+            "orbicularis_oris"
+          ]
+        }
+      ]
     },
     {
       "id": "mentalis",
@@ -1086,7 +1257,18 @@
       "origin": "Incisive fossa of mandible",
       "insertion": "Skin of chin",
       "action": "Elevates and protrudes lower lip; wrinkles skin of chin (pouting)",
-      "innervation": "Marginal mandibular branch of facial nerve (CN VII)"
+      "innervation": "Marginal mandibular branch of facial nerve (CN VII)",
+      "relations": [
+        {
+          "movement": "Raises and protrudes the lower lip",
+          "synergists": [
+            "orbicularis_oris"
+          ],
+          "antagonists": [
+            "depressor_labii_inferioris"
+          ]
+        }
+      ]
     },
     {
       "id": "transversus_menti",
@@ -1159,7 +1341,22 @@
       "origin": "Inferior border and medial surface of zygomatic arch",
       "insertion": "Lateral surface of ramus and angle of mandible (and coronoid process)",
       "action": "Elevates mandible (closes jaw); superficial fibers help protrude it",
-      "innervation": "Masseteric nerve, from mandibular nerve (CN V3)"
+      "innervation": "Masseteric nerve, from mandibular nerve (CN V3)",
+      "relations": [
+        {
+          "movement": "Closing the jaw",
+          "synergists": [
+            "temporalis",
+            "medial_pterygoid"
+          ],
+          "antagonists": [
+            "lateral_pterygoid",
+            "digastric",
+            "mylohyoid",
+            "geniohyoid"
+          ]
+        }
+      ]
     },
     {
       "id": "masseter_superficial_part",
@@ -1207,7 +1404,32 @@
       "origin": "Floor of temporal fossa and deep surface of temporal fascia",
       "insertion": "Tip and medial surface of coronoid process and anterior border of ramus of mandible",
       "action": "Elevates mandible (closes jaw); posterior fibers retrude it; main muscle for holding mandible at rest",
-      "innervation": "Deep temporal nerves, from mandibular nerve (CN V3)"
+      "innervation": "Deep temporal nerves, from mandibular nerve (CN V3)",
+      "relations": [
+        {
+          "movement": "Closing the jaw",
+          "synergists": [
+            "masseter",
+            "medial_pterygoid"
+          ],
+          "antagonists": [
+            "lateral_pterygoid",
+            "digastric",
+            "mylohyoid",
+            "geniohyoid"
+          ]
+        },
+        {
+          "movement": "Retraction of mandible",
+          "synergists": [
+            "masseter_deep_part"
+          ],
+          "antagonists": [
+            "lateral_pterygoid",
+            "medial_pterygoid"
+          ]
+        }
+      ]
     },
     {
       "id": "lateral_pterygoid",
@@ -1225,7 +1447,33 @@
       "origin": "Upper head: infratemporal surface of greater wing of sphenoid; lower head: lateral surface of lateral pterygoid plate",
       "insertion": "Pterygoid fovea on neck of mandible; articular disc and capsule of TMJ",
       "action": "Bilaterally: protrudes mandible and depresses chin (opens mouth); unilaterally: side-to-side grinding (moves jaw to opposite side)",
-      "innervation": "Nerve to lateral pterygoid, from mandibular nerve (CN V3)"
+      "innervation": "Nerve to lateral pterygoid, from mandibular nerve (CN V3)",
+      "relations": [
+        {
+          "movement": "Protrusion of mandible",
+          "synergists": [
+            "medial_pterygoid",
+            "masseter_superficial_part"
+          ],
+          "antagonists": [
+            "temporalis",
+            "masseter_deep_part"
+          ]
+        },
+        {
+          "movement": "Opening the mouth",
+          "synergists": [
+            "digastric",
+            "mylohyoid",
+            "geniohyoid"
+          ],
+          "antagonists": [
+            "masseter",
+            "temporalis",
+            "medial_pterygoid"
+          ]
+        }
+      ]
     },
     {
       "id": "lateral_pterygoid_upper_head",
@@ -1277,7 +1525,32 @@
       "origin": "Deep head: medial surface of lateral pterygoid plate and pyramidal process of palatine; superficial head: tuberosity of maxilla",
       "insertion": "Medial surface of ramus of mandible, below mandibular foramen (near angle)",
       "action": "Elevates mandible; helps protrude it; unilaterally helps side-to-side grinding",
-      "innervation": "Nerve to medial pterygoid, from mandibular nerve (CN V3)"
+      "innervation": "Nerve to medial pterygoid, from mandibular nerve (CN V3)",
+      "relations": [
+        {
+          "movement": "Closing the jaw",
+          "synergists": [
+            "masseter",
+            "temporalis"
+          ],
+          "antagonists": [
+            "lateral_pterygoid",
+            "digastric",
+            "mylohyoid",
+            "geniohyoid"
+          ]
+        },
+        {
+          "movement": "Protrusion of mandible",
+          "synergists": [
+            "lateral_pterygoid"
+          ],
+          "antagonists": [
+            "temporalis",
+            "masseter_deep_part"
+          ]
+        }
+      ]
     },
     {
       "id": "levator_palpebrae_superioris",
@@ -1296,7 +1569,16 @@
       "origin": "Lesser wing of sphenoid, above and in front of optic canal",
       "insertion": "Skin and tarsal plate of upper eyelid (smooth superior tarsal muscle attaches to tarsus)",
       "action": "Elevates upper eyelid",
-      "innervation": "Oculomotor nerve (CN III), superior division; superior tarsal (smooth) part by sympathetic fibers"
+      "innervation": "Oculomotor nerve (CN III), superior division; superior tarsal (smooth) part by sympathetic fibers",
+      "relations": [
+        {
+          "movement": "Raises the upper eyelid",
+          "synergists": [],
+          "antagonists": [
+            "orbicularis_oculi"
+          ]
+        }
+      ]
     },
     {
       "id": "superior_rectus",
@@ -1312,7 +1594,29 @@
       "origin": "Common tendinous ring",
       "insertion": "Sclera, superior and just behind the corneoscleral junction",
       "action": "Elevates eye; also adducts and medially rotates (intorts) it",
-      "innervation": "Oculomotor nerve (CN III), superior division"
+      "innervation": "Oculomotor nerve (CN III), superior division",
+      "relations": [
+        {
+          "movement": "Elevation of eye",
+          "synergists": [
+            "inferior_oblique"
+          ],
+          "antagonists": [
+            "inferior_rectus",
+            "superior_oblique"
+          ]
+        },
+        {
+          "movement": "Intorsion of eye",
+          "synergists": [
+            "superior_oblique"
+          ],
+          "antagonists": [
+            "inferior_rectus",
+            "inferior_oblique"
+          ]
+        }
+      ]
     },
     {
       "id": "inferior_rectus",
@@ -1328,7 +1632,29 @@
       "origin": "Common tendinous ring",
       "insertion": "Sclera, inferior and just behind the corneoscleral junction",
       "action": "Depresses eye; also adducts and laterally rotates (extorts) it",
-      "innervation": "Oculomotor nerve (CN III), inferior division"
+      "innervation": "Oculomotor nerve (CN III), inferior division",
+      "relations": [
+        {
+          "movement": "Depression of eye",
+          "synergists": [
+            "superior_oblique"
+          ],
+          "antagonists": [
+            "superior_rectus",
+            "inferior_oblique"
+          ]
+        },
+        {
+          "movement": "Extorsion of eye",
+          "synergists": [
+            "inferior_oblique"
+          ],
+          "antagonists": [
+            "superior_rectus",
+            "superior_oblique"
+          ]
+        }
+      ]
     },
     {
       "id": "medial_rectus",
@@ -1344,7 +1670,21 @@
       "origin": "Common tendinous ring",
       "insertion": "Sclera, medial and just behind the corneoscleral junction",
       "action": "Adducts eye",
-      "innervation": "Oculomotor nerve (CN III), inferior division"
+      "innervation": "Oculomotor nerve (CN III), inferior division",
+      "relations": [
+        {
+          "movement": "Adduction of eye",
+          "synergists": [
+            "superior_rectus",
+            "inferior_rectus"
+          ],
+          "antagonists": [
+            "lateral_rectus",
+            "superior_oblique",
+            "inferior_oblique"
+          ]
+        }
+      ]
     },
     {
       "id": "lateral_rectus",
@@ -1360,7 +1700,21 @@
       "origin": "Common tendinous ring",
       "insertion": "Sclera, lateral and just behind the corneoscleral junction",
       "action": "Abducts eye",
-      "innervation": "Abducens nerve (CN VI)"
+      "innervation": "Abducens nerve (CN VI)",
+      "relations": [
+        {
+          "movement": "Abduction of eye",
+          "synergists": [
+            "superior_oblique",
+            "inferior_oblique"
+          ],
+          "antagonists": [
+            "medial_rectus",
+            "superior_rectus",
+            "inferior_rectus"
+          ]
+        }
+      ]
     },
     {
       "id": "superior_oblique",
@@ -1376,7 +1730,29 @@
       "origin": "Body of sphenoid, above and medial to the optic canal",
       "insertion": "Sclera, superolateral posterior quadrant, after its tendon passes through the trochlea",
       "action": "Intorts eye; depresses it (most when adducted); abducts it",
-      "innervation": "Trochlear nerve (CN IV)"
+      "innervation": "Trochlear nerve (CN IV)",
+      "relations": [
+        {
+          "movement": "Depression of eye (most in adduction)",
+          "synergists": [
+            "inferior_rectus"
+          ],
+          "antagonists": [
+            "superior_rectus",
+            "inferior_oblique"
+          ]
+        },
+        {
+          "movement": "Intorsion of eye",
+          "synergists": [
+            "superior_rectus"
+          ],
+          "antagonists": [
+            "inferior_rectus",
+            "inferior_oblique"
+          ]
+        }
+      ]
     },
     {
       "id": "inferior_oblique",
@@ -1392,7 +1768,29 @@
       "origin": "Anterior floor of orbit (maxilla, lateral to nasolacrimal canal)",
       "insertion": "Sclera, inferolateral posterior quadrant, deep to lateral rectus",
       "action": "Extorts eye; elevates it (most when adducted); abducts it",
-      "innervation": "Oculomotor nerve (CN III), inferior division"
+      "innervation": "Oculomotor nerve (CN III), inferior division",
+      "relations": [
+        {
+          "movement": "Elevation of eye (most in adduction)",
+          "synergists": [
+            "superior_rectus"
+          ],
+          "antagonists": [
+            "inferior_rectus",
+            "superior_oblique"
+          ]
+        },
+        {
+          "movement": "Extorsion of eye",
+          "synergists": [
+            "inferior_rectus"
+          ],
+          "antagonists": [
+            "superior_rectus",
+            "superior_oblique"
+          ]
+        }
+      ]
     },
     {
       "id": "tensor_tympani",
@@ -1440,7 +1838,17 @@
       "origin": "Superior mental spine of mandible",
       "insertion": "Whole dorsum of tongue and body of hyoid",
       "action": "Protrudes tongue (bilaterally); depresses its center; unilaterally deviates tongue to the opposite side",
-      "innervation": "Hypoglossal nerve (CN XII)"
+      "innervation": "Hypoglossal nerve (CN XII)",
+      "relations": [
+        {
+          "movement": "Protrusion of tongue",
+          "synergists": [],
+          "antagonists": [
+            "styloglossus",
+            "hyoglossus"
+          ]
+        }
+      ]
     },
     {
       "id": "hyoglossus",
@@ -1456,7 +1864,17 @@
       "origin": "Body and greater horn of hyoid",
       "insertion": "Side and inferior surface of tongue",
       "action": "Depresses and retracts tongue",
-      "innervation": "Hypoglossal nerve (CN XII)"
+      "innervation": "Hypoglossal nerve (CN XII)",
+      "relations": [
+        {
+          "movement": "Depression of tongue",
+          "synergists": [],
+          "antagonists": [
+            "styloglossus",
+            "palatoglossus"
+          ]
+        }
+      ]
     },
     {
       "id": "chondroglossus",
@@ -1489,7 +1907,19 @@
       "origin": "Styloid process and stylohyoid ligament",
       "insertion": "Side and inferior surface of tongue",
       "action": "Retracts tongue and elevates its sides (forms a trough for swallowing)",
-      "innervation": "Hypoglossal nerve (CN XII)"
+      "innervation": "Hypoglossal nerve (CN XII)",
+      "relations": [
+        {
+          "movement": "Retraction and elevation of tongue",
+          "synergists": [
+            "palatoglossus",
+            "hyoglossus"
+          ],
+          "antagonists": [
+            "genioglossus"
+          ]
+        }
+      ]
     },
     {
       "id": "superior_longitudinal_tongue",
@@ -1577,7 +2007,16 @@
       "origin": "Scaphoid fossa of medial pterygoid plate, spine of sphenoid, cartilage of pharyngotympanic tube",
       "insertion": "Palatine aponeurosis (tendon turns around the pterygoid hamulus)",
       "action": "Tenses soft palate; opens pharyngotympanic tube during swallowing and yawning",
-      "innervation": "Nerve to medial pterygoid, from mandibular nerve (CN V3)"
+      "innervation": "Nerve to medial pterygoid, from mandibular nerve (CN V3)",
+      "relations": [
+        {
+          "movement": "Tenses the soft palate",
+          "synergists": [
+            "levator_veli_palatini"
+          ],
+          "antagonists": []
+        }
+      ]
     },
     {
       "id": "levator_veli_palatini",
@@ -1595,7 +2034,20 @@
       "origin": "Cartilage of pharyngotympanic tube and petrous part of temporal bone",
       "insertion": "Palatine aponeurosis",
       "action": "Elevates soft palate in swallowing and speech",
-      "innervation": "Pharyngeal branch of vagus nerve (CN X), via pharyngeal plexus"
+      "innervation": "Pharyngeal branch of vagus nerve (CN X), via pharyngeal plexus",
+      "relations": [
+        {
+          "movement": "Elevation of soft palate",
+          "synergists": [
+            "tensor_veli_palatini",
+            "musculus_uvulae"
+          ],
+          "antagonists": [
+            "palatoglossus",
+            "palatopharyngeus"
+          ]
+        }
+      ]
     },
     {
       "id": "musculus_uvulae",
@@ -1637,7 +2089,18 @@
       "origin": "Palatine aponeurosis",
       "insertion": "Side of tongue",
       "action": "Elevates posterior tongue and draws soft palate down; narrows the oropharyngeal isthmus",
-      "innervation": "Pharyngeal branch of vagus nerve (CN X), via pharyngeal plexus"
+      "innervation": "Pharyngeal branch of vagus nerve (CN X), via pharyngeal plexus",
+      "relations": [
+        {
+          "movement": "Elevation of back of tongue",
+          "synergists": [
+            "styloglossus"
+          ],
+          "antagonists": [
+            "hyoglossus"
+          ]
+        }
+      ]
     },
     {
       "id": "palatopharyngeus",
@@ -1661,7 +2124,19 @@
       "origin": "Hard palate and palatine aponeurosis",
       "insertion": "Lateral wall of pharynx and posterior border of thyroid cartilage",
       "action": "Tenses soft palate; pulls pharynx and larynx up and forward in swallowing",
-      "innervation": "Pharyngeal branch of vagus nerve (CN X), via pharyngeal plexus"
+      "innervation": "Pharyngeal branch of vagus nerve (CN X), via pharyngeal plexus",
+      "relations": [
+        {
+          "movement": "Draws the soft palate down",
+          "synergists": [
+            "palatoglossus"
+          ],
+          "antagonists": [
+            "levator_veli_palatini",
+            "tensor_veli_palatini"
+          ]
+        }
+      ]
     },
     {
       "id": "superior_pharyngeal_constrictor",
@@ -1844,7 +2319,17 @@
       "origin": "Medial side of styloid process",
       "insertion": "Posterior and superior borders of thyroid cartilage with palatopharyngeus",
       "action": "Elevates and widens pharynx and larynx in swallowing and speaking",
-      "innervation": "Glossopharyngeal nerve (CN IX)"
+      "innervation": "Glossopharyngeal nerve (CN IX)",
+      "relations": [
+        {
+          "movement": "Elevation of pharynx and larynx",
+          "synergists": [
+            "salpingopharyngeus",
+            "palatopharyngeus"
+          ],
+          "antagonists": []
+        }
+      ]
     },
     {
       "id": "salpingopharyngeus",
@@ -1860,7 +2345,17 @@
       "origin": "Cartilaginous part of pharyngotympanic tube",
       "insertion": "Blends with palatopharyngeus in lateral pharyngeal wall",
       "action": "Elevates pharynx and larynx in swallowing; may help open the auditory tube",
-      "innervation": "Pharyngeal branch of vagus nerve (CN X), via pharyngeal plexus"
+      "innervation": "Pharyngeal branch of vagus nerve (CN X), via pharyngeal plexus",
+      "relations": [
+        {
+          "movement": "Elevation of pharynx and larynx",
+          "synergists": [
+            "stylopharyngeus",
+            "palatopharyngeus"
+          ],
+          "antagonists": []
+        }
+      ]
     },
     {
       "id": "cricothyroid",
@@ -1876,7 +2371,17 @@
       "origin": "Anterolateral part of cricoid cartilage",
       "insertion": "Inferior margin and inferior horn of thyroid cartilage",
       "action": "Tilts thyroid forward on cricoid, lengthening and tensing vocal folds (raises pitch)",
-      "innervation": "External branch of superior laryngeal nerve (CN X)"
+      "innervation": "External branch of superior laryngeal nerve (CN X)",
+      "relations": [
+        {
+          "movement": "Tenses and lengthens the vocal folds",
+          "synergists": [],
+          "antagonists": [
+            "thyroarytenoid",
+            "vocalis"
+          ]
+        }
+      ]
     },
     {
       "id": "cricothyroid_straight_part",
@@ -1920,7 +2425,18 @@
       "origin": "Posterior surface of lamina of cricoid cartilage",
       "insertion": "Muscular process of arytenoid cartilage",
       "action": "Abducts vocal folds (opens rima glottidis); the only abductor",
-      "innervation": "Recurrent laryngeal nerve (CN X)"
+      "innervation": "Recurrent laryngeal nerve (CN X)",
+      "relations": [
+        {
+          "movement": "Abduction of vocal folds (opens the glottis)",
+          "synergists": [],
+          "antagonists": [
+            "lateral_cricoarytenoid",
+            "arytenoid",
+            "thyroarytenoid"
+          ]
+        }
+      ]
     },
     {
       "id": "lateral_cricoarytenoid",
@@ -1936,7 +2452,19 @@
       "origin": "Arch of cricoid cartilage",
       "insertion": "Muscular process of arytenoid cartilage",
       "action": "Adducts vocal folds (closes the intermembranous rima glottidis)",
-      "innervation": "Recurrent laryngeal nerve (CN X)"
+      "innervation": "Recurrent laryngeal nerve (CN X)",
+      "relations": [
+        {
+          "movement": "Adduction of vocal folds (closes the glottis)",
+          "synergists": [
+            "arytenoid",
+            "thyroarytenoid"
+          ],
+          "antagonists": [
+            "posterior_cricoarytenoid"
+          ]
+        }
+      ]
     },
     {
       "id": "arytenoid",
@@ -1950,7 +2478,19 @@
       "layer": "deep",
       "kind": "group",
       "parent": null,
-      "bilateral": true
+      "bilateral": true,
+      "relations": [
+        {
+          "movement": "Adduction of vocal folds (closes the glottis)",
+          "synergists": [
+            "lateral_cricoarytenoid",
+            "thyroarytenoid"
+          ],
+          "antagonists": [
+            "posterior_cricoarytenoid"
+          ]
+        }
+      ]
     },
     {
       "id": "transverse_arytenoid",
@@ -2016,7 +2556,28 @@
       "origin": "Posterior surface of thyroid cartilage near the midline",
       "insertion": "Anterolateral surface of arytenoid cartilage",
       "action": "Relaxes vocal ligament (lowers pitch); helps close glottis and narrow the vestibule",
-      "innervation": "Recurrent laryngeal nerve (CN X)"
+      "innervation": "Recurrent laryngeal nerve (CN X)",
+      "relations": [
+        {
+          "movement": "Adduction of vocal folds (closes the glottis)",
+          "synergists": [
+            "lateral_cricoarytenoid",
+            "arytenoid"
+          ],
+          "antagonists": [
+            "posterior_cricoarytenoid"
+          ]
+        },
+        {
+          "movement": "Relaxes and shortens the vocal folds",
+          "synergists": [
+            "vocalis"
+          ],
+          "antagonists": [
+            "cricothyroid"
+          ]
+        }
+      ]
     },
     {
       "id": "thyroarytenoid_thyroepiglottic_part",
@@ -2050,7 +2611,18 @@
       "origin": "Angle between thyroid laminae (with vocal ligament)",
       "insertion": "Vocal process of arytenoid cartilage",
       "action": "Fine-tunes tension of the vocal ligament: relaxes posterior part, tenses anterior part",
-      "innervation": "Recurrent laryngeal nerve (CN X)"
+      "innervation": "Recurrent laryngeal nerve (CN X)",
+      "relations": [
+        {
+          "movement": "Adjusts tension of the vocal folds (relaxes them)",
+          "synergists": [
+            "thyroarytenoid"
+          ],
+          "antagonists": [
+            "cricothyroid"
+          ]
+        }
+      ]
     },
     {
       "id": "ceratocricoid",
@@ -2084,7 +2656,19 @@
       "origin": "Subcutaneous fascia over upper pectoralis major and deltoid",
       "insertion": "Inferior border of mandible, skin of lower face and angle of mouth",
       "action": "Tenses skin of neck; depresses mandible and angle of mouth",
-      "innervation": "Cervical branch of facial nerve (CN VII)"
+      "innervation": "Cervical branch of facial nerve (CN VII)",
+      "relations": [
+        {
+          "movement": "Draws the lower lip and angle of the mouth down",
+          "synergists": [
+            "depressor_anguli_oris",
+            "depressor_labii_inferioris"
+          ],
+          "antagonists": [
+            "zygomaticus_major"
+          ]
+        }
+      ]
     },
     {
       "id": "sternocleidomastoid",
@@ -2103,7 +2687,32 @@
       "origin": "Sternal head: anterior manubrium; clavicular head: superior medial third of clavicle",
       "insertion": "Mastoid process and lateral half of superior nuchal line",
       "action": "Unilaterally: tilts head to the same side and rotates face to the opposite side; bilaterally: flexes neck, extends head at atlanto-occipital joint; accessory muscle of inspiration",
-      "innervation": "Spinal accessory nerve (CN XI) motor; C2–C3 proprioception"
+      "innervation": "Spinal accessory nerve (CN XI) motor; C2–C3 proprioception",
+      "relations": [
+        {
+          "movement": "Flexion of neck (both sides)",
+          "synergists": [
+            "longus_colli",
+            "longus_capitis",
+            "anterior_scalene"
+          ],
+          "antagonists": [
+            "splenius_capitis",
+            "semispinalis_capitis",
+            "trapezius_descending_part"
+          ]
+        },
+        {
+          "movement": "Turns face to the opposite side",
+          "synergists": [
+            "trapezius_descending_part"
+          ],
+          "antagonists": [
+            "splenius_capitis",
+            "obliquus_capitis_inferior"
+          ]
+        }
+      ]
     },
     {
       "id": "sternocleidomastoid_sternal_head",
@@ -2145,7 +2754,36 @@
       "origin": "Anterior belly: digastric fossa of mandible; posterior belly: mastoid notch of temporal bone",
       "insertion": "Intermediate tendon, held to body and greater horn of hyoid by a fibrous sling",
       "action": "Depresses mandible against resistance; elevates and steadies hyoid in swallowing and speech",
-      "innervation": "Anterior belly: nerve to mylohyoid (CN V3); posterior belly: facial nerve (CN VII)"
+      "innervation": "Anterior belly: nerve to mylohyoid (CN V3); posterior belly: facial nerve (CN VII)",
+      "relations": [
+        {
+          "movement": "Opening the mouth",
+          "synergists": [
+            "lateral_pterygoid",
+            "mylohyoid",
+            "geniohyoid"
+          ],
+          "antagonists": [
+            "masseter",
+            "temporalis",
+            "medial_pterygoid"
+          ]
+        },
+        {
+          "movement": "Elevation of hyoid",
+          "synergists": [
+            "stylohyoid",
+            "mylohyoid",
+            "geniohyoid"
+          ],
+          "antagonists": [
+            "sternohyoid",
+            "omohyoid",
+            "sternothyroid",
+            "thyrohyoid"
+          ]
+        }
+      ]
     },
     {
       "id": "digastric_anterior_belly",
@@ -2191,7 +2829,23 @@
       "origin": "Styloid process of temporal bone",
       "insertion": "Body of hyoid (splits around the digastric tendon)",
       "action": "Elevates and retracts hyoid, elongating the floor of the mouth",
-      "innervation": "Facial nerve (CN VII)"
+      "innervation": "Facial nerve (CN VII)",
+      "relations": [
+        {
+          "movement": "Elevation of hyoid",
+          "synergists": [
+            "digastric",
+            "mylohyoid",
+            "geniohyoid"
+          ],
+          "antagonists": [
+            "sternohyoid",
+            "omohyoid",
+            "sternothyroid",
+            "thyrohyoid"
+          ]
+        }
+      ]
     },
     {
       "id": "mylohyoid",
@@ -2207,7 +2861,36 @@
       "origin": "Mylohyoid line of mandible",
       "insertion": "Mylohyoid raphe and body of hyoid",
       "action": "Elevates hyoid, floor of mouth and tongue in swallowing and speaking",
-      "innervation": "Nerve to mylohyoid, from inferior alveolar nerve (CN V3)"
+      "innervation": "Nerve to mylohyoid, from inferior alveolar nerve (CN V3)",
+      "relations": [
+        {
+          "movement": "Elevation of hyoid and floor of mouth",
+          "synergists": [
+            "digastric",
+            "stylohyoid",
+            "geniohyoid"
+          ],
+          "antagonists": [
+            "sternohyoid",
+            "omohyoid",
+            "sternothyroid",
+            "thyrohyoid"
+          ]
+        },
+        {
+          "movement": "Opening the mouth",
+          "synergists": [
+            "lateral_pterygoid",
+            "digastric",
+            "geniohyoid"
+          ],
+          "antagonists": [
+            "masseter",
+            "temporalis",
+            "medial_pterygoid"
+          ]
+        }
+      ]
     },
     {
       "id": "geniohyoid",
@@ -2223,7 +2906,36 @@
       "origin": "Inferior mental spine of mandible",
       "insertion": "Body of hyoid",
       "action": "Pulls hyoid anterosuperiorly; shortens floor of mouth; widens pharynx",
-      "innervation": "C1 fibers carried by the hypoglossal nerve (CN XII)"
+      "innervation": "C1 fibers carried by the hypoglossal nerve (CN XII)",
+      "relations": [
+        {
+          "movement": "Elevation of hyoid",
+          "synergists": [
+            "digastric",
+            "stylohyoid",
+            "mylohyoid"
+          ],
+          "antagonists": [
+            "sternohyoid",
+            "omohyoid",
+            "sternothyroid",
+            "thyrohyoid"
+          ]
+        },
+        {
+          "movement": "Opening the mouth",
+          "synergists": [
+            "lateral_pterygoid",
+            "digastric",
+            "mylohyoid"
+          ],
+          "antagonists": [
+            "masseter",
+            "temporalis",
+            "medial_pterygoid"
+          ]
+        }
+      ]
     },
     {
       "id": "sternohyoid",
@@ -2239,7 +2951,23 @@
       "origin": "Manubrium of sternum and medial end of clavicle",
       "insertion": "Body of hyoid",
       "action": "Depresses hyoid after it has been elevated in swallowing",
-      "innervation": "Ansa cervicalis (C1–C3)"
+      "innervation": "Ansa cervicalis (C1–C3)",
+      "relations": [
+        {
+          "movement": "Depression of hyoid",
+          "synergists": [
+            "omohyoid",
+            "sternothyroid",
+            "thyrohyoid"
+          ],
+          "antagonists": [
+            "digastric",
+            "stylohyoid",
+            "mylohyoid",
+            "geniohyoid"
+          ]
+        }
+      ]
     },
     {
       "id": "omohyoid",
@@ -2255,7 +2983,23 @@
       "origin": "Inferior belly: superior border of scapula near suprascapular notch",
       "insertion": "Inferior border of hyoid (superior belly), via intermediate tendon held to clavicle",
       "action": "Depresses, retracts and steadies hyoid",
-      "innervation": "Ansa cervicalis (C1–C3)"
+      "innervation": "Ansa cervicalis (C1–C3)",
+      "relations": [
+        {
+          "movement": "Depression of hyoid",
+          "synergists": [
+            "sternohyoid",
+            "sternothyroid",
+            "thyrohyoid"
+          ],
+          "antagonists": [
+            "digastric",
+            "stylohyoid",
+            "mylohyoid",
+            "geniohyoid"
+          ]
+        }
+      ]
     },
     {
       "id": "omohyoid_superior_belly",
@@ -2299,7 +3043,23 @@
       "origin": "Posterior surface of manubrium of sternum",
       "insertion": "Oblique line of thyroid cartilage",
       "action": "Depresses hyoid and larynx",
-      "innervation": "Ansa cervicalis (C2–C3)"
+      "innervation": "Ansa cervicalis (C2–C3)",
+      "relations": [
+        {
+          "movement": "Depression of larynx",
+          "synergists": [
+            "sternohyoid",
+            "omohyoid"
+          ],
+          "antagonists": [
+            "thyrohyoid",
+            "digastric",
+            "stylohyoid",
+            "mylohyoid",
+            "geniohyoid"
+          ]
+        }
+      ]
     },
     {
       "id": "thyrohyoid",
@@ -2315,7 +3075,22 @@
       "origin": "Oblique line of thyroid cartilage",
       "insertion": "Inferior border of body and greater horn of hyoid",
       "action": "Depresses hyoid; elevates larynx when hyoid is fixed",
-      "innervation": "C1 fibers carried by the hypoglossal nerve (CN XII)"
+      "innervation": "C1 fibers carried by the hypoglossal nerve (CN XII)",
+      "relations": [
+        {
+          "movement": "Depression of hyoid (or elevation of larynx)",
+          "synergists": [
+            "sternohyoid",
+            "omohyoid"
+          ],
+          "antagonists": [
+            "digastric",
+            "stylohyoid",
+            "mylohyoid",
+            "geniohyoid"
+          ]
+        }
+      ]
     },
     {
       "id": "levator_glandulae_thyroideae",
@@ -2352,7 +3127,31 @@
       "origin": "Anterior tubercles of transverse processes of C3–C6",
       "insertion": "Scalene tubercle of 1st rib",
       "action": "Elevates 1st rib in forced inspiration; laterally flexes and rotates neck",
-      "innervation": "Anterior rami of cervical nerves (C4–C6)"
+      "innervation": "Anterior rami of cervical nerves (C4–C6)",
+      "relations": [
+        {
+          "movement": "Elevation of upper ribs (forced inspiration)",
+          "synergists": [
+            "middle_scalene",
+            "posterior_scalene",
+            "sternocleidomastoid",
+            "external_intercostals"
+          ],
+          "antagonists": [
+            "internal_intercostals",
+            "rectus_abdominis"
+          ]
+        },
+        {
+          "movement": "Lateral flexion of neck",
+          "synergists": [
+            "middle_scalene",
+            "posterior_scalene",
+            "sternocleidomastoid"
+          ],
+          "antagonists": []
+        }
+      ]
     },
     {
       "id": "middle_scalene",
@@ -2368,7 +3167,31 @@
       "origin": "Posterior tubercles of transverse processes of C2–C7",
       "insertion": "Superior surface of 1st rib, behind the groove for subclavian artery",
       "action": "Elevates 1st rib in forced inspiration; laterally flexes neck",
-      "innervation": "Anterior rami of cervical nerves (C3–C8)"
+      "innervation": "Anterior rami of cervical nerves (C3–C8)",
+      "relations": [
+        {
+          "movement": "Elevation of upper ribs (forced inspiration)",
+          "synergists": [
+            "anterior_scalene",
+            "posterior_scalene",
+            "sternocleidomastoid",
+            "external_intercostals"
+          ],
+          "antagonists": [
+            "internal_intercostals",
+            "rectus_abdominis"
+          ]
+        },
+        {
+          "movement": "Lateral flexion of neck",
+          "synergists": [
+            "anterior_scalene",
+            "posterior_scalene",
+            "sternocleidomastoid"
+          ],
+          "antagonists": []
+        }
+      ]
     },
     {
       "id": "posterior_scalene",
@@ -2384,7 +3207,31 @@
       "origin": "Posterior tubercles of transverse processes of C4–C6",
       "insertion": "External border of 2nd rib",
       "action": "Elevates 2nd rib in forced inspiration; laterally flexes neck",
-      "innervation": "Anterior rami of cervical nerves (C6–C8)"
+      "innervation": "Anterior rami of cervical nerves (C6–C8)",
+      "relations": [
+        {
+          "movement": "Elevation of upper ribs (forced inspiration)",
+          "synergists": [
+            "anterior_scalene",
+            "middle_scalene",
+            "sternocleidomastoid",
+            "external_intercostals"
+          ],
+          "antagonists": [
+            "internal_intercostals",
+            "rectus_abdominis"
+          ]
+        },
+        {
+          "movement": "Lateral flexion of neck",
+          "synergists": [
+            "anterior_scalene",
+            "middle_scalene",
+            "sternocleidomastoid"
+          ],
+          "antagonists": []
+        }
+      ]
     },
     {
       "id": "scalenus_minimus",
@@ -2421,7 +3268,21 @@
       "origin": "Bodies of C5–T3 and transverse processes of C3–C5",
       "insertion": "Anterior tubercle of atlas, bodies of C2–C4 and transverse processes of C5–C6",
       "action": "Flexes neck; rotates it slightly to the opposite side; supports cervical lordosis",
-      "innervation": "Anterior rami of C2–C6"
+      "innervation": "Anterior rami of C2–C6",
+      "relations": [
+        {
+          "movement": "Flexion of neck",
+          "synergists": [
+            "longus_capitis",
+            "sternocleidomastoid"
+          ],
+          "antagonists": [
+            "splenius_cervicis",
+            "semispinalis",
+            "erector_spinae"
+          ]
+        }
+      ]
     },
     {
       "id": "longus_capitis",
@@ -2437,7 +3298,23 @@
       "origin": "Anterior tubercles of transverse processes of C3–C6",
       "insertion": "Basilar part of occipital bone",
       "action": "Flexes head at atlanto-occipital joint",
-      "innervation": "Anterior rami of C1–C3"
+      "innervation": "Anterior rami of C1–C3",
+      "relations": [
+        {
+          "movement": "Flexion of head",
+          "synergists": [
+            "rectus_capitis_anterior",
+            "longus_colli"
+          ],
+          "antagonists": [
+            "splenius_capitis",
+            "semispinalis_capitis",
+            "trapezius_descending_part",
+            "rectus_capitis_posterior_major",
+            "rectus_capitis_posterior_minor"
+          ]
+        }
+      ]
     },
     {
       "id": "rectus_capitis_anterior",
@@ -2453,7 +3330,22 @@
       "origin": "Lateral mass of atlas (C1)",
       "insertion": "Basilar part of occipital bone, in front of occipital condyle",
       "action": "Flexes head at atlanto-occipital joint",
-      "innervation": "Anterior rami of C1–C2"
+      "innervation": "Anterior rami of C1–C2",
+      "relations": [
+        {
+          "movement": "Flexion of head",
+          "synergists": [
+            "longus_capitis"
+          ],
+          "antagonists": [
+            "splenius_capitis",
+            "semispinalis_capitis",
+            "trapezius_descending_part",
+            "rectus_capitis_posterior_major",
+            "rectus_capitis_posterior_minor"
+          ]
+        }
+      ]
     },
     {
       "id": "rectus_capitis_lateralis",
@@ -2469,7 +3361,16 @@
       "origin": "Transverse process of atlas (C1)",
       "insertion": "Jugular process of occipital bone",
       "action": "Flexes head laterally; stabilizes head",
-      "innervation": "Anterior rami of C1–C2"
+      "innervation": "Anterior rami of C1–C2",
+      "relations": [
+        {
+          "movement": "Lateral flexion of head",
+          "synergists": [
+            "obliquus_capitis_superior"
+          ],
+          "antagonists": []
+        }
+      ]
     },
     {
       "id": "trapezius",
@@ -2493,7 +3394,44 @@
       "origin": "Superior nuchal line, external occipital protuberance, nuchal ligament, spinous processes of C7–T12",
       "insertion": "Lateral third of clavicle, acromion and spine of scapula",
       "action": "Elevates scapula (descending part); retracts it (transverse part); depresses it (ascending part); descending and ascending parts together rotate the glenoid upward",
-      "innervation": "Spinal accessory nerve (CN XI) motor; C3–C4 proprioception"
+      "innervation": "Spinal accessory nerve (CN XI) motor; C3–C4 proprioception",
+      "relations": [
+        {
+          "movement": "Upward rotation of scapula",
+          "synergists": [
+            "serratus_anterior"
+          ],
+          "antagonists": [
+            "levator_scapulae",
+            "rhomboid_major",
+            "rhomboid_minor",
+            "pectoralis_minor"
+          ]
+        },
+        {
+          "movement": "Elevation of scapula",
+          "synergists": [
+            "levator_scapulae",
+            "rhomboid_major",
+            "rhomboid_minor"
+          ],
+          "antagonists": [
+            "pectoralis_minor",
+            "subclavius"
+          ]
+        },
+        {
+          "movement": "Retraction of scapula",
+          "synergists": [
+            "rhomboid_major",
+            "rhomboid_minor"
+          ],
+          "antagonists": [
+            "serratus_anterior",
+            "pectoralis_minor"
+          ]
+        }
+      ]
     },
     {
       "id": "trapezius_descending_part",
@@ -2511,7 +3449,34 @@
       "bilateral": true,
       "origin": "Superior nuchal line, external occipital protuberance and nuchal ligament",
       "insertion": "Lateral third of clavicle",
-      "action": "Elevates scapula; with ascending part, rotates glenoid upward"
+      "action": "Elevates scapula; with ascending part, rotates glenoid upward",
+      "relations": [
+        {
+          "movement": "Elevation of scapula",
+          "synergists": [
+            "levator_scapulae",
+            "rhomboid_major",
+            "rhomboid_minor"
+          ],
+          "antagonists": [
+            "trapezius_ascending_part",
+            "pectoralis_minor"
+          ]
+        },
+        {
+          "movement": "Upward rotation of scapula",
+          "synergists": [
+            "trapezius_ascending_part",
+            "serratus_anterior"
+          ],
+          "antagonists": [
+            "levator_scapulae",
+            "rhomboid_major",
+            "rhomboid_minor",
+            "pectoralis_minor"
+          ]
+        }
+      ]
     },
     {
       "id": "trapezius_transverse_part",
@@ -2529,7 +3494,20 @@
       "bilateral": true,
       "origin": "Spinous processes of C7–T3 (approx.)",
       "insertion": "Acromion and spine of scapula",
-      "action": "Retracts scapula"
+      "action": "Retracts scapula",
+      "relations": [
+        {
+          "movement": "Retraction of scapula",
+          "synergists": [
+            "rhomboid_major",
+            "rhomboid_minor"
+          ],
+          "antagonists": [
+            "serratus_anterior",
+            "pectoralis_minor"
+          ]
+        }
+      ]
     },
     {
       "id": "trapezius_ascending_part",
@@ -2547,7 +3525,33 @@
       "bilateral": true,
       "origin": "Spinous processes of T4–T12 (approx.)",
       "insertion": "Medial end of spine of scapula",
-      "action": "Depresses scapula; with descending part, rotates glenoid upward"
+      "action": "Depresses scapula; with descending part, rotates glenoid upward",
+      "relations": [
+        {
+          "movement": "Depression of scapula",
+          "synergists": [
+            "pectoralis_minor",
+            "subclavius"
+          ],
+          "antagonists": [
+            "trapezius_descending_part",
+            "levator_scapulae"
+          ]
+        },
+        {
+          "movement": "Upward rotation of scapula",
+          "synergists": [
+            "trapezius_descending_part",
+            "serratus_anterior"
+          ],
+          "antagonists": [
+            "levator_scapulae",
+            "rhomboid_major",
+            "rhomboid_minor",
+            "pectoralis_minor"
+          ]
+        }
+      ]
     },
     {
       "id": "latissimus_dorsi",
@@ -2571,7 +3575,46 @@
       "origin": "Spinous processes of T7–T12, thoracolumbar fascia, iliac crest, inferior 3–4 ribs",
       "insertion": "Floor of intertubercular sulcus of humerus",
       "action": "Extends, adducts and medially rotates arm; raises body toward arms in climbing",
-      "innervation": "Thoracodorsal nerve (C6–C8)"
+      "innervation": "Thoracodorsal nerve (C6–C8)",
+      "relations": [
+        {
+          "movement": "Extension of arm",
+          "synergists": [
+            "teres_major",
+            "deltoid_spinal_part",
+            "triceps_brachii_long_head"
+          ],
+          "antagonists": [
+            "deltoid_clavicular_part",
+            "pectoralis_major_clavicular_head",
+            "coracobrachialis",
+            "biceps_brachii"
+          ]
+        },
+        {
+          "movement": "Adduction of arm",
+          "synergists": [
+            "pectoralis_major",
+            "teres_major"
+          ],
+          "antagonists": [
+            "deltoid",
+            "supraspinatus"
+          ]
+        },
+        {
+          "movement": "Medial rotation of arm",
+          "synergists": [
+            "subscapularis",
+            "teres_major",
+            "pectoralis_major"
+          ],
+          "antagonists": [
+            "infraspinatus",
+            "teres_minor"
+          ]
+        }
+      ]
     },
     {
       "id": "levator_scapulae",
@@ -2593,7 +3636,33 @@
       "origin": "Posterior tubercles of transverse processes of C1–C4",
       "insertion": "Medial border of scapula from superior angle to root of spine",
       "action": "Elevates scapula and tilts glenoid downward (rotates scapula)",
-      "innervation": "Dorsal scapular nerve (C5) and cervical nerves (C3–C4)"
+      "innervation": "Dorsal scapular nerve (C5) and cervical nerves (C3–C4)",
+      "relations": [
+        {
+          "movement": "Elevation of scapula",
+          "synergists": [
+            "trapezius_descending_part",
+            "rhomboid_major",
+            "rhomboid_minor"
+          ],
+          "antagonists": [
+            "trapezius_ascending_part",
+            "pectoralis_minor"
+          ]
+        },
+        {
+          "movement": "Downward rotation of scapula",
+          "synergists": [
+            "rhomboid_major",
+            "rhomboid_minor",
+            "pectoralis_minor"
+          ],
+          "antagonists": [
+            "trapezius",
+            "serratus_anterior"
+          ]
+        }
+      ]
     },
     {
       "id": "rhomboid_major",
@@ -2615,7 +3684,32 @@
       "origin": "Spinous processes of T2–T5",
       "insertion": "Medial border of scapula below the root of the spine",
       "action": "Retracts scapula and rotates glenoid downward; fixes scapula to thoracic wall",
-      "innervation": "Dorsal scapular nerve (C4–C5)"
+      "innervation": "Dorsal scapular nerve (C4–C5)",
+      "relations": [
+        {
+          "movement": "Retraction of scapula",
+          "synergists": [
+            "rhomboid_minor",
+            "trapezius_transverse_part"
+          ],
+          "antagonists": [
+            "serratus_anterior",
+            "pectoralis_minor"
+          ]
+        },
+        {
+          "movement": "Downward rotation of scapula",
+          "synergists": [
+            "rhomboid_minor",
+            "levator_scapulae",
+            "pectoralis_minor"
+          ],
+          "antagonists": [
+            "trapezius",
+            "serratus_anterior"
+          ]
+        }
+      ]
     },
     {
       "id": "rhomboid_minor",
@@ -2637,7 +3731,32 @@
       "origin": "Nuchal ligament and spinous processes of C7–T1",
       "insertion": "Medial border of scapula at the root of the spine",
       "action": "Retracts scapula and rotates glenoid downward; fixes scapula to thoracic wall",
-      "innervation": "Dorsal scapular nerve (C4–C5)"
+      "innervation": "Dorsal scapular nerve (C4–C5)",
+      "relations": [
+        {
+          "movement": "Retraction of scapula",
+          "synergists": [
+            "rhomboid_major",
+            "trapezius_transverse_part"
+          ],
+          "antagonists": [
+            "serratus_anterior",
+            "pectoralis_minor"
+          ]
+        },
+        {
+          "movement": "Downward rotation of scapula",
+          "synergists": [
+            "rhomboid_major",
+            "levator_scapulae",
+            "pectoralis_minor"
+          ],
+          "antagonists": [
+            "trapezius",
+            "serratus_anterior"
+          ]
+        }
+      ]
     },
     {
       "id": "serratus_posterior_superior",
@@ -2653,7 +3772,18 @@
       "origin": "Nuchal ligament and spinous processes of C7–T3",
       "insertion": "Superior borders of ribs 2–4",
       "action": "Traditionally said to elevate ribs; probably mainly proprioceptive",
-      "innervation": "Intercostal nerves 2–5 (T2–T5)"
+      "innervation": "Intercostal nerves 2–5 (T2–T5)",
+      "relations": [
+        {
+          "movement": "Elevation of ribs (traditional view)",
+          "synergists": [
+            "external_intercostals"
+          ],
+          "antagonists": [
+            "serratus_posterior_inferior"
+          ]
+        }
+      ]
     },
     {
       "id": "serratus_posterior_inferior",
@@ -2669,7 +3799,18 @@
       "origin": "Spinous processes of T11–L2",
       "insertion": "Inferior borders of ribs 8–12",
       "action": "Traditionally said to depress ribs; probably mainly proprioceptive",
-      "innervation": "Anterior rami of T9–T12"
+      "innervation": "Anterior rami of T9–T12",
+      "relations": [
+        {
+          "movement": "Depression of ribs (traditional view)",
+          "synergists": [
+            "internal_intercostals"
+          ],
+          "antagonists": [
+            "serratus_posterior_superior"
+          ]
+        }
+      ]
     },
     {
       "id": "spinotransversales",
@@ -2683,7 +3824,34 @@
       "layer": "deep",
       "kind": "group",
       "parent": null,
-      "bilateral": true
+      "bilateral": true,
+      "relations": [
+        {
+          "movement": "Extension of head and neck",
+          "synergists": [
+            "semispinalis_capitis",
+            "longissimus_capitis",
+            "trapezius_descending_part"
+          ],
+          "antagonists": [
+            "longus_capitis",
+            "rectus_capitis_anterior",
+            "longus_colli",
+            "sternocleidomastoid"
+          ]
+        },
+        {
+          "movement": "Turns head to the same side",
+          "synergists": [
+            "obliquus_capitis_inferior",
+            "rectus_capitis_posterior_major",
+            "longissimus_capitis"
+          ],
+          "antagonists": [
+            "sternocleidomastoid"
+          ]
+        }
+      ]
     },
     {
       "id": "splenius_capitis",
@@ -2729,7 +3897,21 @@
       "layer": "deep",
       "kind": "group",
       "parent": null,
-      "bilateral": true
+      "bilateral": true,
+      "relations": [
+        {
+          "movement": "Extension of vertebral column",
+          "synergists": [
+            "transversospinales"
+          ],
+          "antagonists": [
+            "rectus_abdominis",
+            "external_oblique",
+            "internal_oblique",
+            "iliopsoas"
+          ]
+        }
+      ]
     },
     {
       "id": "iliocostalis",
@@ -2852,7 +4034,32 @@
       "origin": "Transverse processes of T1–T5 and articular processes of C4–C7",
       "insertion": "Posterior margin of mastoid process",
       "action": "Extends head; turns face to the same side",
-      "innervation": "Posterior rami of middle and lower cervical nerves"
+      "innervation": "Posterior rami of middle and lower cervical nerves",
+      "relations": [
+        {
+          "movement": "Extension of head",
+          "synergists": [
+            "splenius_capitis",
+            "semispinalis_capitis"
+          ],
+          "antagonists": [
+            "longus_capitis",
+            "rectus_capitis_anterior",
+            "longus_colli",
+            "sternocleidomastoid"
+          ]
+        },
+        {
+          "movement": "Turns head to the same side",
+          "synergists": [
+            "splenius_capitis",
+            "obliquus_capitis_inferior"
+          ],
+          "antagonists": [
+            "sternocleidomastoid"
+          ]
+        }
+      ]
     },
     {
       "id": "spinalis",
@@ -2928,7 +4135,21 @@
       "layer": "deep",
       "kind": "group",
       "parent": null,
-      "bilateral": true
+      "bilateral": true,
+      "relations": [
+        {
+          "movement": "Extension of vertebral column",
+          "synergists": [
+            "erector_spinae"
+          ],
+          "antagonists": [
+            "rectus_abdominis",
+            "external_oblique",
+            "internal_oblique",
+            "iliopsoas"
+          ]
+        }
+      ]
     },
     {
       "id": "semispinalis",
@@ -2990,7 +4211,24 @@
       "origin": "Transverse processes of C7–T6 and articular processes of C4–C6",
       "insertion": "Occipital bone between superior and inferior nuchal lines",
       "action": "Extends head; turns it to the opposite side",
-      "innervation": "Posterior rami of cervical nerves (greater occipital nerve, C2)"
+      "innervation": "Posterior rami of cervical nerves (greater occipital nerve, C2)",
+      "relations": [
+        {
+          "movement": "Extension of head",
+          "synergists": [
+            "splenius_capitis",
+            "trapezius_descending_part",
+            "rectus_capitis_posterior_major",
+            "rectus_capitis_posterior_minor"
+          ],
+          "antagonists": [
+            "longus_capitis",
+            "rectus_capitis_anterior",
+            "longus_colli",
+            "sternocleidomastoid"
+          ]
+        }
+      ]
     },
     {
       "id": "multifidus",
@@ -3221,7 +4459,18 @@
       "origin": "Tips of transverse processes of C7–T11",
       "insertion": "Rib below, between tubercle and angle (longi skip a rib)",
       "action": "Elevate ribs; assist lateral flexion of vertebral column",
-      "innervation": "Posterior rami of C8–T11"
+      "innervation": "Posterior rami of C8–T11",
+      "relations": [
+        {
+          "movement": "Elevation of ribs",
+          "synergists": [
+            "external_intercostals"
+          ],
+          "antagonists": [
+            "internal_intercostals"
+          ]
+        }
+      ]
     },
     {
       "id": "levatores_costarum_breves",
@@ -3263,7 +4512,34 @@
       "origin": "Spinous process of axis (C2)",
       "insertion": "Lateral part of inferior nuchal line of occipital bone",
       "action": "Extends head; rotates face to the same side",
-      "innervation": "Suboccipital nerve (posterior ramus of C1)"
+      "innervation": "Suboccipital nerve (posterior ramus of C1)",
+      "relations": [
+        {
+          "movement": "Extension of head",
+          "synergists": [
+            "splenius_capitis",
+            "semispinalis_capitis",
+            "trapezius_descending_part",
+            "rectus_capitis_posterior_minor"
+          ],
+          "antagonists": [
+            "longus_capitis",
+            "rectus_capitis_anterior",
+            "longus_colli",
+            "sternocleidomastoid"
+          ]
+        },
+        {
+          "movement": "Turns head to the same side",
+          "synergists": [
+            "obliquus_capitis_inferior",
+            "splenius_capitis"
+          ],
+          "antagonists": [
+            "sternocleidomastoid"
+          ]
+        }
+      ]
     },
     {
       "id": "rectus_capitis_posterior_minor",
@@ -3279,7 +4555,23 @@
       "origin": "Posterior tubercle of posterior arch of atlas (C1)",
       "insertion": "Medial part of inferior nuchal line of occipital bone",
       "action": "Extends head",
-      "innervation": "Suboccipital nerve (posterior ramus of C1)"
+      "innervation": "Suboccipital nerve (posterior ramus of C1)",
+      "relations": [
+        {
+          "movement": "Extension of head",
+          "synergists": [
+            "rectus_capitis_posterior_major",
+            "obliquus_capitis_superior",
+            "semispinalis_capitis"
+          ],
+          "antagonists": [
+            "longus_capitis",
+            "rectus_capitis_anterior",
+            "longus_colli",
+            "sternocleidomastoid"
+          ]
+        }
+      ]
     },
     {
       "id": "obliquus_capitis_superior",
@@ -3295,7 +4587,22 @@
       "origin": "Transverse process of atlas (C1)",
       "insertion": "Occipital bone between superior and inferior nuchal lines",
       "action": "Extends head and bends it laterally",
-      "innervation": "Suboccipital nerve (posterior ramus of C1)"
+      "innervation": "Suboccipital nerve (posterior ramus of C1)",
+      "relations": [
+        {
+          "movement": "Extension of head",
+          "synergists": [
+            "rectus_capitis_posterior_major",
+            "rectus_capitis_posterior_minor"
+          ],
+          "antagonists": [
+            "longus_capitis",
+            "rectus_capitis_anterior",
+            "longus_colli",
+            "sternocleidomastoid"
+          ]
+        }
+      ]
     },
     {
       "id": "obliquus_capitis_inferior",
@@ -3311,7 +4618,19 @@
       "origin": "Spinous process of axis (C2)",
       "insertion": "Transverse process of atlas (C1)",
       "action": "Rotates atlas, turning face to the same side",
-      "innervation": "Suboccipital nerve (posterior ramus of C1)"
+      "innervation": "Suboccipital nerve (posterior ramus of C1)",
+      "relations": [
+        {
+          "movement": "Turns head to the same side (at C1–C2)",
+          "synergists": [
+            "rectus_capitis_posterior_major",
+            "splenius_capitis"
+          ],
+          "antagonists": [
+            "sternocleidomastoid"
+          ]
+        }
+      ]
     },
     {
       "id": "pectoralis_major",
@@ -3335,7 +4654,46 @@
       "origin": "Clavicular head: medial half of clavicle; sternocostal head: sternum, upper 6 costal cartilages; abdominal part: aponeurosis of external oblique",
       "insertion": "Lateral lip of intertubercular sulcus of humerus",
       "action": "Adducts and medially rotates arm; clavicular head flexes arm, sternocostal head extends it from flexion",
-      "innervation": "Lateral and medial pectoral nerves (C5–T1; clavicular head C5–C6, sternocostal head C7–T1)"
+      "innervation": "Lateral and medial pectoral nerves (C5–T1; clavicular head C5–C6, sternocostal head C7–T1)",
+      "relations": [
+        {
+          "movement": "Adduction of arm",
+          "synergists": [
+            "latissimus_dorsi",
+            "teres_major"
+          ],
+          "antagonists": [
+            "deltoid",
+            "supraspinatus"
+          ]
+        },
+        {
+          "movement": "Medial rotation of arm",
+          "synergists": [
+            "subscapularis",
+            "teres_major",
+            "latissimus_dorsi"
+          ],
+          "antagonists": [
+            "infraspinatus",
+            "teres_minor"
+          ]
+        },
+        {
+          "movement": "Flexion of arm (clavicular head)",
+          "synergists": [
+            "deltoid_clavicular_part",
+            "coracobrachialis",
+            "biceps_brachii"
+          ],
+          "antagonists": [
+            "latissimus_dorsi",
+            "teres_major",
+            "deltoid_spinal_part",
+            "triceps_brachii_long_head"
+          ]
+        }
+      ]
     },
     {
       "id": "pectoralis_major_clavicular_head",
@@ -3406,7 +4764,33 @@
       "origin": "Ribs 3–5 near their costal cartilages",
       "insertion": "Medial border and upper surface of coracoid process",
       "action": "Stabilizes scapula by drawing it anteriorly and inferiorly against thoracic wall; can elevate ribs in forced inspiration",
-      "innervation": "Medial pectoral nerve (C8–T1)"
+      "innervation": "Medial pectoral nerve (C8–T1)",
+      "relations": [
+        {
+          "movement": "Protraction and depression of scapula",
+          "synergists": [
+            "serratus_anterior",
+            "subclavius"
+          ],
+          "antagonists": [
+            "rhomboid_major",
+            "rhomboid_minor",
+            "trapezius"
+          ]
+        },
+        {
+          "movement": "Downward rotation of scapula",
+          "synergists": [
+            "rhomboid_major",
+            "rhomboid_minor",
+            "levator_scapulae"
+          ],
+          "antagonists": [
+            "trapezius",
+            "serratus_anterior"
+          ]
+        }
+      ]
     },
     {
       "id": "subclavius",
@@ -3428,7 +4812,19 @@
       "origin": "Junction of 1st rib and its costal cartilage",
       "insertion": "Inferior surface of middle third of clavicle",
       "action": "Anchors and depresses clavicle",
-      "innervation": "Nerve to subclavius (C5–C6)"
+      "innervation": "Nerve to subclavius (C5–C6)",
+      "relations": [
+        {
+          "movement": "Depression of clavicle",
+          "synergists": [
+            "pectoralis_minor"
+          ],
+          "antagonists": [
+            "trapezius_descending_part",
+            "levator_scapulae"
+          ]
+        }
+      ]
     },
     {
       "id": "serratus_anterior",
@@ -3452,7 +4848,32 @@
       "origin": "External surfaces of lateral parts of ribs 1–8",
       "insertion": "Anterior surface of medial border of scapula",
       "action": "Protracts scapula and holds it against thoracic wall; rotates glenoid upward (overhead reach)",
-      "innervation": "Long thoracic nerve (C5–C7)"
+      "innervation": "Long thoracic nerve (C5–C7)",
+      "relations": [
+        {
+          "movement": "Protraction of scapula",
+          "synergists": [
+            "pectoralis_minor"
+          ],
+          "antagonists": [
+            "rhomboid_major",
+            "rhomboid_minor",
+            "trapezius_transverse_part"
+          ]
+        },
+        {
+          "movement": "Upward rotation of scapula",
+          "synergists": [
+            "trapezius"
+          ],
+          "antagonists": [
+            "levator_scapulae",
+            "rhomboid_major",
+            "rhomboid_minor",
+            "pectoralis_minor"
+          ]
+        }
+      ]
     },
     {
       "id": "sternalis",
@@ -3487,7 +4908,25 @@
       "origin": "Inferior border of the rib above",
       "insertion": "Superior border of the rib below (fibers run down and forward)",
       "action": "Elevate ribs in forced inspiration; support intercostal spaces",
-      "innervation": "Intercostal nerves (T1–T11)"
+      "innervation": "Intercostal nerves (T1–T11)",
+      "relations": [
+        {
+          "movement": "Elevation of ribs (inspiration)",
+          "synergists": [
+            "diaphragm",
+            "levatores_costarum",
+            "anterior_scalene",
+            "middle_scalene",
+            "posterior_scalene"
+          ],
+          "antagonists": [
+            "internal_intercostals",
+            "innermost_intercostals",
+            "subcostales",
+            "transversus_thoracis"
+          ]
+        }
+      ]
     },
     {
       "id": "internal_intercostals",
@@ -3505,7 +4944,23 @@
       "origin": "Inferior border of the rib above (costal groove region)",
       "insertion": "Superior border of the rib below (fibers run down and back)",
       "action": "Interosseous part depresses ribs in forced expiration; interchondral part elevates ribs; support intercostal spaces",
-      "innervation": "Intercostal nerves (T1–T11)"
+      "innervation": "Intercostal nerves (T1–T11)",
+      "relations": [
+        {
+          "movement": "Depression of ribs (forced expiration)",
+          "synergists": [
+            "innermost_intercostals",
+            "subcostales",
+            "transversus_thoracis",
+            "rectus_abdominis",
+            "internal_oblique"
+          ],
+          "antagonists": [
+            "external_intercostals",
+            "diaphragm"
+          ]
+        }
+      ]
     },
     {
       "id": "innermost_intercostals",
@@ -3523,7 +4978,23 @@
       "origin": "Internal surface of the rib above",
       "insertion": "Internal surface of the rib below",
       "action": "Act with internal intercostals; support intercostal spaces",
-      "innervation": "Intercostal nerves (T1–T11)"
+      "innervation": "Intercostal nerves (T1–T11)",
+      "relations": [
+        {
+          "movement": "Depression of ribs (forced expiration)",
+          "synergists": [
+            "internal_intercostals",
+            "subcostales",
+            "transversus_thoracis",
+            "rectus_abdominis",
+            "internal_oblique"
+          ],
+          "antagonists": [
+            "external_intercostals",
+            "diaphragm"
+          ]
+        }
+      ]
     },
     {
       "id": "subcostales",
@@ -3542,7 +5013,23 @@
       "origin": "Internal surface of lower ribs near their angles",
       "insertion": "Superior borders of the 2nd or 3rd rib below",
       "action": "Probably depress ribs",
-      "innervation": "Intercostal nerves"
+      "innervation": "Intercostal nerves",
+      "relations": [
+        {
+          "movement": "Depression of ribs (forced expiration)",
+          "synergists": [
+            "internal_intercostals",
+            "innermost_intercostals",
+            "transversus_thoracis",
+            "rectus_abdominis",
+            "internal_oblique"
+          ],
+          "antagonists": [
+            "external_intercostals",
+            "diaphragm"
+          ]
+        }
+      ]
     },
     {
       "id": "transversus_thoracis",
@@ -3562,7 +5049,23 @@
       "origin": "Posterior surface of lower sternum and xiphoid",
       "insertion": "Internal surfaces of costal cartilages 2–6",
       "action": "Weakly depresses ribs and costal cartilages",
-      "innervation": "Intercostal nerves (T2–T6)"
+      "innervation": "Intercostal nerves (T2–T6)",
+      "relations": [
+        {
+          "movement": "Depression of ribs (forced expiration)",
+          "synergists": [
+            "internal_intercostals",
+            "innermost_intercostals",
+            "subcostales",
+            "rectus_abdominis",
+            "internal_oblique"
+          ],
+          "antagonists": [
+            "external_intercostals",
+            "diaphragm"
+          ]
+        }
+      ]
     },
     {
       "id": "diaphragm",
@@ -3578,7 +5081,27 @@
       "origin": "Xiphoid process (sternal part); inner surfaces of lower 6 costal cartilages and ribs (costal part); L1–L3 vertebral bodies via crura and arcuate ligaments (lumbar part)",
       "insertion": "Central tendon",
       "action": "Main muscle of inspiration: descends to enlarge thoracic cavity; aids raised intra-abdominal pressure (defecation, parturition)",
-      "innervation": "Phrenic nerve (C3–C5) motor"
+      "innervation": "Phrenic nerve (C3–C5) motor",
+      "relations": [
+        {
+          "movement": "Inspiration",
+          "synergists": [
+            "external_intercostals",
+            "anterior_scalene",
+            "middle_scalene",
+            "posterior_scalene",
+            "sternocleidomastoid"
+          ],
+          "antagonists": [
+            "internal_intercostals",
+            "innermost_intercostals",
+            "rectus_abdominis",
+            "external_oblique",
+            "internal_oblique",
+            "transversus_abdominis"
+          ]
+        }
+      ]
     },
     {
       "id": "diaphragm_sternal_part",
@@ -3663,7 +5186,32 @@
       "origin": "Pubic symphysis and pubic crest",
       "insertion": "Xiphoid process and costal cartilages 5–7",
       "action": "Flexes trunk (lumbar spine); compresses abdominal viscera; stabilizes pelvis",
-      "innervation": "Thoraco-abdominal nerves (anterior rami of T7–T11) and subcostal nerve (T12)"
+      "innervation": "Thoraco-abdominal nerves (anterior rami of T7–T11) and subcostal nerve (T12)",
+      "relations": [
+        {
+          "movement": "Flexion of trunk",
+          "synergists": [
+            "external_oblique",
+            "internal_oblique",
+            "psoas_major"
+          ],
+          "antagonists": [
+            "erector_spinae",
+            "transversospinales"
+          ]
+        },
+        {
+          "movement": "Compression of abdomen (forced expiration)",
+          "synergists": [
+            "external_oblique",
+            "internal_oblique",
+            "transversus_abdominis"
+          ],
+          "antagonists": [
+            "diaphragm"
+          ]
+        }
+      ]
     },
     {
       "id": "pyramidalis",
@@ -3699,7 +5247,38 @@
       "origin": "External surfaces of ribs 5–12",
       "insertion": "Linea alba, pubic tubercle and anterior half of iliac crest",
       "action": "Compresses and supports abdominal viscera; flexes trunk and rotates it to the opposite side",
-      "innervation": "Thoraco-abdominal nerves (T7–T11) and subcostal nerve (T12)"
+      "innervation": "Thoraco-abdominal nerves (T7–T11) and subcostal nerve (T12)",
+      "relations": [
+        {
+          "movement": "Flexion of trunk",
+          "synergists": [
+            "rectus_abdominis",
+            "internal_oblique"
+          ],
+          "antagonists": [
+            "erector_spinae",
+            "transversospinales"
+          ]
+        },
+        {
+          "movement": "Turns trunk to the opposite side (with the opposite internal oblique)",
+          "synergists": [
+            "internal_oblique"
+          ],
+          "antagonists": []
+        },
+        {
+          "movement": "Compression of abdomen",
+          "synergists": [
+            "internal_oblique",
+            "transversus_abdominis",
+            "rectus_abdominis"
+          ],
+          "antagonists": [
+            "diaphragm"
+          ]
+        }
+      ]
     },
     {
       "id": "internal_oblique",
@@ -3718,7 +5297,38 @@
       "origin": "Thoracolumbar fascia, anterior two-thirds of iliac crest, lateral half of inguinal ligament",
       "insertion": "Inferior borders of ribs 10–12, linea alba, and pubis via conjoint tendon",
       "action": "Compresses and supports abdominal viscera; flexes trunk and rotates it to the same side",
-      "innervation": "Thoraco-abdominal nerves (T7–T11), subcostal nerve (T12), and iliohypogastric and ilioinguinal nerves (L1)"
+      "innervation": "Thoraco-abdominal nerves (T7–T11), subcostal nerve (T12), and iliohypogastric and ilioinguinal nerves (L1)",
+      "relations": [
+        {
+          "movement": "Flexion of trunk",
+          "synergists": [
+            "rectus_abdominis",
+            "external_oblique"
+          ],
+          "antagonists": [
+            "erector_spinae",
+            "transversospinales"
+          ]
+        },
+        {
+          "movement": "Turns trunk to the same side (with the opposite external oblique)",
+          "synergists": [
+            "external_oblique"
+          ],
+          "antagonists": []
+        },
+        {
+          "movement": "Compression of abdomen",
+          "synergists": [
+            "external_oblique",
+            "transversus_abdominis",
+            "rectus_abdominis"
+          ],
+          "antagonists": [
+            "diaphragm"
+          ]
+        }
+      ]
     },
     {
       "id": "transversus_abdominis",
@@ -3738,7 +5348,20 @@
       "origin": "Internal surfaces of costal cartilages 7–12, thoracolumbar fascia, iliac crest, lateral third of inguinal ligament",
       "insertion": "Linea alba, pubic crest and pecten pubis via conjoint tendon",
       "action": "Compresses and supports abdominal viscera",
-      "innervation": "Thoraco-abdominal nerves (T7–T11), subcostal nerve (T12), and iliohypogastric and ilioinguinal nerves (L1)"
+      "innervation": "Thoraco-abdominal nerves (T7–T11), subcostal nerve (T12), and iliohypogastric and ilioinguinal nerves (L1)",
+      "relations": [
+        {
+          "movement": "Compression of abdomen",
+          "synergists": [
+            "external_oblique",
+            "internal_oblique",
+            "rectus_abdominis"
+          ],
+          "antagonists": [
+            "diaphragm"
+          ]
+        }
+      ]
     },
     {
       "id": "cremaster",
@@ -3780,7 +5403,18 @@
       "origin": "Medial half of inferior border of 12th rib and tips of lumbar transverse processes",
       "insertion": "Iliolumbar ligament and internal lip of iliac crest",
       "action": "Extends and laterally flexes vertebral column; fixes 12th rib during inspiration",
-      "innervation": "Anterior rami of T12 and L1–L4"
+      "innervation": "Anterior rami of T12 and L1–L4",
+      "relations": [
+        {
+          "movement": "Lateral flexion of trunk",
+          "synergists": [
+            "external_oblique",
+            "internal_oblique",
+            "erector_spinae"
+          ],
+          "antagonists": []
+        }
+      ]
     },
     {
       "id": "levator_ani",
@@ -4120,7 +5754,20 @@
       "origin": "Lateral third of clavicle, acromion and spine of scapula",
       "insertion": "Deltoid tuberosity of humerus",
       "action": "Abducts arm 15–90° (acromial part); flexes and medially rotates (clavicular part); extends and laterally rotates (spinal part)",
-      "innervation": "Axillary nerve (C5–C6)"
+      "innervation": "Axillary nerve (C5–C6)",
+      "relations": [
+        {
+          "movement": "Abduction of arm",
+          "synergists": [
+            "supraspinatus"
+          ],
+          "antagonists": [
+            "pectoralis_major",
+            "latissimus_dorsi",
+            "teres_major"
+          ]
+        }
+      ]
     },
     {
       "id": "deltoid_clavicular_part",
@@ -4136,7 +5783,36 @@
       "parent": "deltoid",
       "bilateral": true,
       "origin": "Lateral third of clavicle",
-      "action": "Flexes and medially rotates arm"
+      "action": "Flexes and medially rotates arm",
+      "relations": [
+        {
+          "movement": "Flexion of arm",
+          "synergists": [
+            "pectoralis_major_clavicular_head",
+            "coracobrachialis",
+            "biceps_brachii"
+          ],
+          "antagonists": [
+            "latissimus_dorsi",
+            "teres_major",
+            "deltoid_spinal_part",
+            "triceps_brachii_long_head"
+          ]
+        },
+        {
+          "movement": "Medial rotation of arm",
+          "synergists": [
+            "subscapularis",
+            "teres_major",
+            "latissimus_dorsi",
+            "pectoralis_major"
+          ],
+          "antagonists": [
+            "infraspinatus",
+            "teres_minor"
+          ]
+        }
+      ]
     },
     {
       "id": "deltoid_acromial_part",
@@ -4153,7 +5829,20 @@
       "parent": "deltoid",
       "bilateral": true,
       "origin": "Acromion",
-      "action": "Abducts arm (after the first ~15°)"
+      "action": "Abducts arm (after the first ~15°)",
+      "relations": [
+        {
+          "movement": "Abduction of arm",
+          "synergists": [
+            "supraspinatus"
+          ],
+          "antagonists": [
+            "pectoralis_major",
+            "latissimus_dorsi",
+            "teres_major"
+          ]
+        }
+      ]
     },
     {
       "id": "deltoid_spinal_part",
@@ -4169,7 +5858,36 @@
       "parent": "deltoid",
       "bilateral": true,
       "origin": "Spine of scapula",
-      "action": "Extends and laterally rotates arm"
+      "action": "Extends and laterally rotates arm",
+      "relations": [
+        {
+          "movement": "Extension of arm",
+          "synergists": [
+            "latissimus_dorsi",
+            "teres_major",
+            "triceps_brachii_long_head"
+          ],
+          "antagonists": [
+            "deltoid_clavicular_part",
+            "pectoralis_major_clavicular_head",
+            "coracobrachialis",
+            "biceps_brachii"
+          ]
+        },
+        {
+          "movement": "Lateral rotation of arm",
+          "synergists": [
+            "infraspinatus",
+            "teres_minor"
+          ],
+          "antagonists": [
+            "subscapularis",
+            "teres_major",
+            "latissimus_dorsi",
+            "pectoralis_major"
+          ]
+        }
+      ]
     },
     {
       "id": "supraspinatus",
@@ -4188,7 +5906,20 @@
       "origin": "Supraspinous fossa of scapula",
       "insertion": "Superior facet of greater tubercle of humerus",
       "action": "Initiates abduction of arm (first ~15°); stabilizes glenohumeral joint (rotator cuff)",
-      "innervation": "Suprascapular nerve (C5–C6)"
+      "innervation": "Suprascapular nerve (C5–C6)",
+      "relations": [
+        {
+          "movement": "Abduction of arm (first 15°)",
+          "synergists": [
+            "deltoid"
+          ],
+          "antagonists": [
+            "pectoralis_major",
+            "latissimus_dorsi",
+            "teres_major"
+          ]
+        }
+      ]
     },
     {
       "id": "infraspinatus",
@@ -4207,7 +5938,22 @@
       "origin": "Infraspinous fossa of scapula",
       "insertion": "Middle facet of greater tubercle of humerus",
       "action": "Laterally rotates arm; stabilizes glenohumeral joint (rotator cuff)",
-      "innervation": "Suprascapular nerve (C5–C6)"
+      "innervation": "Suprascapular nerve (C5–C6)",
+      "relations": [
+        {
+          "movement": "Lateral rotation of arm",
+          "synergists": [
+            "teres_minor",
+            "deltoid_spinal_part"
+          ],
+          "antagonists": [
+            "subscapularis",
+            "teres_major",
+            "latissimus_dorsi",
+            "pectoralis_major"
+          ]
+        }
+      ]
     },
     {
       "id": "teres_minor",
@@ -4226,7 +5972,22 @@
       "origin": "Upper two-thirds of lateral border of scapula",
       "insertion": "Inferior facet of greater tubercle of humerus",
       "action": "Laterally rotates arm; stabilizes glenohumeral joint (rotator cuff)",
-      "innervation": "Axillary nerve (C5–C6)"
+      "innervation": "Axillary nerve (C5–C6)",
+      "relations": [
+        {
+          "movement": "Lateral rotation of arm",
+          "synergists": [
+            "infraspinatus",
+            "deltoid_spinal_part"
+          ],
+          "antagonists": [
+            "subscapularis",
+            "teres_major",
+            "latissimus_dorsi",
+            "pectoralis_major"
+          ]
+        }
+      ]
     },
     {
       "id": "teres_major",
@@ -4242,7 +6003,36 @@
       "origin": "Posterior surface of inferior angle of scapula",
       "insertion": "Medial lip of intertubercular sulcus of humerus",
       "action": "Adducts and medially rotates arm; extends arm",
-      "innervation": "Lower subscapular nerve (C5–C6)"
+      "innervation": "Lower subscapular nerve (C5–C6)",
+      "relations": [
+        {
+          "movement": "Adduction and medial rotation of arm",
+          "synergists": [
+            "latissimus_dorsi",
+            "pectoralis_major",
+            "subscapularis"
+          ],
+          "antagonists": [
+            "deltoid",
+            "supraspinatus",
+            "infraspinatus",
+            "teres_minor"
+          ]
+        },
+        {
+          "movement": "Extension of arm",
+          "synergists": [
+            "latissimus_dorsi",
+            "deltoid_spinal_part"
+          ],
+          "antagonists": [
+            "deltoid_clavicular_part",
+            "pectoralis_major_clavicular_head",
+            "coracobrachialis",
+            "biceps_brachii"
+          ]
+        }
+      ]
     },
     {
       "id": "subscapularis",
@@ -4261,7 +6051,22 @@
       "origin": "Subscapular fossa of scapula",
       "insertion": "Lesser tubercle of humerus",
       "action": "Medially rotates and adducts arm; stabilizes glenohumeral joint (rotator cuff)",
-      "innervation": "Upper and lower subscapular nerves (C5–C6)"
+      "innervation": "Upper and lower subscapular nerves (C5–C6)",
+      "relations": [
+        {
+          "movement": "Medial rotation of arm",
+          "synergists": [
+            "teres_major",
+            "latissimus_dorsi",
+            "pectoralis_major",
+            "deltoid_clavicular_part"
+          ],
+          "antagonists": [
+            "infraspinatus",
+            "teres_minor"
+          ]
+        }
+      ]
     },
     {
       "id": "biceps_brachii",
@@ -4279,7 +6084,30 @@
       "origin": "Long head: supraglenoid tubercle of scapula; short head: coracoid process",
       "insertion": "Radial tuberosity and, via bicipital aponeurosis, deep fascia of forearm",
       "action": "Supinates forearm and flexes elbow (strongest supinator when elbow flexed); weakly flexes arm at shoulder",
-      "innervation": "Musculocutaneous nerve (C5–C6)"
+      "innervation": "Musculocutaneous nerve (C5–C6)",
+      "relations": [
+        {
+          "movement": "Flexion of elbow",
+          "synergists": [
+            "brachialis",
+            "brachioradialis"
+          ],
+          "antagonists": [
+            "triceps_brachii",
+            "anconeus"
+          ]
+        },
+        {
+          "movement": "Supination",
+          "synergists": [
+            "supinator"
+          ],
+          "antagonists": [
+            "pronator_teres",
+            "pronator_quadratus"
+          ]
+        }
+      ]
     },
     {
       "id": "biceps_brachii_long_head",
@@ -4321,7 +6149,23 @@
       "origin": "Tip of coracoid process",
       "insertion": "Middle third of medial surface of humerus",
       "action": "Flexes and adducts arm",
-      "innervation": "Musculocutaneous nerve (C5–C7)"
+      "innervation": "Musculocutaneous nerve (C5–C7)",
+      "relations": [
+        {
+          "movement": "Flexion of arm",
+          "synergists": [
+            "deltoid_clavicular_part",
+            "pectoralis_major_clavicular_head",
+            "biceps_brachii"
+          ],
+          "antagonists": [
+            "latissimus_dorsi",
+            "teres_major",
+            "deltoid_spinal_part",
+            "triceps_brachii_long_head"
+          ]
+        }
+      ]
     },
     {
       "id": "brachialis",
@@ -4337,7 +6181,20 @@
       "origin": "Distal half of anterior surface of humerus",
       "insertion": "Coronoid process and tuberosity of ulna",
       "action": "Flexes elbow in all positions (main elbow flexor)",
-      "innervation": "Musculocutaneous nerve (C5–C6); small lateral part by radial nerve (C7)"
+      "innervation": "Musculocutaneous nerve (C5–C6); small lateral part by radial nerve (C7)",
+      "relations": [
+        {
+          "movement": "Flexion of elbow",
+          "synergists": [
+            "biceps_brachii",
+            "brachioradialis"
+          ],
+          "antagonists": [
+            "triceps_brachii",
+            "anconeus"
+          ]
+        }
+      ]
     },
     {
       "id": "triceps_brachii",
@@ -4355,7 +6212,20 @@
       "origin": "Long head: infraglenoid tubercle of scapula; lateral head: posterior humerus above radial groove; medial head: posterior humerus below radial groove",
       "insertion": "Olecranon of ulna",
       "action": "Extends elbow; long head also extends and adducts arm",
-      "innervation": "Radial nerve (C6–C8)"
+      "innervation": "Radial nerve (C6–C8)",
+      "relations": [
+        {
+          "movement": "Extension of elbow",
+          "synergists": [
+            "anconeus"
+          ],
+          "antagonists": [
+            "biceps_brachii",
+            "brachialis",
+            "brachioradialis"
+          ]
+        }
+      ]
     },
     {
       "id": "triceps_brachii_long_head",
@@ -4369,7 +6239,33 @@
       "parent": "triceps_brachii",
       "bilateral": true,
       "origin": "Infraglenoid tubercle of scapula",
-      "action": "Extends elbow; extends and adducts arm"
+      "action": "Extends elbow; extends and adducts arm",
+      "relations": [
+        {
+          "movement": "Extension of elbow",
+          "synergists": [
+            "triceps_brachii_lateral_head",
+            "triceps_brachii_medial_head",
+            "anconeus"
+          ],
+          "antagonists": [
+            "biceps_brachii",
+            "brachialis",
+            "brachioradialis"
+          ]
+        },
+        {
+          "movement": "Extension and adduction of arm",
+          "synergists": [
+            "latissimus_dorsi",
+            "teres_major"
+          ],
+          "antagonists": [
+            "deltoid",
+            "pectoralis_major_clavicular_head"
+          ]
+        }
+      ]
     },
     {
       "id": "triceps_brachii_lateral_head",
@@ -4419,7 +6315,20 @@
       "origin": "Lateral epicondyle of humerus",
       "insertion": "Lateral surface of olecranon and upper posterior ulna",
       "action": "Assists triceps in extending elbow; stabilizes elbow joint; may abduct ulna in pronation",
-      "innervation": "Radial nerve (C7–T1)"
+      "innervation": "Radial nerve (C7–T1)",
+      "relations": [
+        {
+          "movement": "Extension of elbow",
+          "synergists": [
+            "triceps_brachii"
+          ],
+          "antagonists": [
+            "biceps_brachii",
+            "brachialis",
+            "brachioradialis"
+          ]
+        }
+      ]
     },
     {
       "id": "articularis_cubiti",
@@ -4454,7 +6363,30 @@
       "origin": "Humeral head: medial epicondyle (common flexor origin); ulnar head: coronoid process",
       "insertion": "Middle of lateral surface of radius (pronator tuberosity)",
       "action": "Pronates forearm; flexes elbow",
-      "innervation": "Median nerve (C6–C7)"
+      "innervation": "Median nerve (C6–C7)",
+      "relations": [
+        {
+          "movement": "Pronation",
+          "synergists": [
+            "pronator_quadratus"
+          ],
+          "antagonists": [
+            "supinator",
+            "biceps_brachii"
+          ]
+        },
+        {
+          "movement": "Flexion of elbow (weak)",
+          "synergists": [
+            "biceps_brachii",
+            "brachialis"
+          ],
+          "antagonists": [
+            "triceps_brachii",
+            "anconeus"
+          ]
+        }
+      ]
     },
     {
       "id": "pronator_teres_humeral_head",
@@ -4498,7 +6430,33 @@
       "origin": "Medial epicondyle of humerus (common flexor origin)",
       "insertion": "Base of 2nd metacarpal (and 3rd)",
       "action": "Flexes and abducts (radially deviates) wrist",
-      "innervation": "Median nerve (C6–C7)"
+      "innervation": "Median nerve (C6–C7)",
+      "relations": [
+        {
+          "movement": "Flexion of wrist",
+          "synergists": [
+            "flexor_carpi_ulnaris",
+            "palmaris_longus"
+          ],
+          "antagonists": [
+            "extensor_carpi_radialis_longus",
+            "extensor_carpi_radialis_brevis",
+            "extensor_carpi_ulnaris"
+          ]
+        },
+        {
+          "movement": "Radial deviation",
+          "synergists": [
+            "extensor_carpi_radialis_longus",
+            "extensor_carpi_radialis_brevis",
+            "abductor_pollicis_longus"
+          ],
+          "antagonists": [
+            "flexor_carpi_ulnaris",
+            "extensor_carpi_ulnaris"
+          ]
+        }
+      ]
     },
     {
       "id": "palmaris_longus",
@@ -4515,7 +6473,21 @@
       "origin": "Medial epicondyle of humerus (common flexor origin)",
       "insertion": "Distal half of flexor retinaculum and palmar aponeurosis",
       "action": "Flexes wrist; tenses palmar aponeurosis",
-      "innervation": "Median nerve (C7–C8)"
+      "innervation": "Median nerve (C7–C8)",
+      "relations": [
+        {
+          "movement": "Flexion of wrist",
+          "synergists": [
+            "flexor_carpi_radialis",
+            "flexor_carpi_ulnaris"
+          ],
+          "antagonists": [
+            "extensor_carpi_radialis_longus",
+            "extensor_carpi_radialis_brevis",
+            "extensor_carpi_ulnaris"
+          ]
+        }
+      ]
     },
     {
       "id": "flexor_carpi_ulnaris",
@@ -4533,7 +6505,33 @@
       "origin": "Humeral head: medial epicondyle; ulnar head: olecranon and posterior border of ulna",
       "insertion": "Pisiform, hook of hamate and base of 5th metacarpal",
       "action": "Flexes and adducts (ulnar deviates) wrist",
-      "innervation": "Ulnar nerve (C7–T1)"
+      "innervation": "Ulnar nerve (C7–T1)",
+      "relations": [
+        {
+          "movement": "Flexion of wrist",
+          "synergists": [
+            "flexor_carpi_radialis",
+            "palmaris_longus"
+          ],
+          "antagonists": [
+            "extensor_carpi_radialis_longus",
+            "extensor_carpi_radialis_brevis",
+            "extensor_carpi_ulnaris"
+          ]
+        },
+        {
+          "movement": "Ulnar deviation",
+          "synergists": [
+            "extensor_carpi_ulnaris"
+          ],
+          "antagonists": [
+            "extensor_carpi_radialis_longus",
+            "extensor_carpi_radialis_brevis",
+            "flexor_carpi_radialis",
+            "abductor_pollicis_longus"
+          ]
+        }
+      ]
     },
     {
       "id": "flexor_carpi_ulnaris_humeral_head",
@@ -4578,7 +6576,21 @@
       "origin": "Humero-ulnar head: medial epicondyle and coronoid process; radial head: upper anterior border of radius",
       "insertion": "Shafts of middle phalanges of medial four digits",
       "action": "Flexes PIP joints of medial four digits; also flexes MCP joints and wrist",
-      "innervation": "Median nerve (C8–T1)"
+      "innervation": "Median nerve (C8–T1)",
+      "relations": [
+        {
+          "movement": "Flexion of fingers (PIP joints)",
+          "synergists": [
+            "flexor_digitorum_profundus"
+          ],
+          "antagonists": [
+            "extensor_digitorum",
+            "extensor_indicis",
+            "extensor_digiti_minimi",
+            "lumbricals_hand"
+          ]
+        }
+      ]
     },
     {
       "id": "flexor_digitorum_superficialis_humeroulnar_head",
@@ -4622,7 +6634,21 @@
       "origin": "Proximal three-quarters of medial and anterior ulna and interosseous membrane",
       "insertion": "Bases of distal phalanges of medial four digits",
       "action": "Flexes DIP joints of medial four digits; also flexes PIP, MCP and wrist",
-      "innervation": "Medial part (digits 4–5): ulnar nerve (C8–T1); lateral part (digits 2–3): anterior interosseous nerve from median (C8–T1)"
+      "innervation": "Medial part (digits 4–5): ulnar nerve (C8–T1); lateral part (digits 2–3): anterior interosseous nerve from median (C8–T1)",
+      "relations": [
+        {
+          "movement": "Flexion of fingers (DIP joints)",
+          "synergists": [
+            "flexor_digitorum_superficialis"
+          ],
+          "antagonists": [
+            "extensor_digitorum",
+            "extensor_indicis",
+            "extensor_digiti_minimi",
+            "lumbricals_hand"
+          ]
+        }
+      ]
     },
     {
       "id": "flexor_pollicis_longus",
@@ -4640,7 +6666,19 @@
       "origin": "Anterior surface of radius and adjacent interosseous membrane",
       "insertion": "Base of distal phalanx of thumb",
       "action": "Flexes phalanges of thumb (IP joint)",
-      "innervation": "Anterior interosseous nerve from median (C8–T1)"
+      "innervation": "Anterior interosseous nerve from median (C8–T1)",
+      "relations": [
+        {
+          "movement": "Flexion of thumb",
+          "synergists": [
+            "flexor_pollicis_brevis"
+          ],
+          "antagonists": [
+            "extensor_pollicis_longus",
+            "extensor_pollicis_brevis"
+          ]
+        }
+      ]
     },
     {
       "id": "pronator_quadratus",
@@ -4656,7 +6694,19 @@
       "origin": "Distal quarter of anterior surface of ulna",
       "insertion": "Distal quarter of anterior surface of radius",
       "action": "Pronates forearm (prime pronator); holds radius and ulna together",
-      "innervation": "Anterior interosseous nerve from median (C8–T1)"
+      "innervation": "Anterior interosseous nerve from median (C8–T1)",
+      "relations": [
+        {
+          "movement": "Pronation",
+          "synergists": [
+            "pronator_teres"
+          ],
+          "antagonists": [
+            "supinator",
+            "biceps_brachii"
+          ]
+        }
+      ]
     },
     {
       "id": "brachioradialis",
@@ -4672,7 +6722,20 @@
       "origin": "Proximal two-thirds of lateral supracondylar ridge of humerus",
       "insertion": "Lateral surface of distal radius, proximal to styloid process",
       "action": "Flexes elbow, most effectively in mid-pronation",
-      "innervation": "Radial nerve (C5–C6)"
+      "innervation": "Radial nerve (C5–C6)",
+      "relations": [
+        {
+          "movement": "Flexion of elbow",
+          "synergists": [
+            "biceps_brachii",
+            "brachialis"
+          ],
+          "antagonists": [
+            "triceps_brachii",
+            "anconeus"
+          ]
+        }
+      ]
     },
     {
       "id": "extensor_carpi_radialis_longus",
@@ -4690,7 +6753,33 @@
       "origin": "Lateral supracondylar ridge of humerus",
       "insertion": "Dorsal base of 2nd metacarpal",
       "action": "Extends and abducts (radially deviates) wrist",
-      "innervation": "Radial nerve (C6–C7)"
+      "innervation": "Radial nerve (C6–C7)",
+      "relations": [
+        {
+          "movement": "Extension of wrist",
+          "synergists": [
+            "extensor_carpi_radialis_brevis",
+            "extensor_carpi_ulnaris"
+          ],
+          "antagonists": [
+            "flexor_carpi_radialis",
+            "flexor_carpi_ulnaris",
+            "palmaris_longus"
+          ]
+        },
+        {
+          "movement": "Radial deviation",
+          "synergists": [
+            "extensor_carpi_radialis_brevis",
+            "flexor_carpi_radialis",
+            "abductor_pollicis_longus"
+          ],
+          "antagonists": [
+            "flexor_carpi_ulnaris",
+            "extensor_carpi_ulnaris"
+          ]
+        }
+      ]
     },
     {
       "id": "extensor_carpi_radialis_brevis",
@@ -4708,7 +6797,33 @@
       "origin": "Lateral epicondyle of humerus (common extensor origin)",
       "insertion": "Dorsal base of 3rd metacarpal",
       "action": "Extends and abducts wrist",
-      "innervation": "Deep branch of radial nerve (C7–C8)"
+      "innervation": "Deep branch of radial nerve (C7–C8)",
+      "relations": [
+        {
+          "movement": "Extension of wrist",
+          "synergists": [
+            "extensor_carpi_radialis_longus",
+            "extensor_carpi_ulnaris"
+          ],
+          "antagonists": [
+            "flexor_carpi_radialis",
+            "flexor_carpi_ulnaris",
+            "palmaris_longus"
+          ]
+        },
+        {
+          "movement": "Radial deviation",
+          "synergists": [
+            "extensor_carpi_radialis_longus",
+            "flexor_carpi_radialis",
+            "abductor_pollicis_longus"
+          ],
+          "antagonists": [
+            "flexor_carpi_ulnaris",
+            "extensor_carpi_ulnaris"
+          ]
+        }
+      ]
     },
     {
       "id": "extensor_digitorum",
@@ -4727,7 +6842,20 @@
       "origin": "Lateral epicondyle of humerus (common extensor origin)",
       "insertion": "Extensor expansions of medial four digits",
       "action": "Extends medial four digits at MCP joints (and IP via expansions); extends wrist",
-      "innervation": "Posterior interosseous nerve from radial (C7–C8)"
+      "innervation": "Posterior interosseous nerve from radial (C7–C8)",
+      "relations": [
+        {
+          "movement": "Extension of fingers",
+          "synergists": [
+            "extensor_indicis",
+            "extensor_digiti_minimi"
+          ],
+          "antagonists": [
+            "flexor_digitorum_superficialis",
+            "flexor_digitorum_profundus"
+          ]
+        }
+      ]
     },
     {
       "id": "extensor_digiti_minimi",
@@ -4746,7 +6874,20 @@
       "origin": "Lateral epicondyle of humerus (common extensor origin)",
       "insertion": "Extensor expansion of 5th digit",
       "action": "Extends 5th digit at MCP and IP joints",
-      "innervation": "Posterior interosseous nerve from radial (C7–C8)"
+      "innervation": "Posterior interosseous nerve from radial (C7–C8)",
+      "relations": [
+        {
+          "movement": "Extension of little finger",
+          "synergists": [
+            "extensor_digitorum"
+          ],
+          "antagonists": [
+            "flexor_digitorum_superficialis",
+            "flexor_digitorum_profundus",
+            "flexor_digiti_minimi_brevis_hand"
+          ]
+        }
+      ]
     },
     {
       "id": "extensor_carpi_ulnaris",
@@ -4764,7 +6905,33 @@
       "origin": "Lateral epicondyle of humerus and posterior border of ulna",
       "insertion": "Dorsal base of 5th metacarpal",
       "action": "Extends and adducts (ulnar deviates) wrist",
-      "innervation": "Posterior interosseous nerve from radial (C7–C8)"
+      "innervation": "Posterior interosseous nerve from radial (C7–C8)",
+      "relations": [
+        {
+          "movement": "Extension of wrist",
+          "synergists": [
+            "extensor_carpi_radialis_longus",
+            "extensor_carpi_radialis_brevis"
+          ],
+          "antagonists": [
+            "flexor_carpi_radialis",
+            "flexor_carpi_ulnaris",
+            "palmaris_longus"
+          ]
+        },
+        {
+          "movement": "Ulnar deviation",
+          "synergists": [
+            "flexor_carpi_ulnaris"
+          ],
+          "antagonists": [
+            "extensor_carpi_radialis_longus",
+            "extensor_carpi_radialis_brevis",
+            "flexor_carpi_radialis",
+            "abductor_pollicis_longus"
+          ]
+        }
+      ]
     },
     {
       "id": "supinator",
@@ -4780,7 +6947,19 @@
       "origin": "Lateral epicondyle, radial collateral and anular ligaments, supinator crest of ulna",
       "insertion": "Lateral, posterior and anterior surfaces of proximal third of radius",
       "action": "Supinates forearm",
-      "innervation": "Deep branch of radial nerve (C7–C8)"
+      "innervation": "Deep branch of radial nerve (C7–C8)",
+      "relations": [
+        {
+          "movement": "Supination",
+          "synergists": [
+            "biceps_brachii"
+          ],
+          "antagonists": [
+            "pronator_teres",
+            "pronator_quadratus"
+          ]
+        }
+      ]
     },
     {
       "id": "abductor_pollicis_longus",
@@ -4798,7 +6977,18 @@
       "origin": "Posterior surfaces of ulna, radius and interosseous membrane",
       "insertion": "Base of 1st metacarpal",
       "action": "Abducts thumb and extends it at the carpometacarpal joint",
-      "innervation": "Posterior interosseous nerve from radial (C7–C8)"
+      "innervation": "Posterior interosseous nerve from radial (C7–C8)",
+      "relations": [
+        {
+          "movement": "Abduction of thumb",
+          "synergists": [
+            "abductor_pollicis_brevis"
+          ],
+          "antagonists": [
+            "adductor_pollicis"
+          ]
+        }
+      ]
     },
     {
       "id": "extensor_pollicis_brevis",
@@ -4816,7 +7006,19 @@
       "origin": "Posterior surface of radius and interosseous membrane",
       "insertion": "Dorsal base of proximal phalanx of thumb",
       "action": "Extends proximal phalanx of thumb at MCP joint",
-      "innervation": "Posterior interosseous nerve from radial (C7–C8)"
+      "innervation": "Posterior interosseous nerve from radial (C7–C8)",
+      "relations": [
+        {
+          "movement": "Extension of thumb",
+          "synergists": [
+            "extensor_pollicis_longus"
+          ],
+          "antagonists": [
+            "flexor_pollicis_longus",
+            "flexor_pollicis_brevis"
+          ]
+        }
+      ]
     },
     {
       "id": "extensor_pollicis_longus",
@@ -4834,7 +7036,19 @@
       "origin": "Posterior surface of middle third of ulna and interosseous membrane",
       "insertion": "Dorsal base of distal phalanx of thumb",
       "action": "Extends distal phalanx of thumb at MCP and IP joints",
-      "innervation": "Posterior interosseous nerve from radial (C7–C8)"
+      "innervation": "Posterior interosseous nerve from radial (C7–C8)",
+      "relations": [
+        {
+          "movement": "Extension of thumb",
+          "synergists": [
+            "extensor_pollicis_brevis"
+          ],
+          "antagonists": [
+            "flexor_pollicis_longus",
+            "flexor_pollicis_brevis"
+          ]
+        }
+      ]
     },
     {
       "id": "extensor_indicis",
@@ -4853,7 +7067,19 @@
       "origin": "Posterior surface of distal third of ulna and interosseous membrane",
       "insertion": "Extensor expansion of 2nd digit",
       "action": "Extends index finger; helps extend wrist",
-      "innervation": "Posterior interosseous nerve from radial (C7–C8)"
+      "innervation": "Posterior interosseous nerve from radial (C7–C8)",
+      "relations": [
+        {
+          "movement": "Extension of index finger",
+          "synergists": [
+            "extensor_digitorum"
+          ],
+          "antagonists": [
+            "flexor_digitorum_superficialis",
+            "flexor_digitorum_profundus"
+          ]
+        }
+      ]
     },
     {
       "id": "abductor_pollicis_brevis",
@@ -4874,7 +7100,18 @@
       "origin": "Flexor retinaculum and tubercles of scaphoid and trapezium",
       "insertion": "Lateral base of proximal phalanx of thumb",
       "action": "Abducts thumb; helps oppose it",
-      "innervation": "Recurrent branch of median nerve (C8–T1)"
+      "innervation": "Recurrent branch of median nerve (C8–T1)",
+      "relations": [
+        {
+          "movement": "Abduction of thumb",
+          "synergists": [
+            "abductor_pollicis_longus"
+          ],
+          "antagonists": [
+            "adductor_pollicis"
+          ]
+        }
+      ]
     },
     {
       "id": "flexor_pollicis_brevis",
@@ -4895,7 +7132,19 @@
       "origin": "Superficial head: flexor retinaculum and tubercle of trapezium; deep head: trapezoid and capitate",
       "insertion": "Lateral base of proximal phalanx of thumb",
       "action": "Flexes thumb at MCP joint",
-      "innervation": "Superficial head: recurrent branch of median nerve (C8–T1); deep head: deep branch of ulnar nerve (C8–T1)"
+      "innervation": "Superficial head: recurrent branch of median nerve (C8–T1); deep head: deep branch of ulnar nerve (C8–T1)",
+      "relations": [
+        {
+          "movement": "Flexion of thumb",
+          "synergists": [
+            "flexor_pollicis_longus"
+          ],
+          "antagonists": [
+            "extensor_pollicis_longus",
+            "extensor_pollicis_brevis"
+          ]
+        }
+      ]
     },
     {
       "id": "flexor_pollicis_brevis_superficial_head",
@@ -4942,7 +7191,20 @@
       "origin": "Flexor retinaculum and tubercle of trapezium",
       "insertion": "Lateral side of 1st metacarpal",
       "action": "Opposes thumb: draws 1st metacarpal medially to centre of palm and rotates it medially",
-      "innervation": "Recurrent branch of median nerve (C8–T1)"
+      "innervation": "Recurrent branch of median nerve (C8–T1)",
+      "relations": [
+        {
+          "movement": "Opposition of thumb",
+          "synergists": [
+            "abductor_pollicis_brevis",
+            "flexor_pollicis_brevis"
+          ],
+          "antagonists": [
+            "extensor_pollicis_longus",
+            "extensor_pollicis_brevis"
+          ]
+        }
+      ]
     },
     {
       "id": "palmaris_brevis",
@@ -4980,7 +7242,16 @@
       "origin": "Pisiform and tendon of flexor carpi ulnaris",
       "insertion": "Medial base of proximal phalanx of 5th digit",
       "action": "Abducts 5th digit; helps flex its proximal phalanx",
-      "innervation": "Deep branch of ulnar nerve (C8–T1)"
+      "innervation": "Deep branch of ulnar nerve (C8–T1)",
+      "relations": [
+        {
+          "movement": "Abduction of little finger",
+          "synergists": [],
+          "antagonists": [
+            "palmar_interossei"
+          ]
+        }
+      ]
     },
     {
       "id": "flexor_digiti_minimi_brevis_hand",
@@ -5003,7 +7274,20 @@
       "origin": "Hook of hamate and flexor retinaculum",
       "insertion": "Medial base of proximal phalanx of 5th digit",
       "action": "Flexes proximal phalanx of 5th digit",
-      "innervation": "Deep branch of ulnar nerve (C8–T1)"
+      "innervation": "Deep branch of ulnar nerve (C8–T1)",
+      "relations": [
+        {
+          "movement": "Flexion of little finger (MCP joint)",
+          "synergists": [
+            "flexor_digitorum_superficialis",
+            "flexor_digitorum_profundus"
+          ],
+          "antagonists": [
+            "extensor_digiti_minimi",
+            "extensor_digitorum"
+          ]
+        }
+      ]
     },
     {
       "id": "opponens_digiti_minimi_hand",
@@ -5040,7 +7324,19 @@
       "origin": "Oblique head: bases of 2nd–3rd metacarpals, capitate and adjacent carpals; transverse head: anterior shaft of 3rd metacarpal",
       "insertion": "Medial base of proximal phalanx of thumb",
       "action": "Adducts thumb toward middle digit",
-      "innervation": "Deep branch of ulnar nerve (C8–T1)"
+      "innervation": "Deep branch of ulnar nerve (C8–T1)",
+      "relations": [
+        {
+          "movement": "Adduction of thumb",
+          "synergists": [
+            "palmar_interossei"
+          ],
+          "antagonists": [
+            "abductor_pollicis_brevis",
+            "abductor_pollicis_longus"
+          ]
+        }
+      ]
     },
     {
       "id": "adductor_pollicis_oblique_head",
@@ -5086,7 +7382,21 @@
       "origin": "Tendons of flexor digitorum profundus",
       "insertion": "Lateral sides of extensor expansions of digits 2–5",
       "action": "Flex MCP joints and extend IP joints of digits 2–5",
-      "innervation": "Lumbricals 1–2: median nerve (C8–T1); lumbricals 3–4: deep branch of ulnar nerve (C8–T1)"
+      "innervation": "Lumbricals 1–2: median nerve (C8–T1); lumbricals 3–4: deep branch of ulnar nerve (C8–T1)",
+      "relations": [
+        {
+          "movement": "Flexion of MCP and extension of IP joints",
+          "synergists": [
+            "dorsal_interossei_hand",
+            "palmar_interossei"
+          ],
+          "antagonists": [
+            "flexor_digitorum_superficialis",
+            "flexor_digitorum_profundus",
+            "extensor_digitorum"
+          ]
+        }
+      ]
     },
     {
       "id": "lumbricals_hand_1",
@@ -5173,7 +7483,18 @@
       "origin": "Adjacent sides of two metacarpals (bipennate)",
       "insertion": "Bases of proximal phalanges and extensor expansions of digits 2–4",
       "action": "Abduct digits 2–4 from the axial line of the middle finger (DAB); assist lumbricals in flexing MCP and extending IP joints",
-      "innervation": "Deep branch of ulnar nerve (C8–T1)"
+      "innervation": "Deep branch of ulnar nerve (C8–T1)",
+      "relations": [
+        {
+          "movement": "Abduction of fingers (DAB)",
+          "synergists": [
+            "abductor_digiti_minimi_hand"
+          ],
+          "antagonists": [
+            "palmar_interossei"
+          ]
+        }
+      ]
     },
     {
       "id": "dorsal_interossei_hand_1",
@@ -5248,7 +7569,19 @@
       "origin": "Palmar surfaces of 2nd, 4th and 5th metacarpals (unipennate)",
       "insertion": "Bases of proximal phalanges and extensor expansions of digits 2, 4 and 5",
       "action": "Adduct digits 2, 4 and 5 toward the middle finger (PAD); assist lumbricals in flexing MCP and extending IP joints",
-      "innervation": "Deep branch of ulnar nerve (C8–T1)"
+      "innervation": "Deep branch of ulnar nerve (C8–T1)",
+      "relations": [
+        {
+          "movement": "Adduction of fingers (PAD)",
+          "synergists": [
+            "adductor_pollicis"
+          ],
+          "antagonists": [
+            "dorsal_interossei_hand",
+            "abductor_digiti_minimi_hand"
+          ]
+        }
+      ]
     },
     {
       "id": "palmar_interossei_1",
@@ -5302,7 +7635,41 @@
       "origin": "Posterior ilium behind posterior gluteal line, dorsal sacrum and coccyx, sacrotuberous ligament",
       "insertion": "Iliotibial tract (most fibers) and gluteal tuberosity of femur",
       "action": "Extends thigh (especially from flexed, e.g. rising from sitting, climbing); laterally rotates thigh; steadies thigh",
-      "innervation": "Inferior gluteal nerve (L5–S2)"
+      "innervation": "Inferior gluteal nerve (L5–S2)",
+      "relations": [
+        {
+          "movement": "Extension of hip",
+          "synergists": [
+            "biceps_femoris",
+            "semitendinosus",
+            "semimembranosus",
+            "adductor_magnus_hamstring_part"
+          ],
+          "antagonists": [
+            "iliopsoas",
+            "rectus_femoris",
+            "sartorius",
+            "tensor_fasciae_latae",
+            "pectineus"
+          ]
+        },
+        {
+          "movement": "Lateral rotation of hip",
+          "synergists": [
+            "piriformis",
+            "superior_gemellus",
+            "obturator_internus",
+            "inferior_gemellus",
+            "quadratus_femoris",
+            "obturator_externus"
+          ],
+          "antagonists": [
+            "gluteus_medius",
+            "gluteus_minimus",
+            "tensor_fasciae_latae"
+          ]
+        }
+      ]
     },
     {
       "id": "gluteus_medius",
@@ -5320,7 +7687,39 @@
       "origin": "External surface of ilium between anterior and posterior gluteal lines",
       "insertion": "Lateral surface of greater trochanter",
       "action": "Abducts and medially rotates thigh; keeps pelvis level when opposite foot is off the ground",
-      "innervation": "Superior gluteal nerve (L4–S1)"
+      "innervation": "Superior gluteal nerve (L4–S1)",
+      "relations": [
+        {
+          "movement": "Abduction of hip",
+          "synergists": [
+            "gluteus_minimus",
+            "tensor_fasciae_latae"
+          ],
+          "antagonists": [
+            "adductor_longus",
+            "adductor_brevis",
+            "adductor_magnus",
+            "gracilis",
+            "pectineus"
+          ]
+        },
+        {
+          "movement": "Medial rotation of hip",
+          "synergists": [
+            "gluteus_minimus",
+            "tensor_fasciae_latae"
+          ],
+          "antagonists": [
+            "gluteus_maximus",
+            "piriformis",
+            "superior_gemellus",
+            "obturator_internus",
+            "inferior_gemellus",
+            "quadratus_femoris",
+            "obturator_externus"
+          ]
+        }
+      ]
     },
     {
       "id": "gluteus_minimus",
@@ -5338,7 +7737,39 @@
       "origin": "External surface of ilium between anterior and inferior gluteal lines",
       "insertion": "Anterior surface of greater trochanter",
       "action": "Abducts and medially rotates thigh; keeps pelvis level in gait",
-      "innervation": "Superior gluteal nerve (L4–S1)"
+      "innervation": "Superior gluteal nerve (L4–S1)",
+      "relations": [
+        {
+          "movement": "Abduction of hip",
+          "synergists": [
+            "gluteus_medius",
+            "tensor_fasciae_latae"
+          ],
+          "antagonists": [
+            "adductor_longus",
+            "adductor_brevis",
+            "adductor_magnus",
+            "gracilis",
+            "pectineus"
+          ]
+        },
+        {
+          "movement": "Medial rotation of hip",
+          "synergists": [
+            "gluteus_medius",
+            "tensor_fasciae_latae"
+          ],
+          "antagonists": [
+            "gluteus_maximus",
+            "piriformis",
+            "superior_gemellus",
+            "obturator_internus",
+            "inferior_gemellus",
+            "quadratus_femoris",
+            "obturator_externus"
+          ]
+        }
+      ]
     },
     {
       "id": "tensor_fasciae_latae",
@@ -5357,7 +7788,54 @@
       "origin": "Anterior superior iliac spine and anterior iliac crest",
       "insertion": "Iliotibial tract (to lateral condyle of tibia)",
       "action": "Abducts, medially rotates and flexes thigh; tenses fascia lata to steady knee in extension",
-      "innervation": "Superior gluteal nerve (L4–S1)"
+      "innervation": "Superior gluteal nerve (L4–S1)",
+      "relations": [
+        {
+          "movement": "Abduction of hip",
+          "synergists": [
+            "gluteus_medius",
+            "gluteus_minimus"
+          ],
+          "antagonists": [
+            "adductor_longus",
+            "adductor_brevis",
+            "adductor_magnus",
+            "gracilis",
+            "pectineus"
+          ]
+        },
+        {
+          "movement": "Medial rotation of hip",
+          "synergists": [
+            "gluteus_medius",
+            "gluteus_minimus"
+          ],
+          "antagonists": [
+            "gluteus_maximus",
+            "piriformis",
+            "superior_gemellus",
+            "obturator_internus",
+            "inferior_gemellus",
+            "quadratus_femoris",
+            "obturator_externus"
+          ]
+        },
+        {
+          "movement": "Flexion of hip",
+          "synergists": [
+            "iliopsoas",
+            "rectus_femoris",
+            "sartorius"
+          ],
+          "antagonists": [
+            "gluteus_maximus",
+            "biceps_femoris",
+            "semitendinosus",
+            "semimembranosus",
+            "adductor_magnus_hamstring_part"
+          ]
+        }
+      ]
     },
     {
       "id": "piriformis",
@@ -5382,7 +7860,25 @@
       "origin": "Anterior surface of sacrum (S2–S4) and sacrotuberous ligament",
       "insertion": "Superior border of greater trochanter",
       "action": "Laterally rotates extended thigh; abducts flexed thigh; steadies femoral head in acetabulum",
-      "innervation": "Nerve to piriformis (S1–S2)"
+      "innervation": "Nerve to piriformis (S1–S2)",
+      "relations": [
+        {
+          "movement": "Lateral rotation of hip",
+          "synergists": [
+            "gluteus_maximus",
+            "superior_gemellus",
+            "obturator_internus",
+            "inferior_gemellus",
+            "quadratus_femoris",
+            "obturator_externus"
+          ],
+          "antagonists": [
+            "gluteus_medius",
+            "gluteus_minimus",
+            "tensor_fasciae_latae"
+          ]
+        }
+      ]
     },
     {
       "id": "superior_gemellus",
@@ -5401,7 +7897,25 @@
       "origin": "Ischial spine",
       "insertion": "Medial greater trochanter, with obturator internus tendon",
       "action": "Laterally rotates extended thigh; abducts flexed thigh; steadies femoral head",
-      "innervation": "Nerve to obturator internus (L5–S2)"
+      "innervation": "Nerve to obturator internus (L5–S2)",
+      "relations": [
+        {
+          "movement": "Lateral rotation of hip",
+          "synergists": [
+            "gluteus_maximus",
+            "piriformis",
+            "obturator_internus",
+            "inferior_gemellus",
+            "quadratus_femoris",
+            "obturator_externus"
+          ],
+          "antagonists": [
+            "gluteus_medius",
+            "gluteus_minimus",
+            "tensor_fasciae_latae"
+          ]
+        }
+      ]
     },
     {
       "id": "obturator_internus",
@@ -5428,7 +7942,25 @@
       "origin": "Pelvic surface of obturator membrane and surrounding bone",
       "insertion": "Medial surface of greater trochanter (trochanteric fossa region)",
       "action": "Laterally rotates extended thigh; abducts flexed thigh; steadies femoral head",
-      "innervation": "Nerve to obturator internus (L5–S2)"
+      "innervation": "Nerve to obturator internus (L5–S2)",
+      "relations": [
+        {
+          "movement": "Lateral rotation of hip",
+          "synergists": [
+            "gluteus_maximus",
+            "piriformis",
+            "superior_gemellus",
+            "inferior_gemellus",
+            "quadratus_femoris",
+            "obturator_externus"
+          ],
+          "antagonists": [
+            "gluteus_medius",
+            "gluteus_minimus",
+            "tensor_fasciae_latae"
+          ]
+        }
+      ]
     },
     {
       "id": "inferior_gemellus",
@@ -5447,7 +7979,25 @@
       "origin": "Ischial tuberosity",
       "insertion": "Medial greater trochanter, with obturator internus tendon",
       "action": "Laterally rotates extended thigh; abducts flexed thigh; steadies femoral head",
-      "innervation": "Nerve to quadratus femoris (L4–S1)"
+      "innervation": "Nerve to quadratus femoris (L4–S1)",
+      "relations": [
+        {
+          "movement": "Lateral rotation of hip",
+          "synergists": [
+            "gluteus_maximus",
+            "piriformis",
+            "superior_gemellus",
+            "obturator_internus",
+            "quadratus_femoris",
+            "obturator_externus"
+          ],
+          "antagonists": [
+            "gluteus_medius",
+            "gluteus_minimus",
+            "tensor_fasciae_latae"
+          ]
+        }
+      ]
     },
     {
       "id": "quadratus_femoris",
@@ -5466,7 +8016,25 @@
       "origin": "Lateral border of ischial tuberosity",
       "insertion": "Quadrate tubercle on intertrochanteric crest of femur",
       "action": "Laterally rotates thigh; steadies femoral head in acetabulum",
-      "innervation": "Nerve to quadratus femoris (L4–S1)"
+      "innervation": "Nerve to quadratus femoris (L4–S1)",
+      "relations": [
+        {
+          "movement": "Lateral rotation of hip",
+          "synergists": [
+            "gluteus_maximus",
+            "piriformis",
+            "superior_gemellus",
+            "obturator_internus",
+            "inferior_gemellus",
+            "obturator_externus"
+          ],
+          "antagonists": [
+            "gluteus_medius",
+            "gluteus_minimus",
+            "tensor_fasciae_latae"
+          ]
+        }
+      ]
     },
     {
       "id": "iliopsoas",
@@ -5478,7 +8046,25 @@
       "layer": "deep",
       "kind": "group",
       "parent": null,
-      "bilateral": true
+      "bilateral": true,
+      "relations": [
+        {
+          "movement": "Flexion of hip",
+          "synergists": [
+            "rectus_femoris",
+            "sartorius",
+            "tensor_fasciae_latae",
+            "pectineus"
+          ],
+          "antagonists": [
+            "gluteus_maximus",
+            "biceps_femoris",
+            "semitendinosus",
+            "semimembranosus",
+            "adductor_magnus_hamstring_part"
+          ]
+        }
+      ]
     },
     {
       "id": "psoas_major",
@@ -5566,7 +8152,35 @@
       "origin": "Anterior superior iliac spine",
       "insertion": "Superior medial surface of tibia (pes anserinus)",
       "action": "Flexes, abducts and laterally rotates thigh at hip; flexes knee",
-      "innervation": "Femoral nerve (L2–L3)"
+      "innervation": "Femoral nerve (L2–L3)",
+      "relations": [
+        {
+          "movement": "Flexion of hip",
+          "synergists": [
+            "iliopsoas",
+            "rectus_femoris"
+          ],
+          "antagonists": [
+            "gluteus_maximus",
+            "biceps_femoris",
+            "semitendinosus",
+            "semimembranosus",
+            "adductor_magnus_hamstring_part"
+          ]
+        },
+        {
+          "movement": "Flexion of knee",
+          "synergists": [
+            "biceps_femoris",
+            "semitendinosus",
+            "semimembranosus",
+            "gracilis"
+          ],
+          "antagonists": [
+            "quadriceps_femoris"
+          ]
+        }
+      ]
     },
     {
       "id": "quadriceps_femoris",
@@ -5581,7 +8195,22 @@
       "layer": "superficial",
       "kind": "group",
       "parent": null,
-      "bilateral": true
+      "bilateral": true,
+      "relations": [
+        {
+          "movement": "Extension of knee",
+          "synergists": [],
+          "antagonists": [
+            "biceps_femoris",
+            "semitendinosus",
+            "semimembranosus",
+            "gastrocnemius",
+            "sartorius",
+            "gracilis",
+            "popliteus"
+          ]
+        }
+      ]
     },
     {
       "id": "rectus_femoris",
@@ -5597,7 +8226,40 @@
       "origin": "Straight head: anterior inferior iliac spine; reflected head: ilium just above acetabulum",
       "insertion": "Base of patella and, via patellar ligament, tibial tuberosity",
       "action": "Extends knee; flexes thigh at hip; steadies hip joint",
-      "innervation": "Femoral nerve (L2–L4)"
+      "innervation": "Femoral nerve (L2–L4)",
+      "relations": [
+        {
+          "movement": "Extension of knee",
+          "synergists": [
+            "vastus_lateralis",
+            "vastus_medialis",
+            "vastus_intermedius"
+          ],
+          "antagonists": [
+            "biceps_femoris",
+            "semitendinosus",
+            "semimembranosus",
+            "gastrocnemius",
+            "sartorius",
+            "gracilis"
+          ]
+        },
+        {
+          "movement": "Flexion of hip",
+          "synergists": [
+            "iliopsoas",
+            "sartorius",
+            "tensor_fasciae_latae"
+          ],
+          "antagonists": [
+            "gluteus_maximus",
+            "biceps_femoris",
+            "semitendinosus",
+            "semimembranosus",
+            "adductor_magnus_hamstring_part"
+          ]
+        }
+      ]
     },
     {
       "id": "rectus_femoris_straight_head",
@@ -5641,7 +8303,25 @@
       "origin": "Greater trochanter and lateral lip of linea aspera",
       "insertion": "Lateral base and border of patella; via patellar ligament to tibial tuberosity",
       "action": "Extends knee",
-      "innervation": "Femoral nerve (L2–L4)"
+      "innervation": "Femoral nerve (L2–L4)",
+      "relations": [
+        {
+          "movement": "Extension of knee",
+          "synergists": [
+            "vastus_medialis",
+            "vastus_intermedius",
+            "rectus_femoris"
+          ],
+          "antagonists": [
+            "biceps_femoris",
+            "semitendinosus",
+            "semimembranosus",
+            "gastrocnemius",
+            "sartorius",
+            "gracilis"
+          ]
+        }
+      ]
     },
     {
       "id": "vastus_medialis",
@@ -5659,7 +8339,25 @@
       "origin": "Intertrochanteric line and medial lip of linea aspera",
       "insertion": "Medial base and border of patella; via patellar ligament to tibial tuberosity",
       "action": "Extends knee; lower oblique fibers help keep the patella tracking medially",
-      "innervation": "Femoral nerve (L2–L4)"
+      "innervation": "Femoral nerve (L2–L4)",
+      "relations": [
+        {
+          "movement": "Extension of knee",
+          "synergists": [
+            "vastus_lateralis",
+            "vastus_intermedius",
+            "rectus_femoris"
+          ],
+          "antagonists": [
+            "biceps_femoris",
+            "semitendinosus",
+            "semimembranosus",
+            "gastrocnemius",
+            "sartorius",
+            "gracilis"
+          ]
+        }
+      ]
     },
     {
       "id": "vastus_intermedius",
@@ -5675,7 +8373,25 @@
       "origin": "Anterior and lateral surfaces of femoral shaft",
       "insertion": "Deep surface of quadriceps tendon to patella; via patellar ligament to tibial tuberosity",
       "action": "Extends knee",
-      "innervation": "Femoral nerve (L2–L4)"
+      "innervation": "Femoral nerve (L2–L4)",
+      "relations": [
+        {
+          "movement": "Extension of knee",
+          "synergists": [
+            "vastus_lateralis",
+            "vastus_medialis",
+            "rectus_femoris"
+          ],
+          "antagonists": [
+            "biceps_femoris",
+            "semitendinosus",
+            "semimembranosus",
+            "gastrocnemius",
+            "sartorius",
+            "gracilis"
+          ]
+        }
+      ]
     },
     {
       "id": "articularis_genus",
@@ -5710,7 +8426,23 @@
       "origin": "Superior pubic ramus (pecten pubis)",
       "insertion": "Pectineal line of femur, just below lesser trochanter",
       "action": "Adducts and flexes thigh; assists medial rotation",
-      "innervation": "Femoral nerve (L2–L3); sometimes also obturator nerve"
+      "innervation": "Femoral nerve (L2–L3); sometimes also obturator nerve",
+      "relations": [
+        {
+          "movement": "Adduction and flexion of hip",
+          "synergists": [
+            "adductor_longus",
+            "adductor_brevis",
+            "iliopsoas"
+          ],
+          "antagonists": [
+            "gluteus_medius",
+            "gluteus_minimus",
+            "tensor_fasciae_latae",
+            "gluteus_maximus"
+          ]
+        }
+      ]
     },
     {
       "id": "adductor_longus",
@@ -5726,7 +8458,23 @@
       "origin": "Body of pubis below the pubic crest",
       "insertion": "Middle third of linea aspera",
       "action": "Adducts thigh",
-      "innervation": "Obturator nerve, anterior branch (L2–L4)"
+      "innervation": "Obturator nerve, anterior branch (L2–L4)",
+      "relations": [
+        {
+          "movement": "Adduction of hip",
+          "synergists": [
+            "adductor_brevis",
+            "adductor_magnus",
+            "gracilis",
+            "pectineus"
+          ],
+          "antagonists": [
+            "gluteus_medius",
+            "gluteus_minimus",
+            "tensor_fasciae_latae"
+          ]
+        }
+      ]
     },
     {
       "id": "adductor_brevis",
@@ -5742,7 +8490,23 @@
       "origin": "Body and inferior ramus of pubis",
       "insertion": "Pectineal line and proximal linea aspera",
       "action": "Adducts thigh; weakly flexes it",
-      "innervation": "Obturator nerve (L2–L4)"
+      "innervation": "Obturator nerve (L2–L4)",
+      "relations": [
+        {
+          "movement": "Adduction of hip",
+          "synergists": [
+            "adductor_longus",
+            "adductor_magnus",
+            "gracilis",
+            "pectineus"
+          ],
+          "antagonists": [
+            "gluteus_medius",
+            "gluteus_minimus",
+            "tensor_fasciae_latae"
+          ]
+        }
+      ]
     },
     {
       "id": "adductor_magnus",
@@ -5758,7 +8522,23 @@
       "origin": "Adductor part: inferior pubic ramus and ischial ramus; hamstring part: ischial tuberosity",
       "insertion": "Adductor part: gluteal tuberosity, linea aspera, medial supracondylar line; hamstring part: adductor tubercle of femur",
       "action": "Adducts thigh; adductor part flexes thigh, hamstring part extends it",
-      "innervation": "Adductor part: obturator nerve (L2–L4); hamstring part: tibial part of sciatic nerve (L4)"
+      "innervation": "Adductor part: obturator nerve (L2–L4); hamstring part: tibial part of sciatic nerve (L4)",
+      "relations": [
+        {
+          "movement": "Adduction of hip",
+          "synergists": [
+            "adductor_longus",
+            "adductor_brevis",
+            "gracilis",
+            "pectineus"
+          ],
+          "antagonists": [
+            "gluteus_medius",
+            "gluteus_minimus",
+            "tensor_fasciae_latae"
+          ]
+        }
+      ]
     },
     {
       "id": "adductor_magnus_adductor_part",
@@ -5815,7 +8595,25 @@
       "origin": "Ischial tuberosity",
       "insertion": "Adductor tubercle of femur",
       "action": "Adducts and extends thigh",
-      "innervation": "Tibial part of sciatic nerve (L4)"
+      "innervation": "Tibial part of sciatic nerve (L4)",
+      "relations": [
+        {
+          "movement": "Extension of hip",
+          "synergists": [
+            "gluteus_maximus",
+            "biceps_femoris",
+            "semitendinosus",
+            "semimembranosus"
+          ],
+          "antagonists": [
+            "iliopsoas",
+            "rectus_femoris",
+            "sartorius",
+            "tensor_fasciae_latae",
+            "pectineus"
+          ]
+        }
+      ]
     },
     {
       "id": "gracilis",
@@ -5834,7 +8632,35 @@
       "origin": "Body and inferior ramus of pubis",
       "insertion": "Superior medial surface of tibia (pes anserinus)",
       "action": "Adducts thigh; flexes knee and helps rotate leg medially",
-      "innervation": "Obturator nerve (L2–L3)"
+      "innervation": "Obturator nerve (L2–L3)",
+      "relations": [
+        {
+          "movement": "Adduction of hip",
+          "synergists": [
+            "adductor_longus",
+            "adductor_brevis",
+            "adductor_magnus",
+            "pectineus"
+          ],
+          "antagonists": [
+            "gluteus_medius",
+            "gluteus_minimus",
+            "tensor_fasciae_latae"
+          ]
+        },
+        {
+          "movement": "Flexion of knee",
+          "synergists": [
+            "biceps_femoris",
+            "semitendinosus",
+            "semimembranosus",
+            "sartorius"
+          ],
+          "antagonists": [
+            "quadriceps_femoris"
+          ]
+        }
+      ]
     },
     {
       "id": "obturator_externus",
@@ -5858,7 +8684,25 @@
       "origin": "Margins of obturator foramen and external surface of obturator membrane",
       "insertion": "Trochanteric fossa of femur",
       "action": "Laterally rotates thigh; steadies femoral head in acetabulum",
-      "innervation": "Obturator nerve (L3–L4)"
+      "innervation": "Obturator nerve (L3–L4)",
+      "relations": [
+        {
+          "movement": "Lateral rotation of hip",
+          "synergists": [
+            "gluteus_maximus",
+            "piriformis",
+            "superior_gemellus",
+            "obturator_internus",
+            "inferior_gemellus",
+            "quadratus_femoris"
+          ],
+          "antagonists": [
+            "gluteus_medius",
+            "gluteus_minimus",
+            "tensor_fasciae_latae"
+          ]
+        }
+      ]
     },
     {
       "id": "biceps_femoris",
@@ -5874,7 +8718,38 @@
       "origin": "Long head: ischial tuberosity; short head: lateral lip of linea aspera and lateral supracondylar line",
       "insertion": "Lateral side of head of fibula",
       "action": "Flexes knee and laterally rotates the flexed leg; long head extends thigh",
-      "innervation": "Long head: tibial part of sciatic nerve (L5–S2); short head: common fibular part of sciatic nerve (L5–S2)"
+      "innervation": "Long head: tibial part of sciatic nerve (L5–S2); short head: common fibular part of sciatic nerve (L5–S2)",
+      "relations": [
+        {
+          "movement": "Flexion of knee",
+          "synergists": [
+            "semitendinosus",
+            "semimembranosus",
+            "gastrocnemius",
+            "sartorius",
+            "gracilis"
+          ],
+          "antagonists": [
+            "quadriceps_femoris"
+          ]
+        },
+        {
+          "movement": "Extension of hip",
+          "synergists": [
+            "gluteus_maximus",
+            "semitendinosus",
+            "semimembranosus",
+            "adductor_magnus_hamstring_part"
+          ],
+          "antagonists": [
+            "iliopsoas",
+            "rectus_femoris",
+            "sartorius",
+            "tensor_fasciae_latae",
+            "pectineus"
+          ]
+        }
+      ]
     },
     {
       "id": "biceps_femoris_long_head",
@@ -5907,7 +8782,21 @@
       "bilateral": true,
       "origin": "Lateral lip of linea aspera and lateral supracondylar line",
       "action": "Flexes knee and laterally rotates the flexed leg",
-      "innervation": "Common fibular part of sciatic nerve (L5–S2)"
+      "innervation": "Common fibular part of sciatic nerve (L5–S2)",
+      "relations": [
+        {
+          "movement": "Flexion of knee",
+          "synergists": [
+            "biceps_femoris_long_head",
+            "semitendinosus",
+            "semimembranosus",
+            "gastrocnemius"
+          ],
+          "antagonists": [
+            "quadriceps_femoris"
+          ]
+        }
+      ]
     },
     {
       "id": "semitendinosus",
@@ -5927,7 +8816,38 @@
       "origin": "Ischial tuberosity",
       "insertion": "Superior medial surface of tibia (pes anserinus)",
       "action": "Extends thigh; flexes knee and medially rotates the flexed leg",
-      "innervation": "Tibial part of sciatic nerve (L5–S2)"
+      "innervation": "Tibial part of sciatic nerve (L5–S2)",
+      "relations": [
+        {
+          "movement": "Flexion of knee",
+          "synergists": [
+            "biceps_femoris",
+            "semimembranosus",
+            "gastrocnemius",
+            "sartorius",
+            "gracilis"
+          ],
+          "antagonists": [
+            "quadriceps_femoris"
+          ]
+        },
+        {
+          "movement": "Extension of hip",
+          "synergists": [
+            "gluteus_maximus",
+            "biceps_femoris",
+            "semimembranosus",
+            "adductor_magnus_hamstring_part"
+          ],
+          "antagonists": [
+            "iliopsoas",
+            "rectus_femoris",
+            "sartorius",
+            "tensor_fasciae_latae",
+            "pectineus"
+          ]
+        }
+      ]
     },
     {
       "id": "semimembranosus",
@@ -5946,7 +8866,38 @@
       "origin": "Ischial tuberosity",
       "insertion": "Posterior medial condyle of tibia; reflected fibers form oblique popliteal ligament",
       "action": "Extends thigh; flexes knee and medially rotates the flexed leg",
-      "innervation": "Tibial part of sciatic nerve (L5–S2)"
+      "innervation": "Tibial part of sciatic nerve (L5–S2)",
+      "relations": [
+        {
+          "movement": "Flexion of knee",
+          "synergists": [
+            "biceps_femoris",
+            "semitendinosus",
+            "gastrocnemius",
+            "sartorius",
+            "gracilis"
+          ],
+          "antagonists": [
+            "quadriceps_femoris"
+          ]
+        },
+        {
+          "movement": "Extension of hip",
+          "synergists": [
+            "gluteus_maximus",
+            "biceps_femoris",
+            "semitendinosus",
+            "adductor_magnus_hamstring_part"
+          ],
+          "antagonists": [
+            "iliopsoas",
+            "rectus_femoris",
+            "sartorius",
+            "tensor_fasciae_latae",
+            "pectineus"
+          ]
+        }
+      ]
     },
     {
       "id": "tibialis_anterior",
@@ -5964,7 +8915,36 @@
       "origin": "Lateral condyle and upper half of lateral surface of tibia, interosseous membrane",
       "insertion": "Medial and inferior surfaces of medial cuneiform and base of 1st metatarsal",
       "action": "Dorsiflexes ankle and inverts foot",
-      "innervation": "Deep fibular nerve (L4–L5)"
+      "innervation": "Deep fibular nerve (L4–L5)",
+      "relations": [
+        {
+          "movement": "Dorsiflexion of ankle",
+          "synergists": [
+            "extensor_hallucis_longus",
+            "extensor_digitorum_longus",
+            "fibularis_tertius"
+          ],
+          "antagonists": [
+            "triceps_surae",
+            "tibialis_posterior",
+            "flexor_hallucis_longus",
+            "flexor_digitorum_longus",
+            "fibularis_longus",
+            "fibularis_brevis"
+          ]
+        },
+        {
+          "movement": "Inversion of foot",
+          "synergists": [
+            "tibialis_posterior"
+          ],
+          "antagonists": [
+            "fibularis_longus",
+            "fibularis_brevis",
+            "fibularis_tertius"
+          ]
+        }
+      ]
     },
     {
       "id": "extensor_hallucis_longus",
@@ -5982,7 +8962,35 @@
       "origin": "Middle part of anterior fibula and interosseous membrane",
       "insertion": "Dorsal base of distal phalanx of great toe",
       "action": "Extends great toe; dorsiflexes ankle",
-      "innervation": "Deep fibular nerve (L5–S1)"
+      "innervation": "Deep fibular nerve (L5–S1)",
+      "relations": [
+        {
+          "movement": "Dorsiflexion of ankle",
+          "synergists": [
+            "tibialis_anterior",
+            "extensor_digitorum_longus",
+            "fibularis_tertius"
+          ],
+          "antagonists": [
+            "triceps_surae",
+            "tibialis_posterior",
+            "flexor_hallucis_longus",
+            "flexor_digitorum_longus",
+            "fibularis_longus",
+            "fibularis_brevis"
+          ]
+        },
+        {
+          "movement": "Extension of big toe",
+          "synergists": [
+            "extensor_hallucis_brevis"
+          ],
+          "antagonists": [
+            "flexor_hallucis_longus",
+            "flexor_hallucis_brevis"
+          ]
+        }
+      ]
     },
     {
       "id": "extensor_digitorum_longus",
@@ -6000,7 +9008,35 @@
       "origin": "Lateral condyle of tibia, upper three-quarters of anterior fibula and interosseous membrane",
       "insertion": "Middle and distal phalanges of lateral four toes (via extensor expansions)",
       "action": "Extends lateral four toes; dorsiflexes ankle",
-      "innervation": "Deep fibular nerve (L5–S1)"
+      "innervation": "Deep fibular nerve (L5–S1)",
+      "relations": [
+        {
+          "movement": "Dorsiflexion of ankle",
+          "synergists": [
+            "tibialis_anterior",
+            "extensor_hallucis_longus",
+            "fibularis_tertius"
+          ],
+          "antagonists": [
+            "triceps_surae",
+            "tibialis_posterior",
+            "flexor_hallucis_longus",
+            "flexor_digitorum_longus",
+            "fibularis_longus",
+            "fibularis_brevis"
+          ]
+        },
+        {
+          "movement": "Extension of toes",
+          "synergists": [
+            "extensor_digitorum_brevis"
+          ],
+          "antagonists": [
+            "flexor_digitorum_longus",
+            "flexor_digitorum_brevis"
+          ]
+        }
+      ]
     },
     {
       "id": "fibularis_tertius",
@@ -6019,7 +9055,36 @@
       "origin": "Distal third of anterior fibula and interosseous membrane",
       "insertion": "Dorsal base of 5th metatarsal",
       "action": "Dorsiflexes ankle; helps evert foot",
-      "innervation": "Deep fibular nerve (L5–S1)"
+      "innervation": "Deep fibular nerve (L5–S1)",
+      "relations": [
+        {
+          "movement": "Dorsiflexion of ankle",
+          "synergists": [
+            "tibialis_anterior",
+            "extensor_hallucis_longus",
+            "extensor_digitorum_longus"
+          ],
+          "antagonists": [
+            "triceps_surae",
+            "tibialis_posterior",
+            "flexor_hallucis_longus",
+            "flexor_digitorum_longus",
+            "fibularis_longus",
+            "fibularis_brevis"
+          ]
+        },
+        {
+          "movement": "Eversion of foot",
+          "synergists": [
+            "fibularis_longus",
+            "fibularis_brevis"
+          ],
+          "antagonists": [
+            "tibialis_anterior",
+            "tibialis_posterior"
+          ]
+        }
+      ]
     },
     {
       "id": "fibularis_longus",
@@ -6037,7 +9102,32 @@
       "origin": "Head and upper two-thirds of lateral fibula",
       "insertion": "Base of 1st metatarsal and medial cuneiform (tendon crosses the sole)",
       "action": "Everts foot; weakly plantarflexes ankle; supports transverse arch",
-      "innervation": "Superficial fibular nerve (L5–S2)"
+      "innervation": "Superficial fibular nerve (L5–S2)",
+      "relations": [
+        {
+          "movement": "Eversion of foot",
+          "synergists": [
+            "fibularis_brevis",
+            "fibularis_tertius"
+          ],
+          "antagonists": [
+            "tibialis_anterior",
+            "tibialis_posterior"
+          ]
+        },
+        {
+          "movement": "Plantarflexion of ankle (weak)",
+          "synergists": [
+            "triceps_surae"
+          ],
+          "antagonists": [
+            "tibialis_anterior",
+            "extensor_hallucis_longus",
+            "extensor_digitorum_longus",
+            "fibularis_tertius"
+          ]
+        }
+      ]
     },
     {
       "id": "fibularis_brevis",
@@ -6055,7 +9145,32 @@
       "origin": "Lower two-thirds of lateral fibula",
       "insertion": "Dorsal tuberosity on lateral side of base of 5th metatarsal",
       "action": "Everts foot; weakly plantarflexes ankle",
-      "innervation": "Superficial fibular nerve (L5–S2)"
+      "innervation": "Superficial fibular nerve (L5–S2)",
+      "relations": [
+        {
+          "movement": "Eversion of foot",
+          "synergists": [
+            "fibularis_longus",
+            "fibularis_tertius"
+          ],
+          "antagonists": [
+            "tibialis_anterior",
+            "tibialis_posterior"
+          ]
+        },
+        {
+          "movement": "Plantarflexion of ankle (weak)",
+          "synergists": [
+            "triceps_surae"
+          ],
+          "antagonists": [
+            "tibialis_anterior",
+            "extensor_hallucis_longus",
+            "extensor_digitorum_longus",
+            "fibularis_tertius"
+          ]
+        }
+      ]
     },
     {
       "id": "triceps_surae",
@@ -6069,7 +9184,26 @@
       "layer": "superficial",
       "kind": "group",
       "parent": null,
-      "bilateral": true
+      "bilateral": true,
+      "relations": [
+        {
+          "movement": "Plantarflexion of ankle",
+          "synergists": [
+            "tibialis_posterior",
+            "flexor_hallucis_longus",
+            "flexor_digitorum_longus",
+            "fibularis_longus",
+            "fibularis_brevis",
+            "plantaris"
+          ],
+          "antagonists": [
+            "tibialis_anterior",
+            "extensor_hallucis_longus",
+            "extensor_digitorum_longus",
+            "fibularis_tertius"
+          ]
+        }
+      ]
     },
     {
       "id": "gastrocnemius",
@@ -6087,7 +9221,37 @@
       "origin": "Lateral head: lateral femoral condyle; medial head: popliteal surface above medial femoral condyle",
       "insertion": "Posterior calcaneus via calcaneal (Achilles) tendon",
       "action": "Plantarflexes ankle when knee is extended; flexes knee; raises heel in walking",
-      "innervation": "Tibial nerve (S1–S2)"
+      "innervation": "Tibial nerve (S1–S2)",
+      "relations": [
+        {
+          "movement": "Plantarflexion of ankle",
+          "synergists": [
+            "soleus",
+            "tibialis_posterior",
+            "flexor_hallucis_longus",
+            "flexor_digitorum_longus",
+            "fibularis_longus",
+            "fibularis_brevis"
+          ],
+          "antagonists": [
+            "tibialis_anterior",
+            "extensor_hallucis_longus",
+            "extensor_digitorum_longus",
+            "fibularis_tertius"
+          ]
+        },
+        {
+          "movement": "Flexion of knee",
+          "synergists": [
+            "biceps_femoris",
+            "semitendinosus",
+            "semimembranosus"
+          ],
+          "antagonists": [
+            "quadriceps_femoris"
+          ]
+        }
+      ]
     },
     {
       "id": "gastrocnemius_medial_head",
@@ -6129,7 +9293,26 @@
       "origin": "Posterior head and upper quarter of fibula, soleal line and medial border of tibia, tendinous arch between",
       "insertion": "Posterior calcaneus via calcaneal (Achilles) tendon",
       "action": "Plantarflexes ankle independent of knee position; steadies leg on foot in standing",
-      "innervation": "Tibial nerve (S1–S2)"
+      "innervation": "Tibial nerve (S1–S2)",
+      "relations": [
+        {
+          "movement": "Plantarflexion of ankle",
+          "synergists": [
+            "gastrocnemius",
+            "tibialis_posterior",
+            "flexor_hallucis_longus",
+            "flexor_digitorum_longus",
+            "fibularis_longus",
+            "fibularis_brevis"
+          ],
+          "antagonists": [
+            "tibialis_anterior",
+            "extensor_hallucis_longus",
+            "extensor_digitorum_longus",
+            "fibularis_tertius"
+          ]
+        }
+      ]
     },
     {
       "id": "plantaris",
@@ -6146,7 +9329,21 @@
       "origin": "Lateral supracondylar line of femur and oblique popliteal ligament",
       "insertion": "Posterior calcaneus (with or beside calcaneal tendon)",
       "action": "Weakly assists gastrocnemius in plantarflexing ankle and flexing knee",
-      "innervation": "Tibial nerve (S1–S2)"
+      "innervation": "Tibial nerve (S1–S2)",
+      "relations": [
+        {
+          "movement": "Plantarflexion of ankle",
+          "synergists": [
+            "triceps_surae"
+          ],
+          "antagonists": [
+            "tibialis_anterior",
+            "extensor_hallucis_longus",
+            "extensor_digitorum_longus",
+            "fibularis_tertius"
+          ]
+        }
+      ]
     },
     {
       "id": "popliteus",
@@ -6162,7 +9359,19 @@
       "origin": "Lateral surface of lateral femoral condyle and lateral meniscus",
       "insertion": "Posterior tibia above soleal line",
       "action": "Unlocks the extended knee (laterally rotates femur on fixed tibia); weakly flexes knee",
-      "innervation": "Tibial nerve (L4–S1)"
+      "innervation": "Tibial nerve (L4–S1)",
+      "relations": [
+        {
+          "movement": "Unlocks the knee (rotates femur laterally on tibia)",
+          "synergists": [
+            "semitendinosus",
+            "semimembranosus"
+          ],
+          "antagonists": [
+            "quadriceps_femoris"
+          ]
+        }
+      ]
     },
     {
       "id": "flexor_hallucis_longus",
@@ -6180,7 +9389,35 @@
       "origin": "Lower two-thirds of posterior fibula and interosseous membrane",
       "insertion": "Base of distal phalanx of great toe",
       "action": "Flexes great toe at all joints; weakly plantarflexes ankle; supports medial longitudinal arch",
-      "innervation": "Tibial nerve (S2–S3)"
+      "innervation": "Tibial nerve (S2–S3)",
+      "relations": [
+        {
+          "movement": "Flexion of big toe",
+          "synergists": [
+            "flexor_hallucis_brevis"
+          ],
+          "antagonists": [
+            "extensor_hallucis_longus",
+            "extensor_hallucis_brevis"
+          ]
+        },
+        {
+          "movement": "Plantarflexion of ankle",
+          "synergists": [
+            "triceps_surae",
+            "tibialis_posterior",
+            "flexor_digitorum_longus",
+            "fibularis_longus",
+            "fibularis_brevis"
+          ],
+          "antagonists": [
+            "tibialis_anterior",
+            "extensor_hallucis_longus",
+            "extensor_digitorum_longus",
+            "fibularis_tertius"
+          ]
+        }
+      ]
     },
     {
       "id": "flexor_digitorum_longus",
@@ -6198,7 +9435,36 @@
       "origin": "Medial part of posterior tibia below soleal line",
       "insertion": "Bases of distal phalanges of lateral four toes",
       "action": "Flexes lateral four toes; plantarflexes ankle; supports longitudinal arches",
-      "innervation": "Tibial nerve (S2–S3)"
+      "innervation": "Tibial nerve (S2–S3)",
+      "relations": [
+        {
+          "movement": "Flexion of toes",
+          "synergists": [
+            "flexor_digitorum_brevis",
+            "quadratus_plantae"
+          ],
+          "antagonists": [
+            "extensor_digitorum_longus",
+            "extensor_digitorum_brevis"
+          ]
+        },
+        {
+          "movement": "Plantarflexion of ankle",
+          "synergists": [
+            "triceps_surae",
+            "tibialis_posterior",
+            "flexor_hallucis_longus",
+            "fibularis_longus",
+            "fibularis_brevis"
+          ],
+          "antagonists": [
+            "tibialis_anterior",
+            "extensor_hallucis_longus",
+            "extensor_digitorum_longus",
+            "fibularis_tertius"
+          ]
+        }
+      ]
     },
     {
       "id": "tibialis_posterior",
@@ -6216,7 +9482,36 @@
       "origin": "Interosseous membrane and posterior tibia and fibula",
       "insertion": "Navicular tuberosity, cuneiforms, cuboid and bases of 2nd–4th metatarsals",
       "action": "Plantarflexes ankle and inverts foot; supports medial longitudinal arch",
-      "innervation": "Tibial nerve (L4–L5)"
+      "innervation": "Tibial nerve (L4–L5)",
+      "relations": [
+        {
+          "movement": "Inversion of foot",
+          "synergists": [
+            "tibialis_anterior"
+          ],
+          "antagonists": [
+            "fibularis_longus",
+            "fibularis_brevis",
+            "fibularis_tertius"
+          ]
+        },
+        {
+          "movement": "Plantarflexion of ankle",
+          "synergists": [
+            "triceps_surae",
+            "flexor_hallucis_longus",
+            "flexor_digitorum_longus",
+            "fibularis_longus",
+            "fibularis_brevis"
+          ],
+          "antagonists": [
+            "tibialis_anterior",
+            "extensor_hallucis_longus",
+            "extensor_digitorum_longus",
+            "fibularis_tertius"
+          ]
+        }
+      ]
     },
     {
       "id": "extensor_digitorum_brevis",
@@ -6234,7 +9529,19 @@
       "origin": "Superolateral surface of calcaneus and inferior extensor retinaculum",
       "insertion": "Long extensor tendons of toes 2–4",
       "action": "Helps extend toes 2–4",
-      "innervation": "Deep fibular nerve (L5–S1)"
+      "innervation": "Deep fibular nerve (L5–S1)",
+      "relations": [
+        {
+          "movement": "Extension of toes",
+          "synergists": [
+            "extensor_digitorum_longus"
+          ],
+          "antagonists": [
+            "flexor_digitorum_longus",
+            "flexor_digitorum_brevis"
+          ]
+        }
+      ]
     },
     {
       "id": "extensor_hallucis_brevis",
@@ -6252,7 +9559,19 @@
       "origin": "Superolateral surface of calcaneus (with extensor digitorum brevis)",
       "insertion": "Dorsal base of proximal phalanx of great toe",
       "action": "Extends great toe at MTP joint",
-      "innervation": "Deep fibular nerve (L5–S1)"
+      "innervation": "Deep fibular nerve (L5–S1)",
+      "relations": [
+        {
+          "movement": "Extension of big toe",
+          "synergists": [
+            "extensor_hallucis_longus"
+          ],
+          "antagonists": [
+            "flexor_hallucis_longus",
+            "flexor_hallucis_brevis"
+          ]
+        }
+      ]
     },
     {
       "id": "abductor_hallucis",
@@ -6268,7 +9587,16 @@
       "origin": "Medial tubercle of calcaneal tuberosity, flexor retinaculum and plantar aponeurosis",
       "insertion": "Medial base of proximal phalanx of great toe",
       "action": "Abducts and flexes great toe",
-      "innervation": "Medial plantar nerve (S2–S3)"
+      "innervation": "Medial plantar nerve (S2–S3)",
+      "relations": [
+        {
+          "movement": "Abduction of big toe",
+          "synergists": [],
+          "antagonists": [
+            "adductor_hallucis"
+          ]
+        }
+      ]
     },
     {
       "id": "flexor_digitorum_brevis",
@@ -6286,7 +9614,20 @@
       "origin": "Medial tubercle of calcaneal tuberosity and plantar aponeurosis",
       "insertion": "Both sides of middle phalanges of lateral four toes",
       "action": "Flexes lateral four toes at PIP joints",
-      "innervation": "Medial plantar nerve (S2–S3)"
+      "innervation": "Medial plantar nerve (S2–S3)",
+      "relations": [
+        {
+          "movement": "Flexion of toes",
+          "synergists": [
+            "flexor_digitorum_longus",
+            "quadratus_plantae"
+          ],
+          "antagonists": [
+            "extensor_digitorum_longus",
+            "extensor_digitorum_brevis"
+          ]
+        }
+      ]
     },
     {
       "id": "abductor_digiti_minimi_foot",
@@ -6305,7 +9646,18 @@
       "origin": "Medial and lateral tubercles of calcaneal tuberosity and plantar aponeurosis",
       "insertion": "Lateral base of proximal phalanx of 5th toe",
       "action": "Abducts and flexes 5th toe",
-      "innervation": "Lateral plantar nerve (S2–S3)"
+      "innervation": "Lateral plantar nerve (S2–S3)",
+      "relations": [
+        {
+          "movement": "Abduction of little toe",
+          "synergists": [
+            "dorsal_interossei_foot"
+          ],
+          "antagonists": [
+            "plantar_interossei"
+          ]
+        }
+      ]
     },
     {
       "id": "quadratus_plantae",
@@ -6324,7 +9676,18 @@
       "origin": "Medial surface and lateral margin of plantar calcaneus",
       "insertion": "Posterolateral margin of flexor digitorum longus tendon",
       "action": "Redirects pull of flexor digitorum longus in line with the toes, assisting toe flexion",
-      "innervation": "Lateral plantar nerve (S2–S3)"
+      "innervation": "Lateral plantar nerve (S2–S3)",
+      "relations": [
+        {
+          "movement": "Flexion of toes (straightens the pull of FDL)",
+          "synergists": [
+            "flexor_digitorum_longus"
+          ],
+          "antagonists": [
+            "extensor_digitorum_longus"
+          ]
+        }
+      ]
     },
     {
       "id": "lumbricals_foot",
@@ -6344,7 +9707,20 @@
       "origin": "Tendons of flexor digitorum longus",
       "insertion": "Medial sides of extensor expansions of toes 2–5",
       "action": "Flex MTP joints and extend IP joints of toes 2–5",
-      "innervation": "Lumbrical 1: medial plantar nerve; lumbricals 2–4: lateral plantar nerve (S2–S3)"
+      "innervation": "Lumbrical 1: medial plantar nerve; lumbricals 2–4: lateral plantar nerve (S2–S3)",
+      "relations": [
+        {
+          "movement": "Flexion of MTP and extension of IP joints",
+          "synergists": [
+            "dorsal_interossei_foot",
+            "plantar_interossei"
+          ],
+          "antagonists": [
+            "flexor_digitorum_longus",
+            "flexor_digitorum_brevis"
+          ]
+        }
+      ]
     },
     {
       "id": "lumbricals_foot_1",
@@ -6430,7 +9806,19 @@
       "origin": "Plantar surfaces of cuboid and lateral cuneiform",
       "insertion": "Both sides of base of proximal phalanx of great toe (via sesamoids)",
       "action": "Flexes proximal phalanx of great toe",
-      "innervation": "Medial plantar nerve (S2–S3)"
+      "innervation": "Medial plantar nerve (S2–S3)",
+      "relations": [
+        {
+          "movement": "Flexion of big toe",
+          "synergists": [
+            "flexor_hallucis_longus"
+          ],
+          "antagonists": [
+            "extensor_hallucis_longus",
+            "extensor_hallucis_brevis"
+          ]
+        }
+      ]
     },
     {
       "id": "flexor_hallucis_brevis_medial_head",
@@ -6472,7 +9860,18 @@
       "origin": "Oblique head: bases of 2nd–4th metatarsals; transverse head: plantar ligaments of MTP joints 3–5",
       "insertion": "Lateral base of proximal phalanx of great toe (via lateral sesamoid)",
       "action": "Adducts great toe; helps maintain transverse arch",
-      "innervation": "Deep branch of lateral plantar nerve (S2–S3)"
+      "innervation": "Deep branch of lateral plantar nerve (S2–S3)",
+      "relations": [
+        {
+          "movement": "Adduction of big toe",
+          "synergists": [
+            "plantar_interossei"
+          ],
+          "antagonists": [
+            "abductor_hallucis"
+          ]
+        }
+      ]
     },
     {
       "id": "adductor_hallucis_oblique_head",
@@ -6518,7 +9917,19 @@
       "origin": "Base of 5th metatarsal",
       "insertion": "Base of proximal phalanx of 5th toe",
       "action": "Flexes proximal phalanx of 5th toe",
-      "innervation": "Superficial branch of lateral plantar nerve (S2–S3)"
+      "innervation": "Superficial branch of lateral plantar nerve (S2–S3)",
+      "relations": [
+        {
+          "movement": "Flexion of little toe",
+          "synergists": [
+            "flexor_digitorum_longus",
+            "flexor_digitorum_brevis"
+          ],
+          "antagonists": [
+            "extensor_digitorum_longus"
+          ]
+        }
+      ]
     },
     {
       "id": "opponens_digiti_minimi_foot",
@@ -6557,7 +9968,19 @@
       "origin": "Adjacent sides of metatarsals 1–5 (bipennate)",
       "insertion": "Bases of proximal phalanges of toes 2–4 (both sides of 2nd, lateral sides of 3rd and 4th)",
       "action": "Abduct toes 2–4 from the axis of the 2nd toe (DAB); flex MTP and extend IP joints",
-      "innervation": "Lateral plantar nerve (S2–S3)"
+      "innervation": "Lateral plantar nerve (S2–S3)",
+      "relations": [
+        {
+          "movement": "Abduction of toes (DAB)",
+          "synergists": [
+            "abductor_digiti_minimi_foot",
+            "abductor_hallucis"
+          ],
+          "antagonists": [
+            "plantar_interossei"
+          ]
+        }
+      ]
     },
     {
       "id": "dorsal_interossei_foot_1",
@@ -6631,7 +10054,18 @@
       "origin": "Medial sides of metatarsals 3–5 (unipennate)",
       "insertion": "Medial bases of proximal phalanges of toes 3–5",
       "action": "Adduct toes 3–5 toward the 2nd toe (PAD); flex MTP and extend IP joints",
-      "innervation": "Lateral plantar nerve (S2–S3)"
+      "innervation": "Lateral plantar nerve (S2–S3)",
+      "relations": [
+        {
+          "movement": "Adduction of toes (PAD)",
+          "synergists": [
+            "adductor_hallucis"
+          ],
+          "antagonists": [
+            "dorsal_interossei_foot"
+          ]
+        }
+      ]
     },
     {
       "id": "plantar_interossei_1",

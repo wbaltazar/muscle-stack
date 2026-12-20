@@ -92,6 +92,17 @@ export function checkMuscleFile(file: MuscleFile, opts: { nearCollisions?: boole
     if (m.innervation && !/\((C|T|L|S|CN )[^)]*\)|\b(C|T|L|S)\d|rami|ramus|intercostal nerves|pectoral nerves/i.test(m.innervation))
       warnings.push(`${m.id}: innervation names no spinal roots or cranial nerve`);
   }
+  // synergists and antagonists: each names other existing entries
+  for (const m of byId.values()) {
+    for (const r of m.relations ?? []) {
+      if (!r.movement?.trim()) err(`${m.id}: a relation has no movement`);
+      for (const x of [...r.synergists, ...r.antagonists]) {
+        if (!byId.has(x)) err(`${m.id}: ${r.movement} names unknown entry "${x}"`);
+        else if (x === m.id) err(`${m.id}: ${r.movement} lists the muscle itself`);
+      }
+      if (!r.synergists.length && !r.antagonists.length) err(`${m.id}: ${r.movement} has neither synergists nor antagonists`);
+    }
+  }
   for (const m of opts.requireFacts ? byId.values() : []) {
     if (m.kind === "group") continue;
     for (const f of ["origin", "insertion", "action", "innervation"] as const) {

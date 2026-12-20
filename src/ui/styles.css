@@ -393,3 +393,35 @@ button.link { min-height: 0; padding: 0; border: 0; background: none; color: var
   font-size: 0.82rem; font-weight: 650; letter-spacing: 0.02em; color: #1f2633; background: #f3d27a;
 }
 .results > .linkish { display: block; margin: 1rem auto 0; }
+
+/* ───────── Learn mode ───────── */
+/* five modes: one row on wide screens; on phones Learn spans the top, the four games below it */
+.segmented.grid5 { display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; }
+.segmented.grid5 button { padding: 0 0.4rem; }
+@media (max-width: 560px) {
+  .segmented.grid5 { grid-template-columns: repeat(2, 1fr); }
+  .segmented.grid5 button:first-child { grid-column: 1 / -1; }
+  .segmented.grid5 button:nth-child(2), .segmented.grid5 button:nth-child(4) { border-left: 0; }
+  .segmented.grid5 button:nth-child(n + 2) { border-top: 1.5px solid var(--line); }
+}
+.chapter-pick {
+  margin-left: auto; max-width: min(46vw, 300px); min-height: 36px; padding: 0 0.6rem; border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(255, 255, 255, 0.1); color: inherit; font: inherit; font-size: 0.88rem;
+}
+.chapter-pick option, .chapter-pick optgroup { color: #1f2633; }
+.learn-row .prompt { display: flex; flex-direction: column; gap: 0.1rem; }
+.learn-sub { font-size: 0.82rem; color: #b8c0cc; }
+.learn-side { display: flex; flex-direction: column; }
+.learn-note p { margin: 0; line-height: 1.45; font-size: 0.95rem; }
+.learn-note h4 { margin: 0.4rem 0 0; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); }
+.learn-list { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.25rem; font-size: 0.92rem; }
+.learn-undrawn { margin: 0.6rem 0.9rem 0; }
+.learn .side { max-height: 42%; }
+@media (min-width: 900px) { .learn .side { max-height: none; } }
+
+/* synergists and antagonists on the facts card */
+.facts-card .rel { margin: 0; }
+.facts-card .rel + .rel { margin-top: 0.2rem; }
+.facts-card .rel-move { color: var(--ink-soft); }
+.facts-card .rel-note { margin-top: -0.2rem; }
+.facts-card .linkish { border: 0; background: none; padding: 0; min-height: 0; color: var(--muscle); text-decoration: underline; font: inherit; cursor: pointer; }

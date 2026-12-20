@@ -320,7 +320,7 @@ export function PlexusGame({
                 })}
               </ol>
             )}
-            {muscleCard && <FactsCard id={muscleCard} open={muscleOpen} onToggle={() => setMuscleOpen(!muscleOpen)} />}
+            {muscleCard && <FactsCard id={muscleCard} open={muscleOpen} onToggle={() => setMuscleOpen(!muscleOpen)} onPick={setMuscle} />}
             {info && (
               <section className="px-info" aria-label={info.name}>
                 <h3>{info.name}</h3>

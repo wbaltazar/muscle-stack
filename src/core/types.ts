@@ -77,6 +77,15 @@ export interface Muscle {
   innervation?: string;
   /** set once a reviewer has checked this entry's facts against a textbook */
   factsReviewed?: boolean;
+  /** synergists and antagonists, by movement (scripts/facts/relations.py); a part without its own uses its muscle's */
+  relations?: Relation[];
+}
+
+/** Muscles that help with (synergists) or oppose (antagonists) one movement. Ids of other entries. */
+export interface Relation {
+  movement: string;
+  synergists: string[];
+  antagonists: string[];
 }
 
 /**

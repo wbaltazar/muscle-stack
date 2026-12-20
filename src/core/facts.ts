@@ -1,6 +1,6 @@
 // Origin, insertion, action and innervation for an entry. Pure.
 import { ancestors, type Dataset } from "./data";
-import type { Muscle } from "./types";
+import type { Muscle, Relation } from "./types";
 
 export const FACT_FIELDS = ["origin", "insertion", "action", "innervation"] as const;
 export type FactField = (typeof FACT_FIELDS)[number];
@@ -29,6 +29,12 @@ export function factsFor(ds: Dataset, m: Muscle): Facts {
     if (from && from !== m) inherited.add(f);
   }
   return { values, inherited, reviewed: chain.some((e) => e.factsReviewed) };
+}
+
+/** Synergists and antagonists by movement: the entry's own, else the nearest ancestor's. */
+export function relationsFor(ds: Dataset, m: Muscle): { relations: Relation[]; inheritedFrom: Muscle | null } {
+  const from = [m, ...ancestors(ds, m)].find((e) => e.relations?.length);
+  return { relations: from?.relations ?? [], inheritedFrom: from && from !== m ? from : null };
 }
 
 export function hasFacts(ds: Dataset, m: Muscle): boolean {

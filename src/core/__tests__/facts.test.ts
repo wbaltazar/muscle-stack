@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { FACT_FIELDS, factsFor, hasFacts } from "../facts";
+import { FACT_FIELDS, factsFor, hasFacts, relationsFor } from "../facts";
 import { makeChoices, tooSimilar } from "../factsQuiz";
 import { answerFacts, createRound, currentQuestion, isAnswered } from "../locate";
 import type { MapIndex } from "../maps";
@@ -83,5 +83,27 @@ describe("multiple choice", () => {
     s = r.state;
     expect(isAnswered(s)).toBe(true);
     expect(answerFacts(s, 0).result.kind).toBe("finished");
+  });
+});
+
+describe("synergists and antagonists", () => {
+  const ds = realDataset();
+  it("every relation names existing entries, never the muscle itself", () => {
+    for (const m of ds.file.muscles)
+      for (const r of m.relations ?? [])
+        for (const x of [...r.synergists, ...r.antagonists]) {
+          expect(ds.byId.has(x), `${m.id} → ${x}`).toBe(true);
+          expect(x).not.toBe(m.id);
+        }
+  });
+  it("limb muscles have them; parts use their muscle's", () => {
+    expect(relationsFor(ds, ds.byId.get("biceps_brachii")!).relations.map((r) => r.movement)).toEqual(["Flexion of elbow", "Supination"]);
+    const head = relationsFor(ds, ds.byId.get("biceps_brachii_short_head")!);
+    expect(head.inheritedFrom?.id).toBe("biceps_brachii");
+    expect(relationsFor(ds, ds.byId.get("deltoid_spinal_part")!).inheritedFrom).toBeNull();
+  });
+  it("is mutual for prime movers: an antagonist of biceps lists it back", () => {
+    const tri = relationsFor(ds, ds.byId.get("triceps_brachii")!).relations;
+    expect(tri.some((r) => r.antagonists.includes("biceps_brachii"))).toBe(true);
   });
 });

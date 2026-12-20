@@ -388,7 +388,7 @@ export function PickGame({
       <div className="map-wrap" ref={wrapRef} onPointerDownCapture={stay}>
         {is3d && can3d ? (
           <Suspense fallback={<p className="map-status muted">Loading 3D…</p>}>
-            <Viewer3D model={meta.model!} cam={meta.cam!} marks={marks} groupOf={groupOf} onTap={onTap} label={meta.label}
+            <Viewer3D model={meta.model!} cam={meta.cam!} marks={marks} groupOf={groupOf} onTap={onTap} label={meta.label} layer={meta.layer}
               onHover={answered ? onHover : undefined}
               initialOthers={q && dataset.byId.get(q.id)?.layer !== "superficial" ? "ghost" : "solid"} />
           </Suspense>
@@ -422,7 +422,7 @@ export function PickGame({
           )}
           {answered && showFacts && factsId && (
             <FactsCard id={factsId} open={factsOpen} onToggle={() => setFactsOpen(!factsOpen)}
-              highlight={mode === "facts" && factsId === q?.id ? q?.field : null} />
+              highlight={mode === "facts" && factsId === q?.id ? q?.field : null} onPick={setFactsId} />
           )}
         </aside>
       )}
@@ -445,11 +445,11 @@ export function PickGame({
             <button key={l} type="button" aria-pressed={l === meta.label} className={l === meta.label ? "selected" : ""} onClick={() => pickLabel(l)}>{l}</button>
           ))}
         </div>
-        {!(is3d && can3d) && <div className="segmented">
+        <div className="segmented">
           {layers.map((v) => (
             <button key={v.key} type="button" aria-pressed={v.key === viewKey} className={v.key === viewKey ? "selected" : ""} onClick={() => setViewKey(v.key)}>{v.layerName}</button>
           ))}
-        </div>}
+        </div>
       </nav>
     </div>
   );

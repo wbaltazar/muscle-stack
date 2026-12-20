@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { boxOf, decodeModel, type Model, type ModelMeta, type Vec3 } from "../core/model3d";
 import { Viewer, type PartStyle } from "./gl3d";
+import { dataset } from "./dataset";
 import type { Mark } from "./MuscleMap";
 
 const MARK_COLORS: Record<Mark, [number, number, number]> = {
@@ -57,9 +58,15 @@ export interface Viewer3DProps {
   kind?: "muscle" | "nerve";
   /** changing it re-frames the view on the marked parts (marks alone don't move the camera) */
   frameKey?: string;
+  /** peel to this layer (1 superficial, 2 middle, 3 deep): shallower muscles are hidden, as on the maps */
+  layer?: number;
 }
 
-export default function Viewer3D({ model: name, cam, marks, groupOf, onTap, onHover, label, initialOthers = "solid", kind = "muscle", frameKey }: Viewer3DProps) {
+const LAYER_RANK: Record<string, number> = { superficial: 1, intermediate: 2, deep: 3 };
+/** How deep a 3D part lies (its own entry, else the entry it belongs to); unknown parts count as deep. */
+const rankOf = (id: string, group: string) => LAYER_RANK[(dataset.byId.get(id) ?? dataset.byId.get(group))?.layer ?? "deep"] ?? 3;
+
+export default function Viewer3D({ model: name, cam, marks, groupOf, onTap, onHover, label, initialOthers = "solid", kind = "muscle", frameKey, layer = 1 }: Viewer3DProps) {
   const nerve = kind === "nerve";
   const thing = nerve ? "nerve" : "muscle";
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -118,12 +125,13 @@ export default function Viewer3D({ model: name, cam, marks, groupOf, onTap, onHo
     for (const p of model.parts) {
       const mark = marks[p.id] ?? byGroup.get(groupOf(p.id));
       if (p.id === "") styles.set("", { color: BONE, mode: bone ? "solid" : "hidden" });
+      else if (!nerve && layer > 1 && rankOf(p.id, groupOf(p.id)) < layer) styles.set(p.id, { color: muscleColor(p.id), mode: "hidden" });
       else if (mark) styles.set(p.id, { color: nerve ? NERVE_TARGET : MARK_COLORS[mark], mode: "solid" });
       else styles.set(p.id, { color: nerve ? NERVE_OTHER : muscleColor(p.id), mode: others });
     }
     v.styles = styles;
     v.draw();
-  }, [model, marks, others, bone, nerve]);
+  }, [model, marks, others, bone, nerve, layer]);
 
   // pointer: drag turns, two fingers pinch/pan, right-drag or shift-drag pans, tap names a muscle
   const pointers = useRef(new Map<number, { x: number; y: number }>());

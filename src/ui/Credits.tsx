@@ -115,9 +115,47 @@ export function Credits({ onBack }: { onBack: () => void }) {
       </section>
 
       <section className="card">
-        <h2>Code</h2>
-        <p>MIT License. Everything runs in your browser; progress is stored only on this device.</p>
+        <h2>License</h2>
+        <p>
+          The app's code, the muscle list and study facts, and the plexus schematics are under the MIT License below.
+          The anatomy pictures and 3D models are not: they keep their sources' Creative Commons licenses (CC BY 4.0
+          for BodyParts3D, CC BY-SA 4.0 for Z-Anatomy), as listed above.
+        </p>
+        <details className="license">
+          <summary>MIT License (full text)</summary>
+          <div className="license-text">
+            {/* reflowed: the file's hard line breaks would leave ragged lines on a phone */}
+            {MIT_TEXT.split("\n\n").map((para) => <p key={para}>{para.replace(/\n/g, " ")}</p>)}
+          </div>
+        </details>
+        <p className="muted small">
+          Everything runs in your browser; progress is stored only on this device.{" "}
+          <a href="https://github.com/wbaltazar/muscle-stack" target="_blank" rel="noreferrer">Source on GitHub</a>
+        </p>
       </section>
     </main>
   );
 }
+
+// keep in step with the MIT part of LICENSE in the repository
+const MIT_TEXT = `MIT License
+
+Copyright (c) 2026 wbaltazar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.`;

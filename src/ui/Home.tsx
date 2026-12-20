@@ -6,6 +6,7 @@ import { FACT_FIELDS, FACT_LABELS } from "../core/facts";
 import { quizPool, type PlexusMode } from "../core/plexus";
 import { PLEXUSES } from "../core/plexusData";
 import { getPlexus } from "./PlexusGame";
+import { markTutorialSeen, Tutorial, tutorialSeen } from "./Tutorial";
 
 const PLEXUS_MODES: { mode: PlexusMode | "learn"; label: string; blurb: string }[] = [
   { mode: "learn", label: "Learn", blurb: "A guided lesson: build the plexus level by level, follow each major nerve, then the classic injuries." },
@@ -86,6 +87,9 @@ export function Home({
   const nerves = settings.topic === "nerves";
   // background pictures fade in once loaded (kept in state: React owns these elements' classes)
   const [loaded, setLoaded] = useState({ back: false, arm: false, br: false, ls: false });
+  // the tour opens by itself on a first visit
+  const [tour, setTour] = useState(() => !tutorialSeen());
+  const closeTour = () => { markTutorialSeen(); setTour(false); };
   return (
     <main className={`home ${nerves ? "nerve" : ""}`}>
       {/* decorative backgrounds: both sets stay mounted and crossfade when the topic changes */}
@@ -102,6 +106,12 @@ export function Home({
       <div className={`home-bg left ${loaded.arm ? "shown" : ""} ${nerves ? "off" : ""}`} aria-hidden="true">
         <img src={`${import.meta.env.BASE_URL}maps/ul-front-1.png`} alt="" onLoad={() => setLoaded((l) => ({ ...l, arm: true }))} />
       </div>
+      <div className="home-top">
+        <button type="button" className="how-to" onClick={() => setTour(true)}>
+          <span aria-hidden="true">?</span> How to play
+        </button>
+      </div>
+      {tour && <Tutorial topic={settings.topic} onClose={closeTour} />}
       <header className="hero">
         <h1>
           {/* keyed so the word re-enters with its animation */}

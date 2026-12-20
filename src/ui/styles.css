@@ -225,9 +225,19 @@ button.link { min-height: 0; padding: 0; border: 0; background: none; color: var
 .hover-tag.left { transform: translate(calc(-100% - 14px), 14px); }
 
 /* proximal / distal choice under a limb region */
-.limb-part { margin-top: 0.6rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; }
-.limb-part .region { flex-direction: column; align-items: stretch; justify-content: center; gap: 0.1rem; padding: 0.45rem 0.65rem; }
+/* minmax(0, 1fr): equal columns that may shrink below their text, so the row never pushes past the card */
+.limb-part { margin-top: 0.6rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+.limb-part .region { min-width: 0; flex-direction: column; align-items: stretch; justify-content: center; gap: 0.1rem; padding: 0.45rem 0.65rem; }
 .limb-part .region .top { display: flex; justify-content: space-between; gap: 0.3rem; }
+/* too narrow for three across: one choice per line, name and count left, body part right */
+@media (max-width: 360px) {
+  .limb-part { grid-template-columns: 1fr; gap: 0.35rem; }
+  .limb-part .region { flex-direction: row; align-items: center; min-height: 44px; padding: 0 0.8rem; gap: 0.6rem; }
+  .limb-part .region .top { gap: 0.5rem; align-items: baseline; }
+  .limb-part .region small.sub { margin-left: auto; text-align: right; }
+}
+/* a fieldset's default min-width is its content's width, which lets wide rows stretch the page */
+.home fieldset { min-width: 0; }
 .limb-part .region small.sub { font-size: 0.75rem; line-height: 1.2; }
 
 /* side panel (choices, facts): under the picture on phones, beside it on wide screens */
@@ -425,3 +435,43 @@ button.link { min-height: 0; padding: 0; border: 0; background: none; color: var
 .facts-card .rel-move { color: var(--ink-soft); }
 .facts-card .rel-note { margin-top: -0.2rem; }
 .facts-card .linkish { border: 0; background: none; padding: 0; min-height: 0; color: var(--muscle); text-decoration: underline; font: inherit; cursor: pointer; }
+
+/* ───────── Tutorial ───────── */
+.home-top { display: flex; justify-content: flex-end; margin-bottom: -0.5rem; }
+.how-to {
+  display: inline-flex; align-items: center; gap: 0.45rem; min-height: 38px; padding: 0 0.9rem 0 0.4rem;
+  border: 1.5px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.86); font-weight: 650; font-size: 0.92rem;
+}
+.how-to span {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--muscle); color: #fff; font-size: 0.85rem; transition: background 0.45s ease;
+}
+.how-to:hover { border-color: var(--muscle); }
+.tutorial-scrim {
+  position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 1rem;
+  background: rgba(31, 38, 51, 0.45); animation: fade-in 0.2s ease;
+}
+.tutorial {
+  position: relative; width: min(100%, 30rem); padding: 1.5rem 1.4rem 1.2rem;
+  box-shadow: 0 18px 50px rgba(31, 38, 51, 0.3); animation: tour-in 0.25s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.tutorial h2 { margin: 0 2rem 0.6rem 0; font-size: 1.3rem; color: var(--muscle); }
+.tutorial-body { min-height: 9.5rem; animation: fade-in 0.25s ease; }
+.tutorial-body p { margin: 0 0 0.7rem; line-height: 1.5; }
+.tutorial-x {
+  position: absolute; top: 0.6rem; right: 0.6rem; width: 36px; height: 36px; border: 0; border-radius: 50%;
+  background: transparent; font-size: 1.5rem; line-height: 1; color: var(--ink-soft);
+}
+.tutorial-x:hover { background: rgba(0, 0, 0, 0.05); }
+.tutorial-dots { display: flex; justify-content: center; gap: 0.35rem; margin: 0.4rem 0 1rem; }
+.tutorial-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 999px; background: var(--line); transition: width 0.2s, background 0.2s; }
+.tutorial-dots button.on { width: 22px; background: var(--muscle); }
+.tutorial-nav { display: flex; justify-content: space-between; gap: 0.6rem; }
+.tutorial-nav button { flex: 1; }
+@keyframes tour-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+@media (prefers-reduced-motion: reduce) { .tutorial-scrim, .tutorial, .tutorial-body { animation: none; } }
+/* credits: full MIT text, folded */
+.credits details.license { margin: 0 0 0.75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.credits details.license summary { cursor: pointer; padding: 0.6rem 0.9rem; font-weight: 650; }
+.credits .license-text { padding: 0 0.9rem 0.3rem; font-size: 0.85rem; line-height: 1.5; color: var(--ink-soft); }
+.credits .license-text p { margin: 0 0 0.7rem; }

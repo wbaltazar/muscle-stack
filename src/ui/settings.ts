@@ -3,7 +3,7 @@ import type { Scope } from "../core/quiz";
 import { FACT_FIELDS, type FactField } from "../core/facts";
 import type { PlexusId, PlexusMode } from "../core/plexus";
 
-export type Mode = "name" | "locate" | "identify" | "facts";
+export type Mode = "learn" | "name" | "locate" | "identify" | "facts";
 
 export interface Settings {
   mode: Mode;
@@ -22,7 +22,7 @@ export interface Settings {
   /** facts mode: which facts to ask about */
   factFields: FactField[];
   plexus: PlexusId;
-  plexusMode: PlexusMode;
+  plexusMode: PlexusMode | "learn";
   /** which menu the home screen shows */
   topic: "muscles" | "nerves";
 }

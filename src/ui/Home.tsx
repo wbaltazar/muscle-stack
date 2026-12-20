@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { drawable } from "../core/locate";
+import { drawable, inScopeSlots } from "../core/locate";
 import { countSlots, defaultTimeLimitSec, LIMB_PARTS, type LimbPart, type Scope } from "../core/quiz";
 import { REGION_IDS, type RegionId } from "../core/types";
 import { FACT_FIELDS, FACT_LABELS } from "../core/facts";
@@ -7,7 +7,8 @@ import { quizPool, type PlexusMode } from "../core/plexus";
 import { PLEXUSES } from "../core/plexusData";
 import { getPlexus } from "./PlexusGame";
 
-const PLEXUS_MODES: { mode: PlexusMode; label: string; blurb: string }[] = [
+const PLEXUS_MODES: { mode: PlexusMode | "learn"; label: string; blurb: string }[] = [
+  { mode: "learn", label: "Learn", blurb: "A guided lesson: build the plexus level by level, follow each major nerve, then the classic injuries." },
   { mode: "study", label: "Study", blurb: "Labelled diagram. Tap any part for its roots, branches, the muscles it supplies and its skin area." },
   { mode: "locate", label: "Locate", blurb: "A structure is named; tap it on the unlabelled diagram." },
   { mode: "identify", label: "Identify", blurb: "A structure is highlighted; type its name." },
@@ -18,6 +19,7 @@ import { MAP_REGIONS, mapIndex } from "./maps";
 import type { Mode, Settings } from "./settings";
 
 const MODES: { mode: Mode; label: string; blurb: string }[] = [
+  { mode: "learn", label: "Learn", blurb: "A guided lesson, compartment by compartment: each group together, then each muscle with its origin, insertion, action and nerve." },
   { mode: "locate", label: "Locate", blurb: "A muscle is named; tap it on the model. Switch views and peel back layers to find deep ones." },
   { mode: "identify", label: "Identify", blurb: "A muscle is highlighted; type its name. Typos and synonyms are accepted." },
   { mode: "facts", label: "Facts", blurb: "A muscle is shown and named; pick its origin, insertion, action or innervation from four choices." },
@@ -55,13 +57,16 @@ export function Home({
   onPlexus: () => void;
 }) {
   const mapMode = settings.mode !== "name";
+  const learn = settings.mode === "learn";
   const scopes: { scope: Scope; label: string }[] = [
     ...REGION_IDS.map((region) => ({ scope: { kind: "region", region } as Scope, label: dataset.regions.get(region)!.name })),
     { scope: { kind: "all" }, label: "Whole body" },
   ];
   const hasMaps = (scope: Scope) => scope.kind === "all" || MAP_REGIONS.has(scope.region);
   const count = (scope: Scope) =>
-    mapMode
+    learn
+      ? hasMaps(scope) ? inScopeSlots(dataset, { ...settings, scope, granularity: "whole" }).length : 0
+      : mapMode
       ? hasMaps(scope) ? drawable(dataset, mapIndex, { ...settings, scope }).drawn.length : 0
       : countSlots(dataset, { ...settings, scope });
   const n = count(settings.scope);
@@ -120,7 +125,7 @@ export function Home({
 
       {!nerves && (
       <section className="card topic-card from-left">
-        <div className="segmented mode-pick grid4" role="radiogroup" aria-label="Game">
+        <div className="segmented mode-pick grid5" role="radiogroup" aria-label="Game">
           {MODES.map((m) => (
             <button
               key={m.mode}
@@ -193,7 +198,7 @@ export function Home({
           </fieldset>
         )}
 
-        <fieldset>
+        {!learn && <fieldset>
           <legend>Count</legend>
           <div className="segmented" role="radiogroup">
             {(["whole", "parts"] as const).map((g) => (
@@ -209,9 +214,9 @@ export function Home({
               </button>
             ))}
           </div>
-        </fieldset>
+        </fieldset>}
 
-        {mapMode ? (
+        {learn ? null : mapMode ? (
           <fieldset>
             <legend>Questions</legend>
             <div className="segmented" role="radiogroup">
@@ -262,7 +267,7 @@ export function Home({
         </fieldset>
 
         <button type="button" className="primary start" onClick={onStart} disabled={n === 0}>
-          {mapMode ? `Start: ${asked} questions` : `Start: ${n} muscles`}
+          {learn ? `Start lesson: ${n} muscles` : mapMode ? `Start: ${asked} questions` : `Start: ${n} muscles`}
         </button>
       </section>
       )}
@@ -281,7 +286,7 @@ export function Home({
           ))}
         </div>
         </fieldset>
-        <div className="segmented mode-pick grid4" role="radiogroup" aria-label="Plexus game">
+        <div className="segmented mode-pick grid5" role="radiogroup" aria-label="Plexus game">
           {PLEXUS_MODES.map((m) => (
             <button key={m.mode} type="button" role="radio" aria-checked={settings.plexusMode === m.mode}
               className={settings.plexusMode === m.mode ? "selected" : ""} onClick={() => set({ plexusMode: m.mode })}>
@@ -291,7 +296,7 @@ export function Home({
         </div>
         <p className="muted">{PLEXUS_MODES.find((m) => m.mode === settings.plexusMode)!.blurb}</p>
         <button type="button" className="primary start" onClick={onPlexus}>
-          {settings.plexusMode === "study" ? "Open diagram" : `Start: ${plexusCount} questions`}
+          {settings.plexusMode === "learn" ? "Start lesson" : settings.plexusMode === "study" ? "Open diagram" : `Start: ${plexusCount} questions`}
         </button>
       </section>
       )}

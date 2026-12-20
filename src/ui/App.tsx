@@ -3,7 +3,9 @@ import { Credits } from "./Credits";
 import { Home } from "./Home";
 import { NameEmAll } from "./NameEmAll";
 import { PickGame } from "./PickGame";
+import { LearnGame } from "./LearnGame";
 import { PlexusGame } from "./PlexusGame";
+import { PlexusLearn } from "./PlexusLearn";
 import { loadSettings, saveSettings, type Settings } from "./settings";
 
 type Screen =
@@ -28,12 +30,14 @@ export function App() {
   if (screen.name === "credits") return <Credits onBack={home} />;
   if (screen.name === "plexus") {
     const s = screen.settings;
+    if (s.plexusMode === "learn") return <PlexusLearn plexusId={s.plexus} onExit={home} />;
     return (
       <PlexusGame plexusId={s.plexus} mode={s.plexusMode} limit={s.questions} autoNext={s.autoNext}
         showFacts={settings.showFacts !== false} onPrefs={(patch) => update({ ...settings, ...patch })} onExit={home} />
     );
   }
   if (screen.name === "play") {
+    if (screen.settings.mode === "learn") return <LearnGame key={screen.run} settings={screen.settings} onExit={home} />;
     if (screen.settings.mode === "name") {
       return (
         <NameEmAll

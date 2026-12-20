@@ -312,7 +312,7 @@ export function Home({
       )}
 
       <footer className="muted small">
-        Names follow Terminologia Anatomica 2 (2019). Free and open; progress stays on this device.
+        Names follow Terminologia Anatomica 2 (2019). Free and open; your progress stays on this device. Visits are counted anonymously, with no cookies.
         <br />
         <button type="button" className="link" onClick={onCredits}>Credits &amp; licenses</button>
       </footer>

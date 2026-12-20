@@ -129,7 +129,9 @@ export function Credits({ onBack }: { onBack: () => void }) {
           </div>
         </details>
         <p className="muted small">
-          Everything runs in your browser; progress is stored only on this device.{" "}
+          Everything runs in your browser; your progress is stored only on this device. The site counts visits
+          anonymously with <a href="https://www.goatcounter.com" target="_blank" rel="noreferrer">GoatCounter</a>: no
+          cookies and nothing that identifies you.{" "}
           <a href="https://github.com/wbaltazar/muscle-stack" target="_blank" rel="noreferrer">Source on GitHub</a>
         </p>
       </section>
